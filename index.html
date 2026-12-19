@@ -308,6 +308,289 @@ button { font-family: inherit; }
 }
 .role-chip.on { background: var(--accent); color: #fff; border-color: transparent; }
 
+/* ===== High-Tension Kinetic Flash Reel (Pure 60fps HTML/CSS/JS) ===== */
+#reel { scroll-margin-top: 64px; }
+#reel .sec-head { max-width: 960px; margin-bottom: 22px; }
+#reel .sec-head h2 { margin-bottom: 8px; }
+.reel-shell {
+  position: relative;
+  background: #0a0a0d;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: 0 40px 100px -28px rgba(10, 10, 13, 0.55);
+  color: #f4f4f5;
+}
+.reel-progress {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 10;
+  display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px;
+  padding: 12px 18px 0;
+}
+.rp-seg {
+  height: 3px; border-radius: 99px; background: rgba(255, 255, 255, 0.18);
+  overflow: hidden; cursor: pointer;
+}
+.rp-fill {
+  height: 100%; width: 0%; background: #fff; border-radius: 99px;
+  transition: width 80ms linear;
+}
+.rp-seg.done .rp-fill { width: 100%; background: rgba(255, 255, 255, 0.72); }
+.rp-seg.cur .rp-fill { background: var(--accent); }
+
+.reel-chrome {
+  position: relative; z-index: 9;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 23px 22px 0;
+  font-family: var(--mono); font-size: 11.5px; color: #a1a1aa;
+}
+.reel-badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 4px 11px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #f4f4f5; font-weight: 700; letter-spacing: 0.04em;
+}
+.reel-rec { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: pulse 1.2s infinite; }
+.reel-ctrls { display: flex; align-items: center; gap: 6px; }
+
+.reel-stage {
+  position: relative; height: 390px; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px 32px 24px;
+}
+.reel-flash {
+  position: absolute; inset: 0; background: #ffffff; opacity: 0; pointer-events: none; z-index: 8;
+}
+.reel-flash.pop { animation: cutFlash 220ms ease-out; }
+@keyframes cutFlash { 0% { opacity: 0.24; } 100% { opacity: 0; } }
+
+.reel-scene {
+  position: absolute; inset: 16px 32px 24px;
+  display: none; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+}
+.reel-scene.active {
+  display: flex;
+  animation: sceneSnap 220ms cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes sceneSnap {
+  from { opacity: 0; transform: scale(1.035); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Beat typography */
+.rs-kicker {
+  font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 10px;
+}
+.rs-kicker.red { color: #ff4d4f; }
+.rs-kicker.green { color: #4ade80; }
+.rs-slam {
+  font-size: clamp(36px, 5vw, 64px); font-weight: 900; line-height: 1.04;
+  letter-spacing: -0.045em; margin: 0; color: #ffffff;
+}
+.rs-slam em { font-style: normal; color: var(--accent); }
+.rs-slam .red { color: #ff4d4f; }
+.rs-slam .green { color: #4ade80; }
+.rs-sub { margin: 12px 0 0; font-size: 15.5px; color: #a1a1aa; max-width: 600px; }
+
+/* Scene 1: Message Tsunami */
+.tsunami-grid {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+  max-width: 780px; margin-top: 22px;
+}
+.msg-chip {
+  padding: 9px 15px; border-radius: 13px;
+  background: #17171c; border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #e4e4e7; font-size: 13px; font-weight: 600;
+  display: inline-flex; align-items: center; gap: 8px;
+  opacity: 0; transform: translateY(14px) rotate(-1.4deg) scale(0.94);
+}
+.msg-chip b {
+  padding: 1px 6px; border-radius: 99px; background: #ef4444; color: #fff;
+  font-family: var(--mono); font-size: 10.5px;
+}
+.reel-scene.active .msg-chip {
+  animation: chipSlam 260ms cubic-bezier(.22,1.2,.36,1) forwards;
+}
+.reel-scene.active .msg-chip:nth-child(2) { animation-delay: 40ms; }
+.reel-scene.active .msg-chip:nth-child(3) { animation-delay: 80ms; }
+.reel-scene.active .msg-chip:nth-child(4) { animation-delay: 120ms; }
+.reel-scene.active .msg-chip:nth-child(5) { animation-delay: 160ms; }
+.reel-scene.active .msg-chip:nth-child(6) { animation-delay: 200ms; }
+@keyframes chipSlam {
+  to { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+}
+
+/* Scene 2: One-line command prompt */
+.cmd-slam-box {
+  width: min(760px, 96%); margin-top: 22px; padding: 18px 22px;
+  border-radius: 18px; background: #141418;
+  border: 1px solid rgba(239, 91, 37, 0.55);
+  box-shadow: 0 0 0 1px rgba(239, 91, 37, 0.25), 0 24px 60px -18px rgba(239, 91, 37, 0.35);
+  text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 14px;
+}
+.cmd-type { font-size: clamp(16px, 2.2vw, 22px); font-weight: 700; color: #fff; min-height: 32px; }
+.caret { display: inline-block; width: 2px; height: 1.1em; background: var(--accent); margin-left: 3px; vertical-align: -2px; animation: blink 0.7s step-end infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.cmd-send {
+  padding: 9px 18px; border-radius: 12px; background: var(--accent); color: #fff;
+  font-family: var(--mono); font-size: 12px; font-weight: 800; flex-shrink: 0;
+}
+
+/* Scene 3: Card 2.0 Triage */
+.triage-cols {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
+  width: min(860px, 98%); margin-top: 22px; text-align: left;
+}
+.triage-card {
+  padding: 17px 18px; border-radius: 16px; background: #16161b;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  opacity: 0; transform: translateY(16px);
+}
+.reel-scene.active .triage-card { animation: riseIn 260ms cubic-bezier(.22,1,.36,1) forwards; }
+.reel-scene.active .triage-card:nth-child(2) { animation-delay: 70ms; }
+.reel-scene.active .triage-card:nth-child(3) { animation-delay: 140ms; }
+@keyframes riseIn { to { opacity: 1; transform: translateY(0); } }
+.tc-num { font-family: var(--mono); font-size: 36px; font-weight: 900; line-height: 1; margin: 6px 0; }
+.tc-lbl { font-size: 12.5px; font-weight: 700; color: #f4f4f5; }
+.tc-note { font-size: 12px; color: #8a8a94; margin-top: 6px; line-height: 1.5; }
+.triage-card.hot { border-color: rgba(239, 91, 37, 0.5); background: rgba(239, 91, 37, 0.08); }
+.triage-card.hot .tc-num { color: var(--accent); }
+.triage-card.mid .tc-num { color: #60a5fa; }
+.triage-card.done .tc-num { color: #4ade80; text-decoration: line-through; opacity: 0.72; }
+
+/* Scene 4: Identity Delegate -> Long Doc Sync */
+.relay-row {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
+  width: min(880px, 98%); margin-top: 22px; align-items: stretch;
+}
+.relay-box {
+  padding: 17px 18px; border-radius: 16px; background: #16161b;
+  border: 1px solid rgba(255, 255, 255, 0.1); text-align: left;
+  opacity: 0; transform: translateX(-14px);
+}
+.reel-scene.active .relay-box { animation: slideR 260ms cubic-bezier(.22,1,.36,1) forwards; }
+.reel-scene.active .relay-box:nth-child(2) { animation-delay: 80ms; border-color: rgba(96, 165, 250, 0.45); }
+.reel-scene.active .relay-box:nth-child(3) { animation-delay: 160ms; border-color: rgba(74, 222, 128, 0.45); }
+@keyframes slideR { to { opacity: 1; transform: translateX(0); } }
+.rb-tag { font-family: var(--mono); font-size: 11px; color: var(--accent); font-weight: 700; margin-bottom: 6px; }
+.rb-t { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+.rb-d { font-size: 12.5px; color: #a1a1aa; line-height: 1.55; }
+
+/* Scene 5: Yunxiao Flow Strip */
+.yx-flow {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  flex-wrap: wrap; width: min(900px, 98%); margin-top: 24px;
+}
+.yx-step {
+  padding: 12px 17px; border-radius: 14px; background: #16161b;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 14px; font-weight: 700; color: #a1a1aa;
+  opacity: 0; transform: scale(0.92);
+}
+.reel-scene.active .yx-step { animation: yxPop 220ms cubic-bezier(.22,1.25,.36,1) forwards; }
+.reel-scene.active .yx-step:nth-child(1) { animation-delay: 0ms; }
+.reel-scene.active .yx-step:nth-child(3) { animation-delay: 55ms; }
+.reel-scene.active .yx-step:nth-child(5) { animation-delay: 110ms; }
+.reel-scene.active .yx-step:nth-child(7) { animation-delay: 165ms; }
+.reel-scene.active .yx-step:nth-child(9) { animation-delay: 220ms; background: #16a34a; color: #fff; border-color: transparent; box-shadow: 0 0 28px rgba(22, 163, 74, 0.45); }
+.yx-arrow { color: var(--accent); font-family: var(--mono); font-weight: 800; opacity: 0; }
+.reel-scene.active .yx-arrow { animation: yxPop 220ms cubic-bezier(.22,1.25,.36,1) forwards; }
+.reel-scene.active .yx-arrow:nth-child(2) { animation-delay: 28ms; }
+.reel-scene.active .yx-arrow:nth-child(4) { animation-delay: 83ms; }
+.reel-scene.active .yx-arrow:nth-child(6) { animation-delay: 138ms; }
+.reel-scene.active .yx-arrow:nth-child(8) { animation-delay: 193ms; }
+@keyframes yxPop { to { opacity: 1; transform: scale(1); color: #fff; } }
+
+/* Scene 6: Emergency DING Red Flash */
+.reel-scene.alert-bg {
+  inset: 0; padding: 16px 32px 24px;
+  background: radial-gradient(660px 360px at 50% 50%, rgba(239, 68, 68, 0.28), transparent 72%);
+}
+.ding-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 15px; border-radius: 999px;
+  background: rgba(239, 68, 68, 0.18); border: 1px solid rgba(239, 68, 68, 0.55);
+  color: #ff8a8a; font-family: var(--mono); font-size: 12.5px; font-weight: 800;
+  margin-bottom: 14px; animation: dingShake 0.45s ease-in-out infinite alternate;
+}
+@keyframes dingShake { from { transform: translateX(-2px); } to { transform: translateX(2px); } }
+.ding-steps {
+  display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 20px;
+}
+.ding-chip {
+  padding: 9px 15px; border-radius: 12px; background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12); font-size: 13px; font-weight: 600; color: #f4f4f5;
+  opacity: 0; transform: translateY(10px);
+}
+.reel-scene.active .ding-chip { animation: riseIn 220ms cubic-bezier(.22,1,.36,1) forwards; }
+.reel-scene.active .ding-chip:nth-child(2) { animation-delay: 50ms; }
+.reel-scene.active .ding-chip:nth-child(3) { animation-delay: 100ms; }
+.reel-scene.active .ding-chip:nth-child(4) { animation-delay: 150ms; }
+.ding-chip.ok { border-color: rgba(74, 222, 128, 0.45); color: #4ade80; }
+
+/* Scene 7: Failover / Resilience Split */
+.res-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
+  width: min(860px, 98%); margin-top: 22px;
+}
+.res-card {
+  padding: 18px 18px; border-radius: 16px; background: #141418;
+  border: 1px solid rgba(255, 255, 255, 0.1); text-align: left;
+  opacity: 0; transform: translateY(14px);
+}
+.reel-scene.active .res-card { animation: riseIn 250ms cubic-bezier(.22,1,.36,1) forwards; }
+.reel-scene.active .res-card:nth-child(2) { animation-delay: 70ms; }
+.reel-scene.active .res-card:nth-child(3) { animation-delay: 140ms; }
+.res-from { font-size: 12px; color: #71717a; text-decoration: line-through; font-family: var(--mono); }
+.res-to { font-size: 16px; font-weight: 800; color: #4ade80; margin: 6px 0 8px; }
+.res-d { font-size: 12.5px; color: #a1a1aa; }
+
+/* Scene 8: Finale */
+.finale-stats {
+  display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin: 20px 0 22px;
+}
+.f-pill {
+  padding: 10px 18px; border-radius: 14px; background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1); font-size: 14px; color: #e4e4e7; font-weight: 600;
+  opacity: 0; transform: translateY(10px);
+}
+.reel-scene.active .f-pill { animation: riseIn 220ms cubic-bezier(.22,1,.36,1) forwards; }
+.reel-scene.active .f-pill:nth-child(2) { animation-delay: 50ms; }
+.reel-scene.active .f-pill:nth-child(3) { animation-delay: 100ms; }
+.reel-scene.active .f-pill:nth-child(4) { animation-delay: 150ms; }
+.f-pill b { font-family: var(--mono); color: #4ade80; margin-right: 4px; }
+
+/* Chapter pills below reel */
+.reel-chapters {
+  display: flex; gap: 6px; flex-wrap: wrap; justify-content: center;
+  padding: 0 18px 15px; position: relative; z-index: 9;
+}
+.rc-btn {
+  padding: 5px 11px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04); color: #a1a1aa;
+  font-family: var(--mono); font-size: 11px; font-weight: 600; cursor: pointer;
+  transition: all 140ms ease;
+}
+.rc-btn:hover { color: #fff; border-color: rgba(255, 255, 255, 0.28); }
+.rc-btn.active { background: var(--accent); color: #fff; border-color: transparent; }
+
+@media (max-width: 780px) {
+  .reel-stage { height: 520px; padding: 14px 16px 20px; }
+  .reel-scene { inset: 14px 16px 20px; }
+  .reel-scene.alert-bg { inset: 0; padding: 14px 16px 20px; }
+  .triage-cols, .relay-row, .res-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ding-pill, .caret, .reel-rec, .reel-scene.active,
+  .reel-scene.active .msg-chip, .reel-scene.active .triage-card,
+  .reel-scene.active .relay-box, .reel-scene.active .yx-step,
+  .reel-scene.active .ding-chip, .reel-scene.active .res-card,
+  .reel-scene.active .f-pill, .reel-scene.active .yx-arrow {
+    animation: none; opacity: 1; transform: none;
+  }
+}
+
 /* Metrics Strip */
 .metrics-band {
   border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
@@ -796,6 +1079,7 @@ footer {
     </a>
     <nav class="nav-links">
       <a href="#preview">交互预览</a>
+      <a href="#reel">高燃快闪</a>
       <a href="#features">核心优势</a>
       <a href="#architecture">五层架构</a>
       <a href="#wizard">6 步向导</a>
@@ -983,6 +1267,169 @@ footer {
     <div><div class="metric-num mono"><span class="cnt" data-to="0">0</span></div><div class="metric-lbl">私有标记泄露（硬门禁）</div></div>
   </div>
 </div>
+
+<!-- High-Tension 8-Scene Kinetic Story Reel -->
+<section class="wrap blk" id="reel" style="padding:30px 0 44px;">
+  <div class="sec-head reveal">
+    <div class="sec-kicker">A DAY IN 24 SECONDS</div>
+    <h2>一天 24 秒，看清它怎么替你干活</h2>
+    <p>早上未读炸屏、一句话接管、长文档拆解、云效闭环、紧急 DING、容灾与日报周报——8 个切片连切。</p>
+  </div>
+
+  <div class="reel-shell reveal" id="reel-shell">
+    <div class="reel-progress" id="reel-progress"></div>
+    <div class="reel-chrome">
+      <span class="reel-badge"><i class="reel-rec"></i><span id="reel-timecode">08:59 · SCENE 01/08</span></span>
+      <div class="reel-ctrls">
+        <button class="arch-btn on" type="button" id="reel-play-btn">❚❚ 暂停</button>
+        <button class="arch-btn" type="button" id="reel-replay-btn">↻ 重播</button>
+      </div>
+    </div>
+
+    <div class="reel-stage" id="reel-stage">
+      <div class="reel-flash" id="reel-flash"></div>
+
+      <!-- 01: Morning Message Tsunami -->
+      <div class="reel-scene active" data-tc="08:59 · SCENE 01/08" data-dur="2600">
+        <div class="rs-kicker red">MORNING INBOX</div>
+        <h3 class="rs-slam">醒来，<span class="red">37 条</span>未读炸屏</h3>
+        <p class="rs-sub">联调催办、客户加急、审批提醒、十几页对接长文档……全堆在一起。</p>
+        <div class="tsunami-grid">
+          <span class="msg-chip">接口联调对齐 <b>12</b></span>
+          <span class="msg-chip">昨日对接方案确认 <b>7</b></span>
+          <span class="msg-chip">18 页技术文档待评审 <b>1</b></span>
+          <span class="msg-chip">云效单据状态催更 <b>5</b></span>
+          <span class="msg-chip">紧急告警加急提醒 <b>3</b></span>
+          <span class="msg-chip">权限与发布待拍板 <b>9</b></span>
+        </div>
+      </div>
+
+      <!-- 02: One Sentence Command -->
+      <div class="reel-scene" data-tc="09:00 · SCENE 02/08" data-dur="2800">
+        <div class="rs-kicker">ONE COMMAND</div>
+        <h3 class="rs-slam">只对主 Hub <em>说一句</em></h3>
+        <div class="cmd-slam-box">
+          <div class="cmd-type"><span id="reel-typed"></span><span class="caret"></span></div>
+          <span class="cmd-send">ENTER ↵</span>
+        </div>
+        <p class="rs-sub">手机 Lark 发出去就能去洗漱——主脑立刻拉起实证排查与梳理。</p>
+      </div>
+
+      <!-- 03: Instant Triage Card 2.0 -->
+      <div class="reel-scene" data-tc="09:00 · SCENE 03/08" data-dur="2900">
+        <div class="rs-kicker">CARD 2.0 · TRIAGE</div>
+        <h3 class="rs-slam"><em>1.8 秒</em>，整理成拍板清单</h3>
+        <div class="triage-cols">
+          <div class="triage-card hot">
+            <div class="tc-lbl">需拍板 / 阻塞</div>
+            <div class="tc-num">2</div>
+            <div class="tc-note">仅留真正要你决定的事：确认对接人、批准上线窗口。</div>
+          </div>
+          <div class="triage-card mid">
+            <div class="tc-lbl">按节奏推进中</div>
+            <div class="tc-num">6</div>
+            <div class="tc-note">一句话说清卡点在谁那、做到哪一步，零冗余流水账。</div>
+          </div>
+          <div class="triage-card done">
+            <div class="tc-lbl">已结案自动剔除</div>
+            <div class="tc-num">29</div>
+            <div class="tc-note">核验实际落地态，不再把已解决的旧消息反复端上来。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 04: Send as Identity + Long Doc -->
+      <div class="reel-scene" data-tc="09:02 · SCENE 04/08" data-dur="3100">
+        <div class="rs-kicker">ACT ON YOUR BEHALF</div>
+        <h3 class="rs-slam">你点头，它<em>直接对接</em></h3>
+        <div class="relay-row">
+          <div class="relay-box">
+            <div class="rb-tag">01 · CONFIRM</div>
+            <div class="rb-t">逐项确认找谁对接</div>
+            <div class="rb-d">卡片上点「确认发起」，Bot 即以授权身份发出正式对接消息。</div>
+          </div>
+          <div class="relay-box">
+            <div class="rb-tag">02 · LONG DOC</div>
+            <div class="rb-t">对方甩来 18 页长文档</div>
+            <div class="rb-d">自动拉取飞书云文档全文，提炼字段差异、依赖项与风险清单。</div>
+          </div>
+          <div class="relay-box">
+            <div class="rb-tag">03 · KNOWLEDGE</div>
+            <div class="rb-t">拆解 6 条待办入库</div>
+            <div class="rb-d">回写 Lark Wiki 知识库编排与委托台账，后续 Worker 直接按图施工。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 05: Yunxiao Workflow -->
+      <div class="reel-scene" data-tc="11:30 · SCENE 05/08" data-dur="2800">
+        <div class="rs-kicker">END-TO-END WORKFLOW</div>
+        <h3 class="rs-slam">云效流程，<em>全自动跟进</em></h3>
+        <p class="rs-sub">从改状态、写 spec 留痕、代码实现、对抗审查到待测试回写，全程有据可查。</p>
+        <div class="yx-flow">
+          <span class="yx-step">切「处理中」</span><span class="yx-arrow">→</span>
+          <span class="yx-step">写 spec 留痕</span><span class="yx-arrow">→</span>
+          <span class="yx-step">Worker 并行开发</span><span class="yx-arrow">→</span>
+          <span class="yx-step">双模型对抗审查</span><span class="yx-arrow">→</span>
+          <span class="yx-step">待测试 + Lark 通知</span>
+        </div>
+      </div>
+
+      <!-- 06: Emergency P0 DING -->
+      <div class="reel-scene alert-bg" data-tc="14:17 · SCENE 06/08" data-dur="2800">
+        <span class="ding-pill">● 紧急 DING · P0 生产告警</span>
+        <h3 class="rs-slam">异常秒响，<span class="red">不漏一件大事</span></h3>
+        <p class="rs-sub">普通进度静默汇总，唯有真故障与阻塞立刻加急通知并启动只读排障。</p>
+        <div class="ding-steps">
+          <span class="ding-chip">只读日志秒级定位</span>
+          <span class="ding-chip">影响范围快报</span>
+          <span class="ding-chip">止血方案待拍板</span>
+          <span class="ding-chip ok">✓ 修复留痕 · 同步全群</span>
+        </div>
+      </div>
+
+      <!-- 07: Disaster Recovery & Failover -->
+      <div class="reel-scene" data-tc="16:45 · SCENE 07/08" data-dur="2900">
+        <div class="rs-kicker green">ZERO-DOWNTIME RESILIENCE</div>
+        <h3 class="rs-slam">遇到故障，<span class="green">自己扛过去</span></h3>
+        <div class="res-grid">
+          <div class="res-card">
+            <div class="res-from">主模型配额耗尽</div>
+            <div class="res-to">→ 免费替补无缝顶上</div>
+            <div class="res-d">第二视角与辅助任务自动回落，流程绝不半路卡死。</div>
+          </div>
+          <div class="res-card">
+            <div class="res-from">CLI 后台强制更新</div>
+            <div class="res-to">→ 忙时跳过 · --drain</div>
+            <div class="res-d">在途任务跑完再重启，零强杀、零脏状态。</div>
+          </div>
+          <div class="res-card">
+            <div class="res-from">本地异常或误操作</div>
+            <div class="res-to">→ 29 表定时快照容灾</div>
+            <div class="res-d">SCM 5 服务崩溃自动拉起，幂等恢复有账可查。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 08: Daily / Weekly Report & Finale -->
+      <div class="reel-scene" data-tc="20:00 · SCENE 08/08" data-dur="3400">
+        <div class="rs-kicker green">DAILY &amp; WEEKLY DIGEST</div>
+        <h3 class="rs-slam">日报周报，<span class="green">准时送达</span></h3>
+        <div class="finale-stats">
+          <span class="f-pill"><b>14</b>项推进中</span>
+          <span class="f-pill"><b>5</b>项已结案</span>
+          <span class="f-pill"><b>1</b>项需拍板</span>
+          <span class="f-pill"><b>0</b>条废话</span>
+        </div>
+        <a class="btn btn-accent magnetic" href="https://github.com/phily027/lark-hub-studio/releases/download/v1.0.3/LarkHubStudio-Setup-1.0.3.exe">
+          立即下载 v1.0.3 · 把这套装到你的电脑
+        </a>
+      </div>
+    </div>
+
+    <div class="reel-chapters" id="reel-chapters"></div>
+  </div>
+</section>
 
 <!-- Cursor-Lit Asymmetric Bento -->
 <section class="wrap blk" id="features">
@@ -1839,6 +2286,102 @@ footer {
     node.addEventListener('mouseenter', () => { cap.textContent = node.dataset.cap; });
   });
 
+  // ===== High-Tension 8-Scene Kinetic Story Reel =====
+  const reelShell = document.getElementById('reel-shell');
+  const reelScenes = [...document.querySelectorAll('.reel-scene')];
+  const reelProg = document.getElementById('reel-progress');
+  const reelChaps = document.getElementById('reel-chapters');
+  const reelTc = document.getElementById('reel-timecode');
+  const reelFlash = document.getElementById('reel-flash');
+  const reelPlayBtn = document.getElementById('reel-play-btn');
+  const reelReplayBtn = document.getElementById('reel-replay-btn');
+  const reelTyped = document.getElementById('reel-typed');
+  const CHAP_LABELS = ['01 消息海啸', '02 一句话', '03 拍板清单', '04 代发对接', '05 云效闭环', '06 紧急DING', '07 容灾自愈', '08 日报周报'];
+  const CMD_TEXT = '看看我的消息，给我整理一下，推进昨天的对接方案';
+
+  if (reelShell && reelScenes.length) {
+    reelProg.innerHTML = reelScenes.map((_, i) => `<div class="rp-seg" data-i="${i}"><div class="rp-fill"></div></div>`).join('');
+    reelChaps.innerHTML = CHAP_LABELS.map((l, i) => `<button class="rc-btn" type="button" data-i="${i}">${l}</button>`).join('');
+    const segs = [...reelProg.querySelectorAll('.rp-seg')];
+    const chapBtns = [...reelChaps.querySelectorAll('.rc-btn')];
+
+    let rIdx = 0, rElapsed = 0, rLast = 0, rPlaying = !reduced, rVisible = false, typeTimer = null;
+
+    function runTypewriter() {
+      clearInterval(typeTimer);
+      if (!reelTyped) return;
+      reelTyped.textContent = '';
+      if (reduced) { reelTyped.textContent = CMD_TEXT; return; }
+      let k = 0;
+      typeTimer = setInterval(() => {
+        k++;
+        reelTyped.textContent = CMD_TEXT.slice(0, k);
+        if (k >= CMD_TEXT.length) clearInterval(typeTimer);
+      }, 48);
+    }
+
+    function showReelScene(i, flash = true) {
+      clearInterval(typeTimer);
+      rIdx = (i + reelScenes.length) % reelScenes.length;
+      rElapsed = 0;
+      reelScenes.forEach((sc, idx) => {
+        if (idx === rIdx) {
+          sc.classList.remove('active'); void sc.offsetWidth; sc.classList.add('active');
+        } else sc.classList.remove('active');
+      });
+      segs.forEach((s, idx) => {
+        s.classList.toggle('done', idx < rIdx);
+        s.classList.toggle('cur', idx === rIdx);
+        const fill = s.querySelector('.rp-fill');
+        if (fill) fill.style.width = idx < rIdx ? '100%' : '0%';
+      });
+      chapBtns.forEach((b, idx) => b.classList.toggle('active', idx === rIdx));
+      reelTc.textContent = reelScenes[rIdx].dataset.tc || '';
+      if (flash && !reduced) {
+        reelFlash.classList.remove('pop'); void reelFlash.offsetWidth; reelFlash.classList.add('pop');
+      }
+      if (rIdx === 1) runTypewriter();
+    }
+
+    showReelScene(0, false);
+    segs.forEach(s => s.addEventListener('click', () => showReelScene(Number(s.dataset.i))));
+    chapBtns.forEach(b => b.addEventListener('click', () => showReelScene(Number(b.dataset.i))));
+    reelPlayBtn.addEventListener('click', () => {
+      rPlaying = !rPlaying;
+      reelPlayBtn.classList.toggle('on', rPlaying);
+      reelPlayBtn.textContent = rPlaying ? '❚❚ 暂停' : '▶ 播放';
+    });
+    reelReplayBtn.addEventListener('click', () => {
+      rPlaying = true;
+      reelPlayBtn.classList.add('on');
+      reelPlayBtn.textContent = '❚❚ 暂停';
+      showReelScene(0, true);
+    });
+    document.addEventListener('keydown', e => {
+      if (!rVisible || e.target.closest('input,button,textarea')) return;
+      if (e.code === 'Space') { e.preventDefault(); reelPlayBtn.click(); }
+      else if (e.code === 'ArrowRight') showReelScene(rIdx + 1, true);
+      else if (e.code === 'ArrowLeft') showReelScene(rIdx - 1, true);
+    });
+    new IntersectionObserver(es => { rVisible = es[0].isIntersecting; }, { threshold: 0.25 }).observe(reelShell);
+
+    function tickReel(ts) {
+      if (!rLast) rLast = ts;
+      const dt = Math.min(100, ts - rLast);
+      rLast = ts;
+      if (rPlaying && rVisible) {
+        const dur = Number(reelScenes[rIdx].dataset.dur || 2800);
+        rElapsed += dt;
+        const pct = Math.min(100, (rElapsed / dur) * 100);
+        const curFill = segs[rIdx]?.querySelector('.rp-fill');
+        if (curFill) curFill.style.width = `${pct.toFixed(1)}%`;
+        if (rElapsed >= dur) showReelScene(rIdx + 1, true);
+      }
+      requestAnimationFrame(tickReel);
+    }
+    requestAnimationFrame(tickReel);
+  }
+
   // Scroll reveal + number count-up
   const revObs = new IntersectionObserver(es => {
     es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); revObs.unobserve(en.target); } });
@@ -1892,6 +2435,7 @@ footer {
     { label: '跳转到 交互预览 · 仪表盘', k: 'TAB', run: () => { switchPane('dash'); location.hash = '#preview'; } },
     { label: '跳转到 交互预览 · 6 步向导', k: 'TAB', run: () => { switchPane('wiz'); location.hash = '#preview'; } },
     { label: '跳转到 交互预览 · Lark 知识库编排', k: 'TAB', run: () => { switchPane('kb'); location.hash = '#preview'; } },
+    { label: '跳转到 高燃快闪 · 一天工作节奏', k: 'REEL', run: () => { location.hash = '#reel'; } },
     { label: '跳转到 五层工程架构蓝图', k: 'GO', run: () => { location.hash = '#architecture'; } },
     { label: '跳转到 核心架构', k: 'GO', run: () => { location.hash = '#features'; } },
     { label: '跳转到 支付宝打赏支持', k: 'GO', run: () => { location.hash = '#support'; } },
