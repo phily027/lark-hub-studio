@@ -385,12 +385,47 @@ button { font-family: inherit; }
 .rs-kicker.red { color: #ff4d4f; }
 .rs-kicker.green { color: #4ade80; }
 .rs-slam {
-  font-size: clamp(36px, 5vw, 64px); font-weight: 900; line-height: 1.04;
-  letter-spacing: -0.045em; margin: 0; color: #ffffff;
+  font-size: clamp(34px, 4.9vw, 62px); font-weight: 900; line-height: 1.08;
+  letter-spacing: -0.04em; margin: 0; color: #ffffff;
 }
 .rs-slam em { font-style: normal; color: var(--accent); }
 .rs-slam .red { color: #ff4d4f; }
 .rs-slam .green { color: #4ade80; }
+/* Per-char kinetic punch typography */
+.rs-slam .kc {
+  display: inline-block;
+  transform-origin: center 72%;
+  opacity: 0;
+  transform: scale(var(--s0, 1.5)) translateY(var(--y0, 8px)) rotate(var(--r0, 0deg));
+  font-size: var(--fs, 1em);
+}
+.rs-slam .kc-sp { display: inline-block; width: 0.24em; }
+.reel-scene.active .rs-slam .kc {
+  animation: charPunch 280ms cubic-bezier(.16, 1.38, .3, 1) var(--d, 0ms) forwards;
+}
+.reel-scene.active .rs-slam .kc.acc {
+  animation-name: charPunchAcc;
+  animation-duration: 330ms;
+}
+@keyframes charPunch {
+  0% { opacity: 0; transform: scale(var(--s0, 1.55)) translateY(var(--y0, 10px)) rotate(var(--r0, 0deg)); }
+  62% { opacity: 1; transform: scale(0.94) translateY(-2px) rotate(0deg); }
+  100% { opacity: 1; transform: scale(1) translateY(0) rotate(0deg); }
+}
+@keyframes charPunchAcc {
+  0% { opacity: 0; transform: scale(var(--s0, 2.2)) translateY(-14px) rotate(var(--r0, -5deg)); text-shadow: 0 0 28px currentColor; }
+  58% { opacity: 1; transform: scale(0.93) translateY(2px) rotate(0deg); text-shadow: 0 0 18px currentColor; }
+  100% { opacity: 1; transform: scale(1) translateY(0) rotate(0deg); text-shadow: 0 0 0 transparent; }
+}
+/* Subtle stage jolt on heavy impact beats */
+.reel-stage.kick { animation: stageKick 210ms cubic-bezier(.2,.9,.3,1); }
+@keyframes stageKick {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-4px, 3px); }
+  45% { transform: translate(3px, -3px); }
+  70% { transform: translate(-2px, 1px); }
+  100% { transform: translate(0, 0); }
+}
 .rs-sub { margin: 12px 0 0; font-size: 15.5px; color: #a1a1aa; max-width: 600px; }
 
 /* Scene 1: Message Tsunami */
@@ -423,18 +458,68 @@ button { font-family: inherit; }
 
 /* Scene 2: One-line command prompt */
 .cmd-slam-box {
-  width: min(760px, 96%); margin-top: 22px; padding: 18px 22px;
+  position: relative;
+  width: min(760px, 96%); margin-top: 22px; padding: 17px 20px 17px 22px;
   border-radius: 18px; background: #141418;
-  border: 1px solid rgba(239, 91, 37, 0.55);
-  box-shadow: 0 0 0 1px rgba(239, 91, 37, 0.25), 0 24px 60px -18px rgba(239, 91, 37, 0.35);
+  border: 1px solid rgba(239, 91, 37, 0.52);
+  box-shadow: 0 0 0 1px rgba(239, 91, 37, 0.22), 0 24px 60px -18px rgba(239, 91, 37, 0.3);
   text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  transition: border-color 180ms ease, box-shadow 220ms ease, transform 180ms cubic-bezier(.2,1.4,.3,1);
 }
-.cmd-type { font-size: clamp(16px, 2.2vw, 22px); font-weight: 700; color: #fff; min-height: 32px; }
-.caret { display: inline-block; width: 2px; height: 1.1em; background: var(--accent); margin-left: 3px; vertical-align: -2px; animation: blink 0.7s step-end infinite; }
+.cmd-slam-box.typing {
+  border-color: rgba(239, 91, 37, 0.85);
+  box-shadow: 0 0 0 2px rgba(239, 91, 37, 0.18), 0 24px 64px -16px rgba(239, 91, 37, 0.45);
+}
+.cmd-slam-box.fired {
+  border-color: #4ade80;
+  box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.2), 0 28px 70px -14px rgba(239, 91, 37, 0.52);
+  animation: boxFire 280ms cubic-bezier(.2,1.35,.35,1);
+}
+@keyframes boxFire {
+  0% { transform: scale(1); }
+  35% { transform: scale(0.985) translateY(2px); }
+  72% { transform: scale(1.018) translateY(-2px); }
+  100% { transform: scale(1) translateY(0); }
+}
+.cmd-ring {
+  position: absolute; inset: -2px; border-radius: 20px;
+  border: 2px solid rgba(239, 91, 37, 0.85); opacity: 0; pointer-events: none;
+}
+.cmd-slam-box.fired .cmd-ring { animation: ringWave 480ms cubic-bezier(.16,.9,.3,1) forwards; }
+@keyframes ringWave {
+  0% { opacity: 0.9; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.07, 1.32); }
+}
+.cmd-type-wrap { min-width: 0; flex: 1; }
+.cmd-type {
+  font-size: clamp(14.5px, 1.85vw, 20px); font-weight: 700; color: #fff;
+  min-height: 30px; line-height: 1.35; white-space: nowrap;
+}
+.cmd-type .tchar {
+  display: inline-block;
+  animation: keyPop 130ms cubic-bezier(.18,1.5,.35,1) both;
+}
+@keyframes keyPop {
+  0% { opacity: 0; transform: translateY(6px) scale(1.38); color: #ff8a5b; }
+  100% { opacity: 1; transform: translateY(0) scale(1); color: #ffffff; }
+}
+.cmd-meta {
+  margin-top: 4px; font-family: var(--mono); font-size: 11px; color: #71717a;
+  letter-spacing: 0.04em; transition: color 180ms ease;
+}
+.cmd-slam-box.fired .cmd-meta { color: #4ade80; font-weight: 700; }
+.caret { display: inline-block; width: 2.5px; height: 1.05em; background: var(--accent); margin-left: 3px; vertical-align: -3px; animation: blink 0.65s step-end infinite; }
+.cmd-slam-box.typing .caret { animation: none; opacity: 1; }
+.cmd-slam-box.fired .caret { display: none; }
 @keyframes blink { 50% { opacity: 0; } }
 .cmd-send {
-  padding: 9px 18px; border-radius: 12px; background: var(--accent); color: #fff;
+  padding: 10px 18px; border-radius: 12px; background: var(--accent); color: #fff;
   font-family: var(--mono); font-size: 12px; font-weight: 800; flex-shrink: 0;
+  transition: transform 120ms ease, background 180ms ease, box-shadow 180ms ease;
+}
+.cmd-send.hit {
+  background: #16a34a; transform: scale(0.92);
+  box-shadow: 0 0 24px rgba(22, 163, 74, 0.55);
 }
 
 /* Scene 3: Card 2.0 Triage */
@@ -580,13 +665,15 @@ button { font-family: inherit; }
   .reel-scene { inset: 14px 16px 20px; }
   .reel-scene.alert-bg { inset: 0; padding: 14px 16px 20px; }
   .triage-cols, .relay-row, .res-grid { grid-template-columns: 1fr; }
+  .cmd-type { white-space: normal; font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ding-pill, .caret, .reel-rec, .reel-scene.active,
   .reel-scene.active .msg-chip, .reel-scene.active .triage-card,
   .reel-scene.active .relay-box, .reel-scene.active .yx-step,
   .reel-scene.active .ding-chip, .reel-scene.active .res-card,
-  .reel-scene.active .f-pill, .reel-scene.active .yx-arrow {
+  .reel-scene.active .f-pill, .reel-scene.active .yx-arrow,
+  .reel-scene.active .rs-slam .kc, .cmd-type .tchar, .reel-stage.kick {
     animation: none; opacity: 1; transform: none;
   }
 }
@@ -1305,12 +1392,16 @@ footer {
       </div>
 
       <!-- 02: One Sentence Command -->
-      <div class="reel-scene" data-tc="09:00 · SCENE 02/08" data-dur="2800">
+      <div class="reel-scene" data-tc="09:00 · SCENE 02/08" data-dur="3400">
         <div class="rs-kicker">ONE COMMAND</div>
         <h3 class="rs-slam">只对主 Hub <em>说一句</em></h3>
-        <div class="cmd-slam-box">
-          <div class="cmd-type"><span id="reel-typed"></span><span class="caret"></span></div>
-          <span class="cmd-send">ENTER ↵</span>
+        <div class="cmd-slam-box" id="cmd-slam-box">
+          <div class="cmd-ring" aria-hidden="true"></div>
+          <div class="cmd-type-wrap">
+            <div class="cmd-type"><span id="reel-typed"></span><span class="caret"></span></div>
+            <div class="cmd-meta" id="cmd-meta">等待指令输入…</div>
+          </div>
+          <span class="cmd-send" id="cmd-send">ENTER ↵</span>
         </div>
         <p class="rs-sub">手机 Lark 发出去就能去洗漱——主脑立刻拉起实证排查与梳理。</p>
       </div>
@@ -2296,8 +2387,70 @@ footer {
   const reelPlayBtn = document.getElementById('reel-play-btn');
   const reelReplayBtn = document.getElementById('reel-replay-btn');
   const reelTyped = document.getElementById('reel-typed');
+  const reelStage = document.getElementById('reel-stage');
+  const cmdBox = document.getElementById('cmd-slam-box');
+  const cmdSend = document.getElementById('cmd-send');
+  const cmdMeta = document.getElementById('cmd-meta');
   const CHAP_LABELS = ['01 消息海啸', '02 一句话', '03 拍板清单', '04 代发对接', '05 云效闭环', '06 紧急DING', '07 容灾自愈', '08 日报周报'];
   const CMD_TEXT = '看看我的消息，给我整理一下，推进昨天的对接方案';
+
+  // Split every .rs-slam headline into per-char kinetic spans with varied size & slam angle
+  function splitSlamHeadlines() {
+    const scales = [1.62, 0.58, 1.48, 0.66, 1.72, 0.72, 1.4, 0.6];
+    const rots = [-6, 4, -3.5, 5, -4.5, 3, -5, 4.5];
+    const smallPunct = new Set(['，', '。', '、', '！', '·', '：']);
+    const restSizes = [1.06, 0.84, 1.11, 0.88, 1.07, 0.83];
+    document.querySelectorAll('.rs-slam').forEach(h => {
+      let ci = 0;
+      function build(node, isAcc) {
+        const frag = document.createDocumentFragment();
+        node.childNodes.forEach(ch => {
+          if (ch.nodeType === Node.TEXT_NODE) {
+            for (const c of ch.textContent) {
+              if (c === ' ') {
+                const sp = document.createElement('span');
+                sp.className = 'kc-sp';
+                frag.appendChild(sp);
+                continue;
+              }
+              const s = document.createElement('span');
+              s.className = isAcc ? 'kc acc' : 'kc';
+              s.textContent = c;
+              const isP = smallPunct.has(c);
+              const delay = ci * (isAcc ? 52 : 38) + (isAcc && ci > 0 ? 45 : 0);
+              const fs = isAcc ? (c === ' ' ? 1 : 1.22) : (isP ? 0.78 : restSizes[ci % restSizes.length]);
+              const s0 = isAcc ? 2.15 : scales[ci % scales.length];
+              const y0 = isAcc ? -14 : (ci % 2 === 0 ? 11 : -10);
+              const r0 = isAcc ? (ci % 2 === 0 ? -5.5 : 4.5) : rots[ci % rots.length];
+              s.style.setProperty('--d', `${delay}ms`);
+              s.style.setProperty('--fs', `${fs.toFixed(2)}em`);
+              s.style.setProperty('--s0', String(s0));
+              s.style.setProperty('--y0', `${y0}px`);
+              s.style.setProperty('--r0', `${r0}deg`);
+              frag.appendChild(s);
+              ci++;
+            }
+          } else if (ch.nodeType === Node.ELEMENT_NODE) {
+            const clone = ch.cloneNode(false);
+            clone.appendChild(build(ch, true));
+            frag.appendChild(clone);
+          }
+        });
+        return frag;
+      }
+      const next = build(h, false);
+      h.innerHTML = '';
+      h.appendChild(next);
+    });
+  }
+  splitSlamHeadlines();
+
+  function triggerKick() {
+    if (!reelStage || reduced) return;
+    reelStage.classList.remove('kick');
+    void reelStage.offsetWidth;
+    reelStage.classList.add('kick');
+  }
 
   if (reelShell && reelScenes.length) {
     reelProg.innerHTML = reelScenes.map((_, i) => `<div class="rp-seg" data-i="${i}"><div class="rp-fill"></div></div>`).join('');
@@ -2305,23 +2458,53 @@ footer {
     const segs = [...reelProg.querySelectorAll('.rp-seg')];
     const chapBtns = [...reelChaps.querySelectorAll('.rc-btn')];
 
-    let rIdx = 0, rElapsed = 0, rLast = 0, rPlaying = !reduced, rVisible = false, typeTimer = null;
+    let rIdx = 0, rElapsed = 0, rLast = 0, rPlaying = !reduced, rVisible = false, typeTimers = [], firstSeen = false;
+
+    function clearTypeTimers() {
+      typeTimers.forEach(id => clearTimeout(id));
+      typeTimers = [];
+    }
 
     function runTypewriter() {
-      clearInterval(typeTimer);
+      clearTypeTimers();
       if (!reelTyped) return;
-      reelTyped.textContent = '';
-      if (reduced) { reelTyped.textContent = CMD_TEXT; return; }
-      let k = 0;
-      typeTimer = setInterval(() => {
-        k++;
-        reelTyped.textContent = CMD_TEXT.slice(0, k);
-        if (k >= CMD_TEXT.length) clearInterval(typeTimer);
-      }, 48);
+      reelTyped.innerHTML = '';
+      cmdBox?.classList.remove('typing', 'fired');
+      cmdSend?.classList.remove('hit');
+      if (cmdMeta) cmdMeta.textContent = '正在输入指令…';
+      if (reduced) {
+        reelTyped.textContent = CMD_TEXT;
+        if (cmdMeta) cmdMeta.textContent = '✓ 已发送 · 主脑接管中';
+        cmdBox?.classList.add('fired');
+        cmdSend?.classList.add('hit');
+        return;
+      }
+      cmdBox?.classList.add('typing');
+      let t = 260;
+      const chars = [...CMD_TEXT];
+      chars.forEach((c, idx) => {
+        const id = setTimeout(() => {
+          const sp = document.createElement('span');
+          sp.className = 'tchar';
+          sp.textContent = c;
+          reelTyped.appendChild(sp);
+        }, t);
+        typeTimers.push(id);
+        t += c === '，' ? 195 : (idx < 6 ? 48 : (idx < 13 ? 42 : 34));
+      });
+      // Fire ENTER slam right after last char lands
+      const fireId = setTimeout(() => {
+        cmdBox?.classList.remove('typing');
+        cmdBox?.classList.add('fired');
+        cmdSend?.classList.add('hit');
+        if (cmdMeta) cmdMeta.textContent = '✓ 已发送 · 主脑已接管，正在实证整理 37 条消息…';
+        triggerKick();
+      }, t + 190);
+      typeTimers.push(fireId);
     }
 
     function showReelScene(i, flash = true) {
-      clearInterval(typeTimer);
+      clearTypeTimers();
       rIdx = (i + reelScenes.length) % reelScenes.length;
       rElapsed = 0;
       reelScenes.forEach((sc, idx) => {
@@ -2340,18 +2523,20 @@ footer {
       if (flash && !reduced) {
         reelFlash.classList.remove('pop'); void reelFlash.offsetWidth; reelFlash.classList.add('pop');
       }
+      if (rIdx === 0 || rIdx === 5) triggerKick();
       if (rIdx === 1) runTypewriter();
     }
 
     showReelScene(0, false);
-    segs.forEach(s => s.addEventListener('click', () => showReelScene(Number(s.dataset.i))));
-    chapBtns.forEach(b => b.addEventListener('click', () => showReelScene(Number(b.dataset.i))));
+    segs.forEach(s => s.addEventListener('click', () => { firstSeen = true; showReelScene(Number(s.dataset.i)); }));
+    chapBtns.forEach(b => b.addEventListener('click', () => { firstSeen = true; showReelScene(Number(b.dataset.i)); }));
     reelPlayBtn.addEventListener('click', () => {
       rPlaying = !rPlaying;
       reelPlayBtn.classList.toggle('on', rPlaying);
       reelPlayBtn.textContent = rPlaying ? '❚❚ 暂停' : '▶ 播放';
     });
     reelReplayBtn.addEventListener('click', () => {
+      firstSeen = true;
       rPlaying = true;
       reelPlayBtn.classList.add('on');
       reelPlayBtn.textContent = '❚❚ 暂停';
@@ -2360,10 +2545,16 @@ footer {
     document.addEventListener('keydown', e => {
       if (!rVisible || e.target.closest('input,button,textarea')) return;
       if (e.code === 'Space') { e.preventDefault(); reelPlayBtn.click(); }
-      else if (e.code === 'ArrowRight') showReelScene(rIdx + 1, true);
-      else if (e.code === 'ArrowLeft') showReelScene(rIdx - 1, true);
+      else if (e.code === 'ArrowRight') { firstSeen = true; showReelScene(rIdx + 1, true); }
+      else if (e.code === 'ArrowLeft') { firstSeen = true; showReelScene(rIdx - 1, true); }
     });
-    new IntersectionObserver(es => { rVisible = es[0].isIntersecting; }, { threshold: 0.25 }).observe(reelShell);
+    new IntersectionObserver(es => {
+      rVisible = es[0].isIntersecting;
+      if (rVisible && !firstSeen) {
+        firstSeen = true;
+        if (rIdx === 0) showReelScene(0, false);
+      }
+    }, { threshold: 0.25 }).observe(reelShell);
 
     function tickReel(ts) {
       if (!rLast) rLast = ts;
