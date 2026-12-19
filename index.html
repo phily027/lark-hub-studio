@@ -640,6 +640,153 @@ footer {
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+/* ===== High-Craft 60fps Motion Choreography ===== */
+@keyframes heroRise {
+  from { opacity: 0; transform: translateY(22px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.hero .eyebrow { animation: heroRise 560ms cubic-bezier(.22,1,.36,1) 0ms both; }
+.hero h1 { animation: heroRise 640ms cubic-bezier(.22,1,.36,1) 70ms both; }
+.hero .hero-lead { animation: heroRise 640ms cubic-bezier(.22,1,.36,1) 140ms both; }
+.hero .hero-actions { animation: heroRise 640ms cubic-bezier(.22,1,.36,1) 210ms both; }
+.hero .hero-meta { animation: heroRise 640ms cubic-bezier(.22,1,.36,1) 280ms both; }
+.stage-sec { animation: heroRise 760ms cubic-bezier(.22,1,.36,1) 220ms both; }
+
+/* Animated gradient sheen on hero accent words */
+.hero h1 .hl {
+  background: linear-gradient(110deg, #ef5b25 0%, #ff8f5c 28%, #c2410c 52%, #ff7b3b 78%, #ef5b25 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: textSheen 5.5s ease-in-out infinite;
+}
+@keyframes textSheen {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Shimmer gleam on primary CTA buttons */
+.btn-accent, .nav-cta { position: relative; overflow: hidden; }
+.btn-accent::after, .nav-cta::after {
+  content: ""; position: absolute; top: -40%; left: -60%; width: 42%; height: 180%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.36), transparent);
+  transform: rotate(24deg); pointer-events: none;
+  animation: btnGleam 4.2s ease-in-out infinite;
+}
+@keyframes btnGleam {
+  0%, 62% { left: -60%; }
+  100% { left: 135%; }
+}
+
+/* Click ripple */
+.ripple-ring {
+  position: absolute; border-radius: 50%; pointer-events: none;
+  background: rgba(255, 255, 255, 0.38); transform: scale(0);
+  animation: rippleOut 520ms cubic-bezier(.22,1,.36,1) forwards;
+}
+@keyframes rippleOut { to { transform: scale(3.4); opacity: 0; } }
+
+/* Kinetic infinite capability marquee */
+.marquee {
+  overflow: hidden; border-bottom: 1px solid var(--line);
+  background: var(--bg); padding: 14px 0; position: relative;
+}
+.marquee::before, .marquee::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 96px; z-index: 2; pointer-events: none;
+}
+.marquee::before { left: 0; background: linear-gradient(90deg, var(--bg), transparent); }
+.marquee::after { right: 0; background: linear-gradient(270deg, var(--bg), transparent); }
+.marquee-track {
+  display: flex; width: max-content; gap: 14px;
+  animation: marqueeScroll 30s linear infinite;
+}
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.mq-pill {
+  display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+  padding: 6px 14px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--line);
+  font-size: 12.5px; font-weight: 600; color: var(--ink-2);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+}
+.mq-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+
+/* Animated ambient beam on Obsidian Download Slab */
+.dl-slab::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(115deg, transparent 36%, rgba(239, 91, 37, 0.1) 50%, transparent 64%);
+  background-size: 240% 100%;
+  animation: slabSweep 6.5s ease-in-out infinite;
+}
+@keyframes slabSweep {
+  0%, 100% { background-position: 120% 0; }
+  50% { background-position: -20% 0; }
+}
+
+/* Subtle pulsing security indicator in dark Bento card */
+.sec-badge b {
+  animation: secPulse 2.8s ease-in-out infinite;
+}
+.sec-badge:nth-child(2) b { animation-delay: 0.7s; }
+.sec-badge:nth-child(3) b { animation-delay: 1.4s; }
+@keyframes secPulse {
+  0%, 100% { opacity: 0.78; }
+  50% { opacity: 1; text-shadow: 0 0 12px rgba(74, 222, 128, 0.55); }
+}
+
+/* Staggered card entrance inside revealed grids */
+.bento .bcard, .track .tcard {
+  opacity: 0; transform: translateY(20px) scale(0.985);
+  transition: opacity 480ms cubic-bezier(.22,1,.36,1), transform 480ms cubic-bezier(.22,1,.36,1), border-color 180ms ease, box-shadow 180ms ease;
+}
+.bento.in .bcard, .track.in .tcard { opacity: 1; transform: translateY(0) scale(1); }
+.bento.in .bcard:nth-child(2), .track.in .tcard:nth-child(2) { transition-delay: 60ms; }
+.bento.in .bcard:nth-child(3), .track.in .tcard:nth-child(3) { transition-delay: 120ms; }
+.bento.in .bcard:nth-child(4), .track.in .tcard:nth-child(4) { transition-delay: 180ms; }
+.bento.in .bcard:nth-child(5), .track.in .tcard:nth-child(5) { transition-delay: 240ms; }
+.track.in .tcard:nth-child(6) { transition-delay: 300ms; }
+.bento.in .bcard:hover, .track.in .tcard:hover { transition-delay: 0ms; transform: translateY(-4px) scale(1.008); }
+
+/* Gentle floating motion on Alipay QR frame & stage ambient border */
+.qr-frame {
+  animation: qrFloat 5s ease-in-out infinite;
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+.qr-frame:hover { animation-play-state: paused; transform: scale(1.035) rotate(-1deg); box-shadow: 0 16px 36px -14px rgba(239, 91, 37, 0.35); }
+@keyframes qrFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Subtle breathing highlight ring around hero app stage */
+.stage-frame-glow {
+  position: relative;
+}
+.stage-frame-glow::after {
+  content: ""; position: absolute; left: 10%; right: 10%; bottom: -16px; height: 34px;
+  background: radial-gradient(50% 100% at 50% 0%, rgba(239, 91, 37, 0.16), transparent 72%);
+  pointer-events: none; z-index: -1;
+  animation: stageGlow 4.5s ease-in-out infinite;
+}
+@keyframes stageGlow {
+  0%, 100% { opacity: 0.65; transform: scaleX(0.94); }
+  50% { opacity: 1; transform: scaleX(1.04); }
+}
+
+/* Icon badge playful spring on card hover */
+.bcard:hover .bcard-ico { transform: scale(1.1) rotate(-4deg); background: var(--accent-soft); color: var(--accent-ink); border-color: rgba(239, 91, 37, 0.25); }
+.bcard.dark:hover .bcard-ico { background: rgba(239, 91, 37, 0.24); color: #ff8a5c; border-color: rgba(239, 91, 37, 0.4); }
+.bcard-ico { transition: transform 240ms cubic-bezier(.34,1.56,.64,1), background 180ms ease, color 180ms ease, border-color 180ms ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .eyebrow, .hero h1, .hero .hero-lead, .hero .hero-actions, .hero .hero-meta, .stage-sec,
+  .hero h1 .hl, .btn-accent::after, .nav-cta::after, .marquee-track, .dl-slab::after, .sec-badge b,
+  .qr-frame, .stage-frame-glow::after { animation: none !important; }
+  .bento .bcard, .track .tcard { opacity: 1 !important; transform: none !important; }
+}
+
 @media (max-width: 960px) {
   .bcard.span-2 { grid-column: span 1; }
   .bento, .track, .dl-slab { grid-template-columns: 1fr; }
@@ -724,7 +871,7 @@ footer {
     </div>
   </div>
 
-  <div class="stage-rig" id="stage-rig">
+  <div class="stage-rig stage-frame-glow" id="stage-rig">
     <div class="stage" id="stage">
       <div class="stage-chrome">
         <div class="chrome-left"><img src="assets/icon.png" alt=""><span>Lark Hub Studio</span></div>
@@ -860,6 +1007,33 @@ footer {
     <div><div class="metric-num mono"><span class="cnt" data-to="6">6</span></div><div class="metric-lbl">步可视化部署向导</div></div>
     <div><div class="metric-num mono"><span class="cnt" data-to="6">6</span></div><div class="metric-lbl">项 CLI 统一跟随最新</div></div>
     <div><div class="metric-num mono"><span class="cnt" data-to="0">0</span></div><div class="metric-lbl">私有标记泄露（硬门禁）</div></div>
+  </div>
+</div>
+
+<!-- Kinetic Infinite Feature Ticker -->
+<div class="marquee" aria-label="核心特性滚动条">
+  <div class="marquee-track">
+    <span class="mq-pill"><i class="mq-dot"></i>双 Bot 读写分轨</span>
+    <span class="mq-pill"><i class="mq-dot"></i>官方长连接免公网</span>
+    <span class="mq-pill"><i class="mq-dot"></i>6-CLI 统一跟随最新</span>
+    <span class="mq-pill"><i class="mq-dot"></i>Lark 云文档知识库自由编排</span>
+    <span class="mq-pill"><i class="mq-dot"></i>Windows DPAPI 本地零明文</span>
+    <span class="mq-pill"><i class="mq-dot"></i>平滑重载 --drain 不强杀任务</span>
+    <span class="mq-pill"><i class="mq-dot"></i>PostgreSQL 29 表事务围栏</span>
+    <span class="mq-pill"><i class="mq-dot"></i>Card 2.0 验收测试卡</span>
+    <span class="mq-pill"><i class="mq-dot"></i>0 私有标记泄露门禁</span>
+    <span class="mq-pill"><i class="mq-dot"></i>原地覆盖升级保留数据</span>
+    <!-- Seamless duplicate loop -->
+    <span class="mq-pill"><i class="mq-dot"></i>双 Bot 读写分轨</span>
+    <span class="mq-pill"><i class="mq-dot"></i>官方长连接免公网</span>
+    <span class="mq-pill"><i class="mq-dot"></i>6-CLI 统一跟随最新</span>
+    <span class="mq-pill"><i class="mq-dot"></i>Lark 云文档知识库自由编排</span>
+    <span class="mq-pill"><i class="mq-dot"></i>Windows DPAPI 本地零明文</span>
+    <span class="mq-pill"><i class="mq-dot"></i>平滑重载 --drain 不强杀任务</span>
+    <span class="mq-pill"><i class="mq-dot"></i>PostgreSQL 29 表事务围栏</span>
+    <span class="mq-pill"><i class="mq-dot"></i>Card 2.0 验收测试卡</span>
+    <span class="mq-pill"><i class="mq-dot"></i>0 私有标记泄露门禁</span>
+    <span class="mq-pill"><i class="mq-dot"></i>原地覆盖升级保留数据</span>
   </div>
 </div>
 
@@ -1243,6 +1417,32 @@ footer {
     el.textContent = m; el.classList.add('show');
     clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 2200);
   };
+
+  // Tactile click ripple on accent buttons & nav CTA
+  if (!reduced) {
+    document.querySelectorAll('.btn-accent, .nav-cta, .sp-btn').forEach(btn => {
+      btn.addEventListener('click', e => {
+        const r = btn.getBoundingClientRect();
+        const size = Math.max(r.width, r.height);
+        const ring = document.createElement('span');
+        ring.className = 'ripple-ring';
+        ring.style.width = ring.style.height = `${size}px`;
+        ring.style.left = `${e.clientX - r.left - size / 2}px`;
+        ring.style.top = `${e.clientY - r.top - size / 2}px`;
+        btn.appendChild(ring);
+        setTimeout(() => ring.remove(), 560);
+      });
+    });
+
+    // Subtle scroll-linked parallax drift on the 3D product stage
+    const stageEl = document.getElementById('stage-rig');
+    if (stageEl) {
+      window.addEventListener('scroll', () => {
+        const y = Math.min(28, window.scrollY * 0.045);
+        stageEl.style.transform = `translateY(${(-y).toFixed(1)}px)`;
+      }, { passive: true });
+    }
+  }
 
   // Scroll progress hairline
   const rail = document.getElementById('scroll-rail');
