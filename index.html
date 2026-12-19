@@ -286,8 +286,8 @@ button { font-family: inherit; }
 .sp-lbl { font-size: 11.5px; font-weight: 600; color: var(--ink-3); }
 .sp-val { font-size: 24px; font-weight: 800; letter-spacing: -0.025em; margin-top: 2px; }
 .sp-spark { width: 100%; height: 34px; display: block; margin-top: 6px; }
-.spark-path { stroke-dasharray: 280; stroke-dashoffset: 280; animation: draw 1.4s ease forwards; }
-@keyframes draw { to { stroke-dashoffset: 0; } }
+.spark-path { stroke-dasharray: 280; stroke-dashoffset: 0; animation: draw 850ms ease; }
+@keyframes draw { from { stroke-dashoffset: 280; } to { stroke-dashoffset: 0; } }
 .sp-row {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
   padding: 11px 14px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line);
@@ -319,7 +319,7 @@ button { font-family: inherit; }
 .metric-lbl { font-size: 13.5px; color: var(--ink-3); margin-top: 6px; font-weight: 500; }
 
 /* Scroll reveal */
-.reveal { opacity: 0; transform: translateY(20px); transition: opacity 600ms cubic-bezier(.22,1,.36,1), transform 600ms cubic-bezier(.22,1,.36,1); }
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity 380ms cubic-bezier(.22,1,.36,1), transform 380ms cubic-bezier(.22,1,.36,1); }
 .reveal.in { opacity: 1; transform: translateY(0); }
 
 /* Section Headers */
@@ -701,9 +701,9 @@ footer {
 <!-- Animated Metrics Band -->
 <div class="metrics-band">
   <div class="wrap metrics-grid">
-    <div><div class="metric-num mono"><span class="cnt" data-to="8.18" data-dec="2">0</span><span class="metric-unit">MB</span></div><div class="metric-lbl">轻量原生 WebView2 安装包</div></div>
-    <div><div class="metric-num mono"><span class="cnt" data-to="6">0</span></div><div class="metric-lbl">步可视化部署向导</div></div>
-    <div><div class="metric-num mono"><span class="cnt" data-to="6">0</span></div><div class="metric-lbl">项 CLI 统一跟随最新</div></div>
+    <div><div class="metric-num mono"><span class="cnt" data-to="8.18" data-dec="2">8.18</span><span class="metric-unit">MB</span></div><div class="metric-lbl">轻量原生 WebView2 安装包</div></div>
+    <div><div class="metric-num mono"><span class="cnt" data-to="6">6</span></div><div class="metric-lbl">步可视化部署向导</div></div>
+    <div><div class="metric-num mono"><span class="cnt" data-to="6">6</span></div><div class="metric-lbl">项 CLI 统一跟随最新</div></div>
     <div><div class="metric-num mono"><span class="cnt" data-to="0">0</span></div><div class="metric-lbl">私有标记泄露（硬门禁）</div></div>
   </div>
 </div>
@@ -941,13 +941,13 @@ footer {
             if (d < 130) {
               ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
               ctx.strokeStyle = (p.accent || q.accent)
-                ? `rgba(239,91,37,${(1 - d / 130) * 0.2})`
-                : `rgba(13,13,15,${(1 - d / 130) * 0.08})`;
-              ctx.lineWidth = 0.9; ctx.stroke();
+                ? `rgba(239,91,37,${(1 - d / 130) * 0.28})`
+                : `rgba(13,13,15,${(1 - d / 130) * 0.13})`;
+              ctx.lineWidth = 1; ctx.stroke();
             }
           }
           ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = p.accent ? 'rgba(239,91,37,0.72)' : 'rgba(13,13,15,0.2)';
+          ctx.fillStyle = p.accent ? 'rgba(239,91,37,0.82)' : 'rgba(13,13,15,0.28)';
           ctx.fill();
         }
       }
@@ -1062,6 +1062,13 @@ footer {
     es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); revObs.unobserve(en.target); } });
   }, { threshold: 0.14 });
   document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
+  // Ensure any section already visible on load reveals immediately without waiting
+  requestAnimationFrame(() => {
+    document.querySelectorAll('.reveal').forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 1.05) el.classList.add('in');
+    });
+  });
 
   const cntObs = new IntersectionObserver(es => {
     es.forEach(en => {
