@@ -387,6 +387,158 @@ section.blk { padding: 92px 0 0; }
 }
 .sec-badge b { color: #4ade80; font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; }
 
+/* 5-Layer Obsidian Architecture Blueprint */
+.arch-tabs {
+  display: inline-flex; gap: 4px; padding: 5px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-sm); margin-bottom: 20px; flex-wrap: wrap;
+}
+.arch-tab {
+  padding: 7px 16px; border-radius: 999px; border: none; background: transparent;
+  color: var(--ink-2); font-size: 13px; font-weight: 600; cursor: pointer;
+  transition: all 140ms ease;
+}
+.arch-tab:hover { color: var(--ink); }
+.arch-tab.active { background: var(--ink); color: #fff; }
+
+.arch-board {
+  background: var(--dark);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.085) 1px, transparent 1px);
+  background-size: 22px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 28px;
+  padding: 26px;
+  box-shadow: 0 36px 90px -28px rgba(13, 13, 15, 0.45);
+  color: #f4f4f5;
+}
+.arch-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  flex-wrap: wrap; padding-bottom: 18px; margin-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.arch-title { display: flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 700; letter-spacing: 0.01em; }
+.arch-legend { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 11.5px; color: #a1a1aa; font-family: var(--mono); }
+.arch-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.leg-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+.arch-body { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 20px; align-items: stretch; }
+.arch-layers-wrap { position: relative; }
+.arch-wires {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 2; overflow: visible;
+}
+.arch-layers { display: flex; flex-direction: column; gap: 0; position: relative; z-index: 1; }
+.arch-bus {
+  height: 28px; position: relative;
+}
+.bus-line { display: none; }
+
+.anode.trace-active {
+  border-color: var(--accent) !important;
+  background: rgba(239, 91, 37, 0.22) !important;
+  box-shadow: 0 0 0 1px rgba(239, 91, 37, 0.65), 0 0 26px rgba(239, 91, 37, 0.35);
+  transform: translateY(-2px) scale(1.02);
+}
+.anode.trace-active.ok-hit {
+  border-color: #4ade80 !important;
+  background: rgba(74, 222, 128, 0.16) !important;
+  box-shadow: 0 0 0 1px rgba(74, 222, 128, 0.6), 0 0 24px rgba(74, 222, 128, 0.28);
+}
+.arch-ctrl { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.arch-btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px;
+  border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06); color: #e4e4e7;
+  font-size: 11.5px; font-weight: 600; cursor: pointer; font-family: var(--mono);
+  transition: background 140ms ease, border-color 140ms ease;
+}
+.arch-btn:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.28); }
+.arch-btn.on { background: var(--accent); border-color: transparent; color: #fff; }
+.trace-strip {
+  margin-top: 16px; padding: 11px 16px; border-radius: 14px;
+  background: #141418; border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  font-family: var(--mono); font-size: 12px; color: #d4d4d8;
+}
+.trace-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.trace-step-pill {
+  padding: 2px 8px; border-radius: 6px; background: rgba(239, 91, 37, 0.18);
+  color: #ff8a5c; font-weight: 700; font-size: 11px; flex-shrink: 0;
+}
+.trace-step-pill.ok { background: rgba(74, 222, 128, 0.16); color: #4ade80; }
+.trace-msg { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 680px; }
+.trace-lat { color: #4ade80; font-weight: 700; flex-shrink: 0; }
+
+.arch-layer {
+  display: grid; grid-template-columns: 158px minmax(0, 1fr); gap: 14px; align-items: center;
+  padding: 13px 16px; border-radius: 18px;
+  background: rgba(255, 255, 255, 0.032);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: opacity 220ms ease, border-color 220ms ease, background 220ms ease;
+}
+.arch-layer.dim { opacity: 0.24; }
+.arch-layer-meta { display: flex; flex-direction: column; gap: 2px; padding-right: 6px; border-right: 1px solid rgba(255, 255, 255, 0.08); }
+.arch-lid {
+  font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em;
+  color: var(--accent);
+}
+.arch-lname { font-size: 13.5px; font-weight: 700; color: #ffffff; line-height: 1.3; }
+.arch-lsub { font-size: 11px; color: #8a8a94; }
+
+.arch-nodes { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 9px; }
+.anode {
+  padding: 10px 12px; border-radius: 12px; text-align: left;
+  background: #17171b; border: 1px solid rgba(255, 255, 255, 0.09);
+  color: #e4e4e7; cursor: pointer; position: relative;
+  transition: transform 150ms ease, border-color 150ms ease, background 150ms ease, opacity 200ms ease;
+}
+.anode:hover { transform: translateY(-2px); border-color: rgba(239, 91, 37, 0.65); background: #1e1c1b; }
+.anode.selected {
+  border-color: var(--accent); background: rgba(239, 91, 37, 0.14);
+  box-shadow: 0 0 0 1px rgba(239, 91, 37, 0.35);
+}
+.anode.dim { opacity: 0.22; }
+.anode-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 3px; }
+.anode-title { font-size: 12.5px; font-weight: 700; color: #fff; line-height: 1.25; }
+.anode-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; background: #4ade80; }
+.anode-dot.orange { background: var(--accent); }
+.anode-dot.blue { background: #60a5fa; }
+.anode-sub { font-size: 10.5px; color: #a1a1aa; font-family: var(--mono); line-height: 1.3; }
+
+.arch-inspector {
+  background: #151519; border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 14px;
+}
+.ai-tag {
+  display: inline-flex; align-self: flex-start; align-items: center; gap: 6px;
+  padding: 3px 10px; border-radius: 999px;
+  background: rgba(239, 91, 37, 0.16); color: #ff8a5c;
+  font-family: var(--mono); font-size: 11px; font-weight: 700;
+}
+.ai-title { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
+.ai-desc { margin: 0; font-size: 13.5px; color: #b4b4bc; line-height: 1.65; }
+.ai-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.ai-chip {
+  padding: 4px 10px; border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.09);
+  font-size: 11.5px; color: #d4d4d8; font-family: var(--mono);
+}
+.ai-box {
+  margin-top: auto; padding: 13px; border-radius: 13px;
+  background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 12px; color: #a1a1aa; line-height: 1.6;
+}
+.ai-box strong { display: block; color: #f4f4f5; margin-bottom: 4px; font-size: 12px; }
+
+@media (max-width: 1020px) {
+  .arch-body { grid-template-columns: 1fr; }
+  .arch-layer { grid-template-columns: 1fr; gap: 10px; }
+  .arch-layer-meta { border-right: none; border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding-right: 0; padding-bottom: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bus-line::after { animation: none; }
+}
+
 /* 6-Step Track */
 .track { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .tcard {
@@ -521,7 +673,8 @@ footer {
     </a>
     <nav class="nav-links">
       <a href="#preview">交互预览</a>
-      <a href="#features">核心架构</a>
+      <a href="#features">核心优势</a>
+      <a href="#architecture">五层架构</a>
       <a href="#wizard">6 步向导</a>
       <a href="#support">支持作者</a>
     </nav>
@@ -790,6 +943,213 @@ footer {
   </div>
 </section>
 
+<!-- Interactive 5-Layer Obsidian Architecture Blueprint -->
+<section class="wrap blk" id="architecture">
+  <div class="sec-head reveal">
+    <div class="sec-kicker">SYSTEM BLUEPRINT</div>
+    <h2>五层工程架构蓝图</h2>
+    <p>从双 Bot 接入、5 个独立常驻服务、多模型对抗审查到 PostgreSQL 事务围栏与零泄露分发——点击任意模块查看工程边界。</p>
+  </div>
+
+  <div class="arch-tabs reveal" id="arch-tabs" role="tablist">
+    <button class="arch-tab active" type="button" data-flow="all">全部链路</button>
+    <button class="arch-tab" type="button" data-flow="dispatch">派活执行流</button>
+    <button class="arch-tab" type="button" data-flow="digest">证据核实早晚报</button>
+    <button class="arch-tab" type="button" data-flow="resilience">自愈与灾备</button>
+  </div>
+
+  <div class="arch-board reveal">
+    <div class="arch-top">
+      <div class="arch-title">
+        <i class="pulse-dot"></i>
+        <span>Lark Agent Hub · 5-Layer Runtime Topology</span>
+      </div>
+      <div class="arch-legend">
+        <span><i class="leg-dot" style="background:#ef5b25;"></i>指挥流</span>
+        <span><i class="leg-dot" style="background:#4ade80;"></i>健康 / 推送</span>
+        <span><i class="leg-dot" style="background:#60a5fa;"></i>存储 / 隔离</span>
+      </div>
+      <div class="arch-ctrl">
+        <button class="arch-btn on" type="button" id="trace-play-btn">❚❚ 暂停轨迹</button>
+        <button class="arch-btn" type="button" id="trace-speed-btn">1×</button>
+      </div>
+    </div>
+
+    <div class="arch-body">
+      <div class="arch-layers-wrap" id="arch-layers-wrap">
+        <svg class="arch-wires" id="arch-wires" aria-hidden="true"></svg>
+        <div class="arch-layers" id="arch-layers">
+        <!-- L1 -->
+        <div class="arch-layer" data-flows="dispatch digest">
+          <div class="arch-layer-meta">
+            <span class="arch-lid">LAYER 01</span>
+            <span class="arch-lname">双 Bot 读写分轨</span>
+            <span class="arch-lsub">身份校验 · 零串线</span>
+          </div>
+          <div class="arch-nodes">
+            <button class="anode selected" type="button" data-id="mobile" data-flows="dispatch digest">
+              <div class="anode-top"><span class="anode-title">手机 / 桌面 Lark</span><span class="anode-dot orange"></span></div>
+              <div class="anode-sub">随时派活与收报</div>
+            </button>
+            <button class="anode" type="button" data-id="cmdbot" data-flows="dispatch">
+              <div class="anode-top"><span class="anode-title">指挥 Bot</span><span class="anode-dot orange"></span></div>
+              <div class="anode-sub">长连接免公网</div>
+            </button>
+            <button class="anode" type="button" data-id="digbot" data-flows="digest">
+              <div class="anode-top"><span class="anode-title">只读日报 Bot</span><span class="anode-dot"></span></div>
+              <div class="anode-sub">独立身份防刷屏</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="arch-bus"><div class="bus-line"></div><div class="bus-line ok"></div></div>
+
+        <!-- L2 -->
+        <div class="arch-layer" data-flows="dispatch digest resilience">
+          <div class="arch-layer-meta">
+            <span class="arch-lid">LAYER 02</span>
+            <span class="arch-lname">5 常驻 SCM 服务</span>
+            <span class="arch-lsub">故障自启 · 租约控制</span>
+          </div>
+          <div class="arch-nodes">
+            <button class="anode" type="button" data-id="collector" data-flows="dispatch digest">
+              <div class="anode-top"><span class="anode-title">collector</span><span class="anode-dot"></span></div>
+              <div class="anode-sub">事件入站</div>
+            </button>
+            <button class="anode" type="button" data-id="controller" data-flows="dispatch">
+              <div class="anode-top"><span class="anode-title">controller</span><span class="anode-dot orange"></span></div>
+              <div class="anode-sub">主脑编排</div>
+            </button>
+            <button class="anode" type="button" data-id="observer" data-flows="digest">
+              <div class="anode-top"><span class="anode-title">observer</span><span class="anode-dot"></span></div>
+              <div class="anode-sub">日报核验</div>
+            </button>
+            <button class="anode" type="button" data-id="runner" data-flows="dispatch">
+              <div class="anode-top"><span class="anode-title">runner</span><span class="anode-dot orange"></span></div>
+              <div class="anode-sub">作业调度</div>
+            </button>
+            <button class="anode" type="button" data-id="supervisor" data-flows="resilience">
+              <div class="anode-top"><span class="anode-title">supervisor</span><span class="anode-dot"></span></div>
+              <div class="anode-sub">心跳巡检</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="arch-bus"><div class="bus-line"></div><div class="bus-line"></div><div class="bus-line ok"></div></div>
+
+        <!-- L3 -->
+        <div class="arch-layer" data-flows="dispatch digest">
+          <div class="arch-layer-meta">
+            <span class="arch-lid">LAYER 03</span>
+            <span class="arch-lname">多模型与知识层</span>
+            <span class="arch-lsub">并行执行 · 对抗审核</span>
+          </div>
+          <div class="arch-nodes">
+            <button class="anode" type="button" data-id="router" data-flows="dispatch">
+              <div class="anode-top"><span class="anode-title">auto 路由主脑</span><span class="anode-dot orange"></span></div>
+              <div class="anode-sub">多提供商切换</div>
+            </button>
+            <button class="anode" type="button" data-id="worker" data-flows="dispatch">
+              <div class="anode-top"><span class="anode-title">Worker 并行池</span><span class="anode-dot orange"></span></div>
+              <div class="anode-sub">原生会话隔离</div>
+            </button>
+            <button class="anode" type="button" data-id="review" data-flows="dispatch">
+              <div class="anode-top"><span class="anode-title">主审 + 第二视角</span><span class="anode-dot blue"></span></div>
+              <div class="anode-sub">跨模型对抗审查</div>
+            </button>
+            <button class="anode" type="button" data-id="fallback" data-flows="dispatch resilience">
+              <div class="anode-top"><span class="anode-title">免费替补回落</span><span class="anode-dot"></span></div>
+              <div class="anode-sub">配额耗尽不断流</div>
+            </button>
+            <button class="anode" type="button" data-id="kb" data-flows="dispatch digest">
+              <div class="anode-top"><span class="anode-title">Lark 知识库</span><span class="anode-dot blue"></span></div>
+              <div class="anode-sub">Wiki / Docx 编排</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="arch-bus"><div class="bus-line"></div><div class="bus-line ok"></div></div>
+
+        <!-- L4 -->
+        <div class="arch-layer" data-flows="dispatch digest resilience">
+          <div class="arch-layer-meta">
+            <span class="arch-lid">LAYER 04</span>
+            <span class="arch-lname">权威状态与安全</span>
+            <span class="arch-lsub">唯一真源 · 零明文</span>
+          </div>
+          <div class="arch-nodes">
+            <button class="anode" type="button" data-id="pg" data-flows="dispatch digest resilience">
+              <div class="anode-top"><span class="anode-title">PostgreSQL 16</span><span class="anode-dot blue"></span></div>
+              <div class="anode-sub">29 表事务围栏</div>
+            </button>
+            <button class="anode" type="button" data-id="dpapi" data-flows="dispatch resilience">
+              <div class="anode-top"><span class="anode-title">Windows DPAPI</span><span class="anode-dot blue"></span></div>
+              <div class="anode-sub">密文凭据存储</div>
+            </button>
+            <button class="anode" type="button" data-id="acl" data-flows="resilience">
+              <div class="anode-top"><span class="anode-title">回环令牌 &amp; ACL</span><span class="anode-dot"></span></div>
+              <div class="anode-sub">127.0.0.1 边界</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="arch-bus"><div class="bus-line ok"></div></div>
+
+        <!-- L5 -->
+        <div class="arch-layer" data-flows="resilience">
+          <div class="arch-layer-meta">
+            <span class="arch-lid">LAYER 05</span>
+            <span class="arch-lname">自愈、更新与分发</span>
+            <span class="arch-lsub">零中断 · 零泄露门禁</span>
+          </div>
+          <div class="arch-nodes">
+            <button class="anode" type="button" data-id="cliupd" data-flows="resilience">
+              <div class="anode-top"><span class="anode-title">6-CLI 统一更新</span><span class="anode-dot"></span></div>
+              <div class="anode-sub">忙时跳过不强杀</div>
+            </button>
+            <button class="anode" type="button" data-id="drain" data-flows="resilience">
+              <div class="anode-top"><span class="anode-title">平滑重载 --drain</span><span class="anode-dot orange"></span></div>
+              <div class="anode-sub">等待在途作业收尾</div>
+            </button>
+            <button class="anode" type="button" data-id="backup" data-flows="resilience">
+              <div class="anode-top"><span class="anode-title">定时逻辑备份</span><span class="anode-dot blue"></span></div>
+              <div class="anode-sub">幂等恢复可校验</div>
+            </button>
+            <button class="anode" type="button" data-id="leakgate" data-flows="resilience">
+              <div class="anode-top"><span class="anode-title">零泄露打包门禁</span><span class="anode-dot"></span></div>
+              <div class="anode-sub">阻断私有标记混入</div>
+            </button>
+          </div>
+        </div>
+        </div>
+      </div>
+
+      <aside class="arch-inspector" id="arch-inspector">
+        <span class="ai-tag" id="ai-tag">LAYER 01 · ACCESS</span>
+        <h3 class="ai-title" id="ai-title">手机 / 桌面 Lark</h3>
+        <p class="ai-desc" id="ai-desc">不需要一直坐在电脑前：在手机端私聊或群内 @指挥 Bot 即可派活、查进度、收 Card 2.0 验收卡片；后台电脑常驻执行。</p>
+        <div class="ai-chips" id="ai-chips">
+          <span class="ai-chip">多端随时收发</span>
+          <span class="ai-chip">Card 2.0 交互</span>
+          <span class="ai-chip">负责人白名单</span>
+        </div>
+        <div class="ai-box">
+          <strong>当前架构设计原则</strong>
+          控制流与只读日报彻底物理分离；任何在途任务不会因更新或重载被强杀；所有敏感凭据永不回显至前端或日志。
+        </div>
+      </aside>
+    </div>
+    <div class="trace-strip" id="trace-strip">
+      <div class="trace-left">
+        <i class="pulse-dot"></i>
+        <span class="trace-step-pill" id="trace-step-pill">SIM 01/09</span>
+        <span class="trace-msg" id="trace-msg">初始化运行轨迹模拟器…</span>
+      </div>
+      <span class="trace-lat" id="trace-lat">LIVE</span>
+    </div>
+  </div>
+</section>
+
 <!-- 6-Step Track -->
 <section class="wrap blk" id="wizard">
   <div class="sec-head reveal">
@@ -1051,6 +1411,245 @@ footer {
     });
   });
 
+  // Interactive 5-Layer Architecture Blueprint
+  const archInfo = {
+    mobile: { tag: 'LAYER 01 · ACCESS', title: '手机 / 桌面 Lark', desc: '不需要一直坐在电脑前：在手机端私聊或群内 @指挥 Bot 即可派活、查进度、收 Card 2.0 验收卡片；后台电脑常驻执行。', chips: ['多端随时收发', 'Card 2.0 交互', '负责人白名单'] },
+    cmdbot: { tag: 'LAYER 01 · WRITE LANE', title: '指挥 Bot', desc: '使用官方长连接接收事件（im.message.receive_v1），仅允许授权负责人发起任务委派，零公网域名与内网穿透需求。', chips: ['长连接免公网', '独立 App 身份', '读写隔离'] },
+    digbot: { tag: 'LAYER 01 · READ LANE', title: '只读日报 Bot', desc: '与指挥 Bot 使用完全不同的应用身份，专责发送早晚报、进度摘要与告警提醒，杜绝消息串线与互相刷屏。', chips: ['只读输出出口', '证据核实摘要', '防消息串线'] },
+    collector: { tag: 'LAYER 02 · SCM SERVICE', title: 'collector', desc: '独立 Windows SCM 服务，持续监听并校验入站消息事件，去重落库后交给下游编排层处理。', chips: ['SCM 故障自启', '去重入库', '身份校验'] },
+    controller: { tag: 'LAYER 02 · SCM SERVICE', title: 'controller', desc: '主脑会话宿主，维护长期委托的目标、验收证据、阻塞与下一步，按规则将实现/测试任务异步派发给 Worker。', chips: ['原生单主脑', '异步派活', '断点续办'] },
+    observer: { tag: 'LAYER 02 · SCM SERVICE', title: 'observer', desc: '只读观察与早晚报生成服务，汇总真实落地态并自动剔除过时旧账，把需要拍板的阻塞项清晰置顶。', chips: ['只读隔离', '实证核验', '三栏分流'] },
+    runner: { tag: 'LAYER 02 · SCM SERVICE', title: 'runner', desc: '负责拉起并隔离子作业进程（Windows Job Object 托管），追踪租约、超时与退出状态，避免孤儿进程残留。', chips: ['Job Object 托管', '租约防重入', '安全排空'] },
+    supervisor: { tag: 'LAYER 02 · SCM SERVICE', title: 'supervisor', desc: '持续巡检各服务心跳与队列健康，记录自愈与异常遥测，让后台 7×24 小时无人值守更可控。', chips: ['心跳巡检', '异常留痕', '零干扰守护'] },
+    router: { tag: 'LAYER 03 · ORCHESTRATION', title: 'auto 路由主脑', desc: '集中管理全部 9 个角色模型映射，支持 auto / agy / codex 一键切换与修改前二次确认，消除配置漂移。', chips: ['单一真源配置', '原子备份', '一键切换'] },
+    worker: { tag: 'LAYER 03 · EXECUTION', title: 'Worker 并行池', desc: '按工作区目录并发执行开发、排查、测试与文档任务，支持续接原会话上下文，互不干扰。', chips: ['目录白名单', '会话续办', '多任务并发'] },
+    review: { tag: 'LAYER 03 · ADVERSARIAL QA', title: '主审 + 第二视角', desc: '重要变更默认经过主审核与跨模型只读第二视角对抗审查，降低单模型盲区带来的漏测风险。', chips: ['跨模型对抗', '只读沙盒', '结论可追溯'] },
+    fallback: { tag: 'LAYER 03 · RESILIENCE', title: '免费替补回落', desc: '当第二视角主模型配额紧张时，自动平滑回落至备用免费模型链路，保障审核与日常调度不中断。', chips: ['自动降级', '状态可观测', '零人工救火'] },
+    kb: { tag: 'LAYER 03 · KNOWLEDGE', title: 'Lark 云文档知识库', desc: '直接复用已登录的 lark-cli 发现知识空间，支持 Wiki / Docx / Folder / Base 自由排序与按角色授予读取权限。', chips: ['免额外密钥', '角色细粒度授权', '支持本地 MD'] },
+    pg: { tag: 'LAYER 04 · SOURCE OF TRUTH', title: 'PostgreSQL 16', desc: '29 张 Hub 状态表作为全系统唯一权威真源，事务围栏管理任务、心跳、委托与回执，幂等迁移安全可重入。', chips: ['29 张状态表', '事务围栏', '幂等迁移'] },
+    dpapi: { tag: 'LAYER 04 · SECRETS', title: 'Windows DPAPI', desc: 'Bot Secret、云效与 Metabase 凭据全程经 Windows LocalMachine DPAPI 加密落盘，前端永不回显明文。', chips: ['SYSTEM 可读', '零明文落盘', '日志脱敏'] },
+    acl: { tag: 'LAYER 04 · BOUNDARY', title: '回环令牌 & ACL', desc: '控制台 API 严格绑定 127.0.0.1 + 每次启动随机令牌 + Host 校验，secrets 目录收紧为 SYSTEM / Admin / 本人。', chips: ['仅本机访问', '随机 Session Token', '最小权限 ACL'] },
+    cliupd: { tag: 'LAYER 05 · OPERATIONS', title: '6-CLI 统一更新', desc: '每日定时检查 agy、codex（跟随最新不锁旧版）、claude、codebuddy、lark-cli 与 agent-browser，目标进程繁忙则安全跳过。', chips: ['deferred_busy', '版本核验', '结构化日志'] },
+    drain: { tag: 'LAYER 05 · ZERO-DOWNTIME', title: '平滑重载 --drain', desc: '更新配置或代码后，等待在途任务收尾再优雅重启服务，避免强杀打断正在执行的开发与测试作业。', chips: ['不中断任务', '优雅排空', '可回退'] },
+    backup: { tag: 'LAYER 05 · DISASTER RECOVERY', title: '定时逻辑备份', desc: '支持按日注册逻辑备份任务并保留多代快照，配合恢复核验记录，降低误操作与本地故障损失。', chips: ['自动轮转', '可恢复核验', '按需启用'] },
+    leakgate: { tag: 'LAYER 05 · SUPPLY CHAIN', title: '零泄露打包门禁', desc: '安装包构建期内置私有标记与密钥正则硬门禁，任意命中立即阻断打包，确保对外分发干净可靠。', chips: ['构建期硬阻断', '0 泄露实测', 'SHA-256 校验'] },
+  };
+  const nodes = [...document.querySelectorAll('.anode')];
+  const layers = [...document.querySelectorAll('.arch-layer')];
+  function selectNode(node) {
+    nodes.forEach(n => n.classList.toggle('selected', n === node));
+    const d = archInfo[node.dataset.id];
+    if (!d) return;
+    document.getElementById('ai-tag').textContent = d.tag;
+    document.getElementById('ai-title').textContent = d.title;
+    document.getElementById('ai-desc').textContent = d.desc;
+    document.getElementById('ai-chips').innerHTML = d.chips.map(c => `<span class="ai-chip">${c}</span>`).join('');
+  }
+  let activeFlow = 'all';
+  let userPausedInspector = false;
+  nodes.forEach(n => {
+    n.addEventListener('click', () => { userPausedInspector = true; selectNode(n); });
+    n.addEventListener('mouseenter', () => { userPausedInspector = true; selectNode(n); });
+  });
+  document.getElementById('arch-layers')?.addEventListener('mouseleave', () => { userPausedInspector = false; });
+
+  // Real-time SVG Wire Trajectory Simulator
+  const FLOW_TRACES = {
+    all: {
+      color: '#ef5b25', okMode: false,
+      hops: [
+        ['mobile', 'cmdbot', '手机 Lark → 指挥 Bot · 长连接入站指令', '12ms'],
+        ['cmdbot', 'collector', '指挥 Bot → collector · 验签与去重', '19ms'],
+        ['collector', 'pg', 'collector → PostgreSQL · 事务落库', '8ms'],
+        ['pg', 'controller', 'PostgreSQL → controller · 唤醒单主脑', '14ms'],
+        ['controller', 'router', 'controller → auto 路由 · 选择最优模型', '6ms'],
+        ['router', 'worker', 'auto 路由 → Worker 并行池 · 执行任务', '120ms'],
+        ['worker', 'review', 'Worker → 主审 + 第二视角 · 对抗审查', '85ms'],
+        ['review', 'digbot', '审查完成 → 只读日报 Bot · 推送验收卡', '24ms'],
+        ['digbot', 'mobile', '只读日报 Bot → 手机 Lark · Card 2.0 送达', '18ms'],
+      ],
+    },
+    dispatch: {
+      color: '#ef5b25', okMode: false,
+      hops: [
+        ['mobile', 'cmdbot', '手机 Lark → 指挥 Bot · 委派开发任务', '11ms'],
+        ['cmdbot', 'collector', '指挥 Bot → collector · 负责人白名单校验', '15ms'],
+        ['collector', 'controller', 'collector → controller · 创建长期委托', '17ms'],
+        ['controller', 'runner', 'controller → runner · 分配 Job Object 租约', '9ms'],
+        ['runner', 'worker', 'runner → Worker 并行池 · 续办会话开发', '140ms'],
+        ['worker', 'kb', 'Worker → Lark 知识库 · 按角色读取规范', '32ms'],
+        ['kb', 'review', '知识库校验 → 主审 + 第二视角 · 对抗审核', '78ms'],
+        ['review', 'pg', '审核通过 → PostgreSQL · 写入证据回执', '7ms'],
+        ['pg', 'mobile', '完成回执 → 手机 Lark · 推送验收结果', '16ms'],
+      ],
+    },
+    digest: {
+      color: '#4ade80', okMode: true,
+      hops: [
+        ['pg', 'observer', 'PostgreSQL → observer · 扫描真实落地态', '12ms'],
+        ['observer', 'kb', 'observer → Lark 知识库 · 核验关联文档', '28ms'],
+        ['kb', 'collector', '剔除过时旧账 → 三栏分流摘要汇总', '41ms'],
+        ['collector', 'digbot', '摘要出口 → 只读日报 Bot · 隔离推送', '19ms'],
+        ['digbot', 'mobile', '只读日报 Bot → 手机 Lark · 早晚报送达', '15ms'],
+      ],
+    },
+    resilience: {
+      color: '#4ade80', okMode: true,
+      hops: [
+        ['supervisor', 'fallback', 'supervisor → 免费替补回落 · 配额告警切换', '9ms'],
+        ['fallback', 'dpapi', '凭据读入 → Windows DPAPI · 内存瞬态解密', '5ms'],
+        ['dpapi', 'acl', '回环令牌 & ACL · 仅限 127.0.0.1 调用', '3ms'],
+        ['acl', 'cliupd', '6-CLI 统一更新 · 检测进程忙时自动跳过', '45ms'],
+        ['cliupd', 'drain', '平滑重载 --drain · 等在途作业收尾重启', '300ms'],
+        ['drain', 'backup', '定时逻辑备份 · 快照轮转与校验', '62ms'],
+        ['backup', 'leakgate', '零泄露打包门禁 · 阻断私有标记', '18ms'],
+      ],
+    },
+  };
+
+  const wireSvg = document.getElementById('arch-wires');
+  const wrapEl = document.getElementById('arch-layers-wrap');
+  const boardEl = document.querySelector('.arch-board');
+  const stepPill = document.getElementById('trace-step-pill');
+  const msgEl = document.getElementById('trace-msg');
+  const latEl = document.getElementById('trace-lat');
+  const playBtn = document.getElementById('trace-play-btn');
+  const speedBtn = document.getElementById('trace-speed-btn');
+
+  let playing = !reduced;
+  let speed = 1;
+  let hopIdx = 0;
+  let hopT = 0;
+  let lastTs = 0;
+  let archVisible = true;
+  let wirePaths = [];
+  let packetG = null;
+
+  function nodeCenter(id) {
+    const el = wrapEl.querySelector(`.anode[data-id="${id}"]`);
+    if (!el) return null;
+    const wr = wrapEl.getBoundingClientRect();
+    const nr = el.getBoundingClientRect();
+    return { x: nr.left - wr.left + nr.width / 2, y: nr.top - wr.top + nr.height / 2, el };
+  }
+
+  function buildWires() {
+    if (!wireSvg || !wrapEl) return;
+    const wr = wrapEl.getBoundingClientRect();
+    if (wr.width < 10) return;
+    wireSvg.setAttribute('viewBox', `0 0 ${wr.width} ${wr.height}`);
+    const trace = FLOW_TRACES[activeFlow] || FLOW_TRACES.all;
+    const ns = 'http://www.w3.org/2000/svg';
+    wireSvg.innerHTML = '';
+    const defs = document.createElementNS(ns, 'defs');
+    defs.innerHTML = `<filter id="pktGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
+    wireSvg.appendChild(defs);
+    wirePaths = [];
+    trace.hops.forEach(([fromId, toId], idx) => {
+      const a = nodeCenter(fromId), b = nodeCenter(toId);
+      if (!a || !b) return;
+      const dy = b.y - a.y;
+      const cx1 = a.x;
+      const cy1 = a.y + (Math.abs(dy) < 20 ? -38 : dy * 0.48);
+      const cx2 = b.x;
+      const cy2 = b.y - (Math.abs(dy) < 20 ? 38 : dy * 0.48);
+      const d = `M ${a.x.toFixed(1)} ${a.y.toFixed(1)} C ${cx1.toFixed(1)} ${cy1.toFixed(1)}, ${cx2.toFixed(1)} ${cy2.toFixed(1)}, ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
+      const bg = document.createElementNS(ns, 'path');
+      bg.setAttribute('d', d);
+      bg.setAttribute('fill', 'none');
+      bg.setAttribute('stroke', trace.okMode ? 'rgba(74,222,128,0.18)' : 'rgba(239,91,37,0.2)');
+      bg.setAttribute('stroke-width', '1.6');
+      bg.setAttribute('stroke-dasharray', '4 5');
+      wireSvg.appendChild(bg);
+      wirePaths.push({ el: bg, fromId, toId, fromEl: a.el, toEl: b.el, len: bg.getTotalLength() });
+    });
+    // Glowing moving packet + tail halo
+    packetG = document.createElementNS(ns, 'g');
+    const halo = document.createElementNS(ns, 'circle');
+    halo.setAttribute('r', '9');
+    halo.setAttribute('fill', trace.okMode ? 'rgba(74,222,128,0.28)' : 'rgba(239,91,37,0.3)');
+    const core = document.createElementNS(ns, 'circle');
+    core.setAttribute('r', '4.2');
+    core.setAttribute('fill', trace.color);
+    core.setAttribute('filter', 'url(#pktGlow)');
+    packetG.appendChild(halo);
+    packetG.appendChild(core);
+    wireSvg.appendChild(packetG);
+    hopIdx = 0; hopT = 0;
+  }
+
+  function applyHopState(idx) {
+    const trace = FLOW_TRACES[activeFlow] || FLOW_TRACES.all;
+    const h = trace.hops[idx];
+    if (!h) return;
+    nodes.forEach(n => { n.classList.remove('trace-active', 'ok-hit'); });
+    const wp = wirePaths[idx];
+    if (wp) {
+      wp.toEl.classList.add('trace-active');
+      if (trace.okMode) wp.toEl.classList.add('ok-hit');
+      if (!userPausedInspector) selectNode(wp.toEl);
+    }
+    wirePaths.forEach((w, i) => {
+      w.el.setAttribute('stroke', i === idx
+        ? (trace.okMode ? 'rgba(74,222,128,0.85)' : 'rgba(239,91,37,0.9)')
+        : (trace.okMode ? 'rgba(74,222,128,0.16)' : 'rgba(239,91,37,0.16)'));
+      w.el.setAttribute('stroke-width', i === idx ? '2.4' : '1.4');
+    });
+    stepPill.textContent = `SIM ${String(idx + 1).padStart(2, '0')}/${String(trace.hops.length).padStart(2, '0')}`;
+    stepPill.classList.toggle('ok', trace.okMode);
+    msgEl.textContent = h[2];
+    latEl.textContent = h[3];
+  }
+
+  function animateTrace(ts) {
+    if (!lastTs) lastTs = ts;
+    const dt = Math.min(80, ts - lastTs);
+    lastTs = ts;
+    if (playing && archVisible && wirePaths.length) {
+      hopT += (dt * speed) / 1350;
+      if (hopT >= 1) {
+        hopT = 0;
+        hopIdx = (hopIdx + 1) % wirePaths.length;
+        applyHopState(hopIdx);
+      }
+      const wp = wirePaths[hopIdx];
+      if (wp && packetG) {
+        const eased = hopT < 0.5 ? 2 * hopT * hopT : 1 - Math.pow(-2 * hopT + 2, 2) / 2;
+        const pt = wp.el.getPointAtLength(eased * wp.len);
+        packetG.setAttribute('transform', `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`);
+      }
+    }
+    requestAnimationFrame(animateTrace);
+  }
+
+  if (boardEl) {
+    new IntersectionObserver(es => { archVisible = es[0].isIntersecting; }).observe(boardEl);
+  }
+  window.addEventListener('resize', () => { buildWires(); applyHopState(hopIdx); }, { passive: true });
+  playBtn?.addEventListener('click', () => {
+    playing = !playing;
+    playBtn.classList.toggle('on', playing);
+    playBtn.textContent = playing ? '❚❚ 暂停轨迹' : '▶ 播放轨迹';
+  });
+  speedBtn?.addEventListener('click', () => {
+    speed = speed === 1 ? 2 : (speed === 2 ? 0.5 : 1);
+    speedBtn.textContent = `${speed}×`;
+  });
+
+  document.querySelectorAll('#arch-tabs .arch-tab').forEach(btn => btn.addEventListener('click', () => {
+    const f = btn.dataset.flow;
+    activeFlow = f;
+    document.querySelectorAll('#arch-tabs .arch-tab').forEach(b => b.classList.toggle('active', b === btn));
+    layers.forEach(l => l.classList.toggle('dim', f !== 'all' && !(l.dataset.flows || '').split(' ').includes(f)));
+    nodes.forEach(n => n.classList.toggle('dim', f !== 'all' && !(n.dataset.flows || '').split(' ').includes(f)));
+    buildWires();
+    applyHopState(0);
+  }));
+
+  requestAnimationFrame(() => {
+    setTimeout(() => { buildWires(); applyHopState(0); requestAnimationFrame(animateTrace); }, 120);
+  });
+
   // Interactive architecture flow hover caption
   const cap = document.getElementById('flow-caption');
   document.querySelectorAll('.flow-node').forEach(node => {
@@ -1110,6 +1709,7 @@ footer {
     { label: '跳转到 交互预览 · 仪表盘', k: 'TAB', run: () => { switchPane('dash'); location.hash = '#preview'; } },
     { label: '跳转到 交互预览 · 6 步向导', k: 'TAB', run: () => { switchPane('wiz'); location.hash = '#preview'; } },
     { label: '跳转到 交互预览 · Lark 知识库编排', k: 'TAB', run: () => { switchPane('kb'); location.hash = '#preview'; } },
+    { label: '跳转到 五层工程架构蓝图', k: 'GO', run: () => { location.hash = '#architecture'; } },
     { label: '跳转到 核心架构', k: 'GO', run: () => { location.hash = '#features'; } },
     { label: '跳转到 支付宝打赏支持', k: 'GO', run: () => { location.hash = '#support'; } },
     { label: '打开 GitHub Release 页面', k: 'WEB', run: () => window.open('https://github.com/phily027/lark-hub-studio/releases/tag/v1.0.2', '_blank') },
