@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lark Hub Studio — 把多模型 AI 团队装进飞书 / Lark</title>
+<meta name="description" content="轻量级 Windows 桌面控制台与一键部署向导：双 Bot 读写分轨、6-CLI 统一跟随最新、Lark 云文档知识库自由编排、DPAPI 零明文加密。">
+<link rel="icon" type="image/png" href="icon.png">
+<style>
+:root {
+  --bg: #f4f5f7;
+  --card: #ffffff;
+  --card-alt: #f5f6f8;
+  --border: #e4e7ec;
+  --border-hover: #cfd4dc;
+  --ink: #111318;
+  --ink-2: #4b5563;
+  --ink-3: #6b7280;
+  --accent: #ef5b25;
+  --accent-hover: #dc4c19;
+  --accent-soft: #fff1eb;
+  --accent-soft-ink: #c2410c;
+  --ok-bg: #dcfce7;
+  --ok-ink: #15803d;
+  --ok-dot: #16a34a;
+  --shadow: 0 2px 10px rgba(17, 19, 24, 0.04);
+  --shadow-lg: 0 18px 44px rgba(17, 19, 24, 0.09);
+  --sans: "Microsoft YaHei UI", "Segoe UI Variable", "PingFang SC", system-ui, sans-serif;
+  --mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+}
+html[data-theme="dark"] {
+  --bg: #141211;
+  --card: #221f1d;
+  --card-alt: #2b2725;
+  --border: #312c29;
+  --border-hover: #47403b;
+  --ink: #f5f3f1;
+  --ink-2: #b8b1ab;
+  --ink-3: #8a827b;
+  --accent: #f2642c;
+  --accent-hover: #ff7640;
+  --accent-soft: rgba(242, 100, 44, 0.16);
+  --accent-soft-ink: #ff8c5a;
+  --ok-bg: rgba(74, 222, 128, 0.16);
+  --ok-ink: #4ade80;
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.45);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; padding: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--sans); font-size: 15.5px; line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.wrap { width: min(1140px, 92vw); margin: 0 auto; }
+
+/* Navbar */
+.nav {
+  position: sticky; top: 0; z-index: 40;
+  background: var(--card); border-bottom: 1px solid var(--border);
+}
+.nav-in {
+  height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.brand { display: flex; align-items: center; gap: 11px; font-weight: 800; font-size: 17px; letter-spacing: -0.02em; }
+.brand img { width: 34px; height: 34px; border-radius: 10px; display: block; }
+.nav-links { display: flex; align-items: center; gap: 22px; font-size: 14.5px; font-weight: 600; color: var(--ink-2); }
+.nav-links a:hover { color: var(--accent); }
+.nav-right { display: flex; align-items: center; gap: 10px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 10px 20px; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--card); color: var(--ink); font-size: 14.5px; font-weight: 700;
+  cursor: pointer; box-shadow: var(--shadow);
+  transition: transform 150ms ease, box-shadow 150ms ease, background 150ms ease, border-color 150ms ease;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); border-color: var(--border-hover); }
+.btn-primary { background: var(--accent); color: #fff; border-color: transparent; }
+.btn-primary:hover { background: var(--accent-hover); border-color: transparent; }
+.btn-lg { padding: 14px 28px; font-size: 16px; }
+.btn-sm { padding: 7px 14px; font-size: 13.5px; }
+
+/* Hero */
+.hero {
+  padding: 64px 0 44px;
+  display: grid; grid-template-columns: 1.08fr 1fr; gap: 36px; align-items: center;
+}
+.badge {
+  display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px;
+  border-radius: 999px; background: var(--accent-soft); color: var(--accent-soft-ink);
+  font-size: 13px; font-weight: 700; margin-bottom: 18px;
+}
+.badge-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok-dot); }
+h1 {
+  font-size: clamp(32px, 4.4vw, 48px); font-weight: 800; line-height: 1.16;
+  letter-spacing: -0.03em; margin: 0 0 16px;
+}
+.hero-sub { font-size: 17px; color: var(--ink-2); margin: 0 0 28px; max-width: 520px; }
+.hero-cta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.hero-meta {
+  display: flex; gap: 18px; flex-wrap: wrap; margin-top: 20px;
+  font-size: 13px; color: var(--ink-3);
+}
+
+/* Mockup Preview Card (100% synthetic demo data, zero real paths/secrets) */
+.mockup {
+  background: var(--card); border: 1px solid var(--border); border-radius: 24px;
+  box-shadow: var(--shadow-lg); overflow: hidden;
+}
+.mock-bar {
+  height: 36px; background: var(--card-alt); border-bottom: 1px solid var(--border);
+  padding: 0 14px; display: flex; align-items: center; justify-content: space-between;
+  font-size: 12px; color: var(--ink-2); font-weight: 600;
+}
+.mock-dots { display: flex; gap: 6px; }
+.mock-dots span { width: 9px; height: 9px; border-radius: 50%; background: var(--border-hover); }
+.mock-body { padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+.mock-hero {
+  background: var(--card-alt); border: 1px solid var(--border); border-radius: 18px;
+  padding: 18px; display: flex; align-items: center; justify-content: space-between; gap: 14px;
+}
+.mock-pill {
+  display: inline-flex; align-items: center; gap: 5px; padding: 2px 10px;
+  border-radius: 999px; background: var(--ok-bg); color: var(--ok-ink); font-size: 12px; font-weight: 700;
+}
+.mock-big { font-size: 24px; font-weight: 800; margin: 6px 0 2px; }
+.mock-btn {
+  width: 66px; height: 66px; border-radius: 20px; background: var(--accent); color: #fff;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; flex-shrink: 0;
+}
+.mock-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.mock-mini {
+  background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px;
+}
+.mock-mini-lbl { font-size: 12px; color: var(--ink-3); font-weight: 600; }
+.mock-mini-val { font-size: 22px; font-weight: 800; margin-top: 2px; }
+.mock-bar-track { height: 7px; border-radius: 99px; background: var(--card-alt); overflow: hidden; margin-top: 6px; }
+.mock-bar-fill { height: 100%; border-radius: 99px; background: var(--accent); }
+.mock-rows { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+.mock-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 7px 10px; border-radius: 10px; background: var(--card-alt); font-size: 12.5px;
+}
+
+/* Sections */
+section.blk { padding: 48px 0; }
+.sec-head { text-align: center; max-width: 640px; margin: 0 auto 30px; }
+.sec-head h2 { font-size: 30px; font-weight: 800; letter-spacing: -0.025em; margin: 0 0 8px; }
+.sec-head p { margin: 0; color: var(--ink-2); font-size: 15.5px; }
+
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 22px;
+  padding: 24px; box-shadow: var(--shadow);
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+.card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); border-color: var(--border-hover); }
+.ico-box {
+  width: 44px; height: 44px; border-radius: 14px; background: var(--accent-soft);
+  color: var(--accent-soft-ink); display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 18px; margin-bottom: 14px;
+}
+.card h3 { margin: 0 0 6px; font-size: 17.5px; font-weight: 800; }
+.card p { margin: 0; color: var(--ink-2); font-size: 14.5px; }
+
+/* Steps */
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.step {
+  background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+  padding: 18px 20px; display: flex; gap: 12px; align-items: flex-start; box-shadow: var(--shadow);
+}
+.step-num {
+  width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff;
+  font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+}
+.step strong { display: block; font-size: 15px; margin-bottom: 2px; }
+.step span { font-size: 13.5px; color: var(--ink-2); }
+
+/* Download & Tip */
+.dl-box {
+  background: var(--card); border: 1px solid var(--border); border-radius: 26px;
+  padding: 32px; box-shadow: var(--shadow-lg);
+  display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+}
+.sha-pill {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px;
+  border-radius: 10px; background: var(--card-alt); border: 1px solid var(--border);
+  font-size: 12px; color: var(--ink-2); margin-top: 10px; max-width: 100%; overflow-wrap: anywhere;
+}
+.tip-card {
+  display: grid; grid-template-columns: 220px 1fr; gap: 28px; align-items: center;
+  max-width: 680px; margin: 0 auto; background: var(--card);
+  border: 1px solid var(--border); border-radius: 26px; padding: 26px; box-shadow: var(--shadow-lg);
+}
+.qr-wrap {
+  background: #ffffff; border-radius: 18px; padding: 10px; border: 1px solid var(--border);
+  overflow: hidden;
+}
+.qr-wrap img { width: 100%; display: block; border-radius: 10px; }
+
+footer {
+  margin-top: 40px; padding: 26px 0 42px; border-top: 1px solid var(--border);
+  text-align: center; font-size: 13px; color: var(--ink-3);
+}
+.toast {
+  position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 12px);
+  background: var(--ink); color: var(--card); padding: 10px 20px; border-radius: 999px;
+  font-size: 13.5px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 180ms, transform 180ms; z-index: 99;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 920px) {
+  .hero { grid-template-columns: 1fr; padding-top: 38px; }
+  .grid-3, .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nav-links { display: none; }
+}
+@media (max-width: 640px) {
+  .grid-3, .grid-2, .steps, .tip-card { grid-template-columns: 1fr; }
+  .qr-wrap { max-width: 220px; margin: 0 auto; }
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#">
+      <img src="icon.png" alt="Lark Hub Studio">
+      <span>Lark Hub Studio</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#features">核心特性</a>
+      <a href="#steps">6 步部署</a>
+      <a href="#download">立即下载</a>
+      <a href="#support">打赏支持</a>
+    </nav>
+    <div class="nav-right">
+      <button class="btn btn-sm" id="btn-theme">炭黑</button>
+      <a class="btn btn-sm btn-primary" href="#download">下载 v1.0.2</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <div class="badge"><span class="badge-dot"></span><span>v1.0.2 正式版 · Windows 10/11 x64</span></div>
+      <h1>把多模型 AI 团队，<br>装进你的飞书 / Lark</h1>
+      <p class="hero-sub">
+        一个 8.18 MB 的轻量级桌面安装器：零命令行向导、双 Bot 读写分轨、6-CLI 统一跟随最新、Lark 云文档知识库自由编排，凭据全程 Windows DPAPI 本地加密。
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-lg btn-primary" id="hero-dl-btn" href="https://github.com/phily027/lark-hub-studio/releases/download/v1.0.2/LarkHubStudio-Setup-1.0.2.exe">下载 Windows 安装包</a>
+        <a class="btn btn-lg" href="#steps">查看部署流程</a>
+      </div>
+      <div class="hero-meta">
+        <span>✓ 轻量在线引导包 · 8.18 MB</span>
+        <span>✓ 零隐私泄露门禁通过</span>
+        <span>✓ 纯白零毛玻璃流畅 UI</span>
+      </div>
+    </div>
+
+    <div class="mockup" aria-label="控制台界面示意">
+      <div class="mock-bar">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <img src="icon.png" alt="" style="width:16px; height:16px; border-radius:4px;">
+          <span>Lark Hub Studio</span>
+        </div>
+        <div class="mock-dots"><span></span><span></span><span></span></div>
+      </div>
+      <div class="mock-body">
+        <div class="mock-hero">
+          <div>
+            <span class="mock-pill">● 运行中</span>
+            <div class="mock-big">5 / 5 服务在线</div>
+            <div style="font-size:12px; color:var(--ink-3);">auto 路由 · Codex 跟随最新 · 零侵入监控</div>
+          </div>
+          <div class="mock-btn">↻<span>重载</span></div>
+        </div>
+        <div class="mock-grid">
+          <div class="mock-mini">
+            <div class="mock-mini-lbl">CLI 版本健康</div>
+            <div class="mock-mini-val mono">6 / 6</div>
+            <div class="mock-bar-track"><div class="mock-bar-fill" style="width:100%;"></div></div>
+          </div>
+          <div class="mock-mini">
+            <div class="mock-mini-lbl">模型角色矩阵</div>
+            <div class="mock-mini-val mono">9 角色</div>
+            <div style="font-size:12px; color:var(--ink-3);">中心化配置 · 零漂移</div>
+          </div>
+        </div>
+        <div class="mock-rows">
+          <div class="mock-row"><span class="mono">collector · controller · observer</span><span class="mock-pill">在线</span></div>
+          <div class="mock-row"><span class="mono">runner · supervisor</span><span class="mock-pill">在线</span></div>
+          <div class="mock-row"><span>Lark 云文档知识库编排</span><span class="mono" style="color:var(--accent-soft-ink); font-weight:700;">已就绪</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="features">
+    <div class="sec-head">
+      <h2>为个人开发者与小团队打造的桌面中枢</h2>
+      <p>手机 Lark 随时派活与收报，电脑在家常驻执行；所有配置、版本与健康状态一屏掌控。</p>
+    </div>
+    <div class="grid-3">
+      <div class="card"><div class="ico-box">2</div><h3>双 Bot 读写分轨</h3><p>指挥 Bot 负责派活与交互卡片，只读日报 Bot 专责早晚报汇总，消息零串线、长连接免公网穿透。</p></div>
+      <div class="card"><div class="ico-box">⚡</div><h3>多模型协同调度</h3><p>集中管理主脑、Worker、主审、第二视角与免费替补模型，自动回落与零漂移校验，一键切换路由。</p></div>
+      <div class="card"><div class="ico-box">↻</div><h3>6-CLI 统一跟随最新</h3><p>纳管 agy、codex、claude、codebuddy、lark-cli 与 agent-browser，忙时自动跳过不强杀在途任务。</p></div>
+      <div class="card"><div class="ico-box">W</div><h3>Lark 云文档知识库</h3><p>直接复用已登录的 lark-cli 发现知识空间，支持粘贴 Wiki/Docx/Folder/Base 链接，自由排序并按角色授权。</p></div>
+      <div class="card"><div class="ico-box">锁</div><h3>DPAPI 本地零明文</h3><p>Bot Secret 与工具 Token 全程 Windows DPAPI 加密落盘，前端永不回显；打包内置私有标记硬门禁。</p></div>
+      <div class="card"><div class="ico-box">□</div><h3>极简轻量不卡顿</h3><p>复用系统原生 Edge WebView2 与 Win11 硬件圆角窗口，告别 Electron 几百 MB 臃肿与毛玻璃掉帧。</p></div>
+    </div>
+  </section>
+
+  <section class="blk" id="steps">
+    <div class="sec-head">
+      <h2>6 步图形向导，零命令行上线</h2>
+      <p>已有旧版 Hub 时自动进入「安全接管模式」不覆盖数据；全新电脑按向导一步步补齐即可。</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div><strong>运行环境体检</strong><span>自动检测 WebView2 / pwsh 7 / Python 3.12 / Node 22 / PG16，缺啥一键安装。</span></div></div>
+      <div class="step"><div class="step-num">2</div><div><strong>CLI 全家桶</strong><span>统一通过 update_clis.py 安装升级 6 项 CLI，不锁 Codex 旧版。</span></div></div>
+      <div class="step"><div class="step-num">3</div><div><strong>Lark 双 Bot 绑定</strong><span>附开放平台直达与脱敏 Scopes JSON，验证并自动拉取 bot_open_id 加密保存。</span></div></div>
+      <div class="step"><div class="step-num">4</div><div><strong>凭据与知识库</strong><span>可选接云效 / Metabase / GCP Logs，并用 lark-cli 自由编排云文档知识库。</span></div></div>
+      <div class="step"><div class="step-num">5</div><div><strong>核心部署与提权</strong><span>释放脱敏代码、PG 幂等建表，仅弹 1 次 UAC 注册 5 个 SCM 服务与定时任务。</span></div></div>
+      <div class="step"><div class="step-num">6</div><div><strong>体检发测试卡</strong><span>7 项医生自检全绿后，一键向本人发送 Card 2.0 验收测试卡即可启用。</span></div></div>
+    </div>
+  </section>
+
+  <section class="blk" id="download">
+    <div class="dl-box">
+      <div style="min-width:260px; flex:1;">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <h2 style="margin:0; font-size:26px; font-weight:800;">LarkHubStudio-Setup-1.0.2.exe</h2>
+          <span class="mock-pill">最新稳定版</span>
+        </div>
+        <div style="color:var(--ink-2); margin-top:6px; font-size:14.5px;">
+          Windows 10/11 x64 · 8.18 MB（8,580,157 字节）· 支持原地覆盖升级 · 卸载保留数据与数据库
+        </div>
+        <div class="sha-pill mono">
+          <span>SHA-256: ACF8724B5977B65BA981511316EB5C9C4E36DA58C8FD88B3C45E55DEB1CB3139</span>
+          <button class="btn btn-sm" id="btn-copy-sha" style="padding:3px 10px; font-size:12px;">复制</button>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px; align-items:flex-end;">
+        <!-- publish.ps1 replaces __DOWNLOAD_URL__ with the permanent GitHub Release URL -->
+        <a class="btn btn-lg btn-primary" id="main-dl-btn" href="https://github.com/phily027/lark-hub-studio/releases/download/v1.0.2/LarkHubStudio-Setup-1.0.2.exe">立即下载 .exe</a>
+        <span style="font-size:12px; color:var(--ink-3);">注：轻量在线引导包，需自备飞书/Lark 应用与各 CLI 账号</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="support">
+    <div class="sec-head">
+      <h2>如果这套工具帮到你，欢迎请作者喝杯咖啡</h2>
+      <p>开源免费分享，感谢每一份认可与反馈。</p>
+    </div>
+    <div class="tip-card">
+      <div class="qr-wrap">
+        <img src="alipay-qr.jpg" alt="支付宝打赏二维码">
+      </div>
+      <div>
+        <h3 style="margin:0 0 8px; font-size:20px; font-weight:800;">支付宝扫一扫打赏</h3>
+        <p style="margin:0 0 14px; color:var(--ink-2); font-size:14.5px;">
+          遇到安装问题、想提新功能建议，欢迎发邮件联系。后续版本也会持续更新并保持一键原地覆盖升级。
+        </p>
+        <div class="mono" style="font-size:13.5px; color:var(--ink-3);">开源贡献者：phily · 2798472137@qq.com</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Lark Hub Studio · Built for Windows &amp; Lark/Feishu · 开源贡献者：phily · 2798472137@qq.com
+  </div>
+</footer>
+
+<div class="toast" id="toast">已复制</div>
+<script>
+(() => {
+  const SHA = 'ACF8724B5977B65BA981511316EB5C9C4E36DA58C8FD88B3C45E55DEB1CB3139';
+  const toast = (m) => {
+    const el = document.getElementById('toast');
+    el.textContent = m; el.classList.add('show');
+    clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 2200);
+  };
+  document.getElementById('btn-copy-sha').addEventListener('click', () => {
+    navigator.clipboard?.writeText(SHA).then(() => toast('已复制 SHA-256')).catch(() => toast('复制失败'));
+  });
+  document.getElementById('btn-theme').addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    document.getElementById('btn-theme').textContent = next === 'dark' ? '纯白' : '炭黑';
+  });
+})();
+</script>
+</body>
+</html>
