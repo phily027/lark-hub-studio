@@ -1412,6 +1412,7 @@ footer {
   const SHA = '61955102EC60A91F1A4D0A7D030DD734A828E96BD4E42994F30DBB735661952E';
   const DL_URL = 'https://github.com/phily027/lark-hub-studio/releases/download/v1.0.3/LarkHubStudio-Setup-1.0.3.exe';
   const PS_CMD = 'Get-FileHash .\\LarkHubStudio-Setup-1.0.3.exe -Algorithm SHA256';
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const toast = (m) => {
     const el = document.getElementById('toast');
     el.textContent = m; el.classList.add('show');
@@ -1453,7 +1454,6 @@ footer {
   }, { passive: true });
 
   // Lightweight 60fps Hero Constellation Canvas
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const canvas = document.getElementById('hero-canvas');
   const heroWrap = document.getElementById('hero-wrap');
   if (canvas && !reduced) {
