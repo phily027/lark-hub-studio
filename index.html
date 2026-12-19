@@ -428,32 +428,40 @@ button { font-family: inherit; }
 }
 .rs-sub { margin: 12px 0 0; font-size: 15.5px; color: #a1a1aa; max-width: 600px; }
 
-/* Scene 1: Message Tsunami */
-.tsunami-grid {
-  display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
-  max-width: 780px; margin-top: 22px;
+/* Scene 1: Asymmetric Counter + Tilted Notification Stack */
+.s1-split {
+  display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 28px; width: min(920px, 100%); align-items: center; text-align: left;
 }
-.msg-chip {
-  padding: 9px 15px; border-radius: 13px;
-  background: #17171c; border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #e4e4e7; font-size: 13px; font-weight: 600;
-  display: inline-flex; align-items: center; gap: 8px;
-  opacity: 0; transform: translateY(14px) rotate(-1.4deg) scale(0.94);
+.s1-count {
+  font-family: var(--mono); font-size: clamp(64px, 8.5vw, 104px); font-weight: 900;
+  line-height: 0.92; letter-spacing: -0.06em; color: #ff4d4f;
+  text-shadow: 0 0 42px rgba(239, 68, 68, 0.38); margin: 4px 0 8px;
 }
-.msg-chip b {
-  padding: 1px 6px; border-radius: 99px; background: #ef4444; color: #fff;
-  font-family: var(--mono); font-size: 10.5px;
+.s1-left .rs-slam { font-size: clamp(28px, 3.6vw, 42px); }
+.s1-left .rs-sub { margin-top: 10px; font-size: 14px; }
+.notif-stack { display: flex; flex-direction: column; gap: 9px; position: relative; }
+.n-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 14px; border-radius: 14px; background: #16161c;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 12px 26px -12px rgba(0, 0, 0, 0.7);
+  opacity: 0; font-size: 13px; color: #e4e4e7; font-weight: 600;
 }
-.reel-scene.active .msg-chip {
-  animation: chipSlam 260ms cubic-bezier(.22,1.2,.36,1) forwards;
+.n-item .n-src { font-family: var(--mono); font-size: 10.5px; color: #8a8a94; margin-right: 6px; }
+.n-item b {
+  padding: 2px 7px; border-radius: 99px; background: #ef4444; color: #fff;
+  font-family: var(--mono); font-size: 10.5px; flex-shrink: 0;
 }
-.reel-scene.active .msg-chip:nth-child(2) { animation-delay: 40ms; }
-.reel-scene.active .msg-chip:nth-child(3) { animation-delay: 80ms; }
-.reel-scene.active .msg-chip:nth-child(4) { animation-delay: 120ms; }
-.reel-scene.active .msg-chip:nth-child(5) { animation-delay: 160ms; }
-.reel-scene.active .msg-chip:nth-child(6) { animation-delay: 200ms; }
-@keyframes chipSlam {
-  to { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+.reel-scene.active .n-item { animation: notifFly 300ms cubic-bezier(.18,1.28,.32,1) var(--nd, 0ms) forwards; }
+.n-item:nth-child(1) { --nx: 34px; --nr: -2.2deg; --nd: 40ms; margin-right: 18px; }
+.n-item:nth-child(2) { --nx: -28px; --nr: 1.8deg; --nd: 95ms; margin-left: 16px; }
+.n-item:nth-child(3) { --nx: 38px; --nr: -1.4deg; --nd: 150ms; margin-right: 10px; border-color: rgba(239, 91, 37, 0.45); }
+.n-item:nth-child(4) { --nx: -24px; --nr: 2.1deg; --nd: 205ms; margin-left: 22px; }
+.n-item:nth-child(5) { --nx: 30px; --nr: -1.6deg; --nd: 260ms; margin-right: 6px; border-color: rgba(239, 68, 68, 0.4); }
+@keyframes notifFly {
+  from { opacity: 0; transform: translateX(var(--nx)) scale(0.92) rotate(0deg); }
+  to { opacity: 1; transform: translateX(0) scale(1) rotate(var(--nr)); }
 }
 
 /* Scene 2: One-line command prompt */
@@ -522,129 +530,269 @@ button { font-family: inherit; }
   box-shadow: 0 0 24px rgba(22, 163, 74, 0.55);
 }
 
-/* Scene 3: Card 2.0 Triage */
-.triage-cols {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
-  width: min(860px, 98%); margin-top: 22px; text-align: left;
+/* Scene 3: Card 2.0 Funnel Split (30s honest timing) */
+.s3-split {
+  display: grid; grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: 28px; width: min(920px, 100%); align-items: center; text-align: left;
 }
-.triage-card {
-  padding: 17px 18px; border-radius: 16px; background: #16161b;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  opacity: 0; transform: translateY(16px);
+.s3-left .rs-slam { font-size: clamp(30px, 3.8vw, 46px); }
+.s3-left .rs-sub { margin-top: 10px; font-size: 14px; }
+.s3-card {
+  border-radius: 18px; background: #141419; border: 1px solid rgba(255, 255, 255, 0.12);
+  overflow: hidden; box-shadow: 0 24px 60px -22px rgba(0, 0, 0, 0.8);
 }
-.reel-scene.active .triage-card { animation: riseIn 260ms cubic-bezier(.22,1,.36,1) forwards; }
-.reel-scene.active .triage-card:nth-child(2) { animation-delay: 70ms; }
-.reel-scene.active .triage-card:nth-child(3) { animation-delay: 140ms; }
+.s3-card-hd {
+  padding: 11px 16px; background: rgba(239, 91, 37, 0.14);
+  border-bottom: 1px solid rgba(239, 91, 37, 0.28);
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 12px; font-weight: 700; color: #ffbfa6;
+}
+.s3-card-hd .mono { font-family: var(--mono); color: #a1a1aa; font-weight: 600; }
+.s3-card-bd { padding: 14px 16px; display: flex; flex-direction: column; gap: 11px; }
+.funnel-row { display: grid; grid-template-columns: 74px 1fr 34px; gap: 10px; align-items: center; font-size: 12px; }
+.funnel-lbl { color: #d4d4d8; font-weight: 700; }
+.funnel-trk { height: 10px; border-radius: 99px; background: rgba(255, 255, 255, 0.06); overflow: hidden; }
+.funnel-bar { height: 100%; border-radius: 99px; transform-origin: left center; transform: scaleX(0); }
+.funnel-bar.done { width: 78%; background: #4ade80; opacity: 0.65; }
+.funnel-bar.mid { width: 28%; background: #60a5fa; }
+.funnel-bar.hot { width: 14%; background: var(--accent); box-shadow: 0 0 14px rgba(239, 91, 37, 0.6); }
+.reel-scene.active .funnel-bar { animation: barWipe 560ms cubic-bezier(.18,1,.32,1) var(--bd, 120ms) forwards; }
+@keyframes barWipe { to { transform: scaleX(1); } }
+.funnel-n { font-family: var(--mono); font-weight: 800; text-align: right; color: #f4f4f5; }
+.s3-pins {
+  margin-top: 4px; padding-top: 11px; border-top: 1px dashed rgba(255, 255, 255, 0.12);
+  display: flex; flex-direction: column; gap: 7px;
+}
+.s3-pin {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 8px 11px; border-radius: 10px; background: rgba(239, 91, 37, 0.1);
+  border: 1px solid rgba(239, 91, 37, 0.32); font-size: 12px; color: #f4f4f5;
+  opacity: 0; transform: translateY(8px);
+}
+.reel-scene.active .s3-pin { animation: riseIn 260ms cubic-bezier(.22,1,.36,1) var(--pd, 420ms) forwards; }
 @keyframes riseIn { to { opacity: 1; transform: translateY(0); } }
-.tc-num { font-family: var(--mono); font-size: 36px; font-weight: 900; line-height: 1; margin: 6px 0; }
-.tc-lbl { font-size: 12.5px; font-weight: 700; color: #f4f4f5; }
-.tc-note { font-size: 12px; color: #8a8a94; margin-top: 6px; line-height: 1.5; }
-.triage-card.hot { border-color: rgba(239, 91, 37, 0.5); background: rgba(239, 91, 37, 0.08); }
-.triage-card.hot .tc-num { color: var(--accent); }
-.triage-card.mid .tc-num { color: #60a5fa; }
-.triage-card.done .tc-num { color: #4ade80; text-decoration: line-through; opacity: 0.72; }
+.s3-act {
+  padding: 3px 9px; border-radius: 7px; background: var(--accent); color: #fff;
+  font-size: 10.5px; font-weight: 700; flex-shrink: 0;
+}
 
-/* Scene 4: Identity Delegate -> Long Doc Sync */
-.relay-row {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
-  width: min(880px, 98%); margin-top: 22px; align-items: stretch;
+/* Scene 4: 3-Shape Visual Strip (Chat Bubble -> Laser-Scanned Doc -> Wiki Tree) */
+.s4-strip {
+  display: grid; grid-template-columns: 1fr auto 0.9fr auto 1fr;
+  gap: 12px; width: min(920px, 100%); margin-top: 20px; align-items: center;
 }
-.relay-box {
-  padding: 17px 18px; border-radius: 16px; background: #16161b;
-  border: 1px solid rgba(255, 255, 255, 0.1); text-align: left;
-  opacity: 0; transform: translateX(-14px);
+.s4-arrow { color: var(--accent); font-family: var(--mono); font-size: 18px; font-weight: 900; opacity: 0; }
+.reel-scene.active .s4-arrow { animation: fadePop 220ms ease var(--ad, 240ms) forwards; }
+@keyframes fadePop { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: translateX(0); } }
+.chat-mock { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+.cb-u, .cb-b {
+  padding: 10px 13px; font-size: 12.5px; line-height: 1.45; max-width: 96%;
+  opacity: 0; transform: translateY(10px) scale(0.95);
 }
-.reel-scene.active .relay-box { animation: slideR 260ms cubic-bezier(.22,1,.36,1) forwards; }
-.reel-scene.active .relay-box:nth-child(2) { animation-delay: 80ms; border-color: rgba(96, 165, 250, 0.45); }
-.reel-scene.active .relay-box:nth-child(3) { animation-delay: 160ms; border-color: rgba(74, 222, 128, 0.45); }
-@keyframes slideR { to { opacity: 1; transform: translateX(0); } }
-.rb-tag { font-family: var(--mono); font-size: 11px; color: var(--accent); font-weight: 700; margin-bottom: 6px; }
-.rb-t { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 6px; }
-.rb-d { font-size: 12.5px; color: #a1a1aa; line-height: 1.55; }
+.cb-u { align-self: flex-end; border-radius: 14px 14px 4px 14px; background: #27272f; color: #f4f4f5; }
+.cb-b {
+  align-self: flex-start; border-radius: 14px 14px 14px 4px;
+  background: rgba(239, 91, 37, 0.14); border: 1px solid rgba(239, 91, 37, 0.4); color: #ffe4d6;
+}
+.cb-tag { font-family: var(--mono); font-size: 10px; color: var(--accent); font-weight: 700; display: block; margin-bottom: 2px; }
+.reel-scene.active .cb-u { animation: riseIn 240ms cubic-bezier(.22,1.2,.36,1) 80ms forwards; }
+.reel-scene.active .cb-b { animation: riseIn 260ms cubic-bezier(.22,1.2,.36,1) 260ms forwards; }
+.doc-scan {
+  position: relative; height: 158px; padding: 14px 14px 12px;
+  border-radius: 12px; background: #f4f4f6; color: #18181b;
+  box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.75); overflow: hidden; text-align: left;
+  opacity: 0; transform: scale(0.92) rotate(-1.5deg);
+}
+.reel-scene.active .doc-scan { animation: docIn 300ms cubic-bezier(.22,1.2,.36,1) 340ms forwards; }
+@keyframes docIn { to { opacity: 1; transform: scale(1) rotate(0deg); } }
+.doc-hd { font-family: var(--mono); font-size: 10px; font-weight: 800; color: #ef5b25; margin-bottom: 8px; }
+.doc-ln { height: 6px; border-radius: 4px; background: #d4d4d8; margin-bottom: 7px; }
+.doc-ln.s { width: 62%; }
+.doc-ln.m { width: 84%; }
+.doc-ln.h { background: #fed7aa; }
+.doc-laser {
+  position: absolute; left: 0; right: 0; top: 0; height: 3px;
+  background: #ef5b25; box-shadow: 0 0 18px 4px rgba(239, 91, 37, 0.65);
+  opacity: 0;
+}
+.reel-scene.active .doc-laser { animation: laserSweep 1500ms ease-in-out 560ms infinite; }
+@keyframes laserSweep {
+  0% { top: 8px; opacity: 0.95; }
+  50% { top: calc(100% - 12px); opacity: 0.95; }
+  100% { top: 8px; opacity: 0.95; }
+}
+.wiki-tree { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+.wt-node {
+  padding: 9px 12px; border-radius: 10px; background: #141815;
+  border: 1px solid rgba(74, 222, 128, 0.28); font-size: 12px; color: #d4d4d8;
+  display: flex; align-items: center; gap: 8px; opacity: 0; transform: translateX(12px);
+}
+.wt-node i { font-style: normal; color: #4ade80; font-weight: 900; font-family: var(--mono); }
+.wt-node.root { border-color: rgba(255, 255, 255, 0.16); background: #18181f; font-weight: 700; color: #fff; }
+.reel-scene.active .wt-node { animation: slideL 240ms cubic-bezier(.22,1,.36,1) var(--wd, 560ms) forwards; }
+@keyframes slideL { to { opacity: 1; transform: translateX(0); } }
 
-/* Scene 5: Yunxiao Flow Strip */
-.yx-flow {
-  display: flex; align-items: center; justify-content: center; gap: 8px;
-  flex-wrap: wrap; width: min(900px, 98%); margin-top: 24px;
+/* Scene 5: Kanban Pipeline Rail + Gliding Ticket */
+.kb-rail-wrap { position: relative; width: min(880px, 100%); margin-top: 26px; padding: 38px 16px 6px; }
+.kb-track {
+  position: relative; height: 4px; background: rgba(255, 255, 255, 0.12);
+  border-radius: 99px; margin: 0 36px;
 }
-.yx-step {
-  padding: 12px 17px; border-radius: 14px; background: #16161b;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  font-size: 14px; font-weight: 700; color: #a1a1aa;
-  opacity: 0; transform: scale(0.92);
+.kb-fill {
+  height: 100%; width: 0%; border-radius: 99px;
+  background: linear-gradient(90deg, #ef5b25, #60a5fa, #4ade80);
 }
-.reel-scene.active .yx-step { animation: yxPop 220ms cubic-bezier(.22,1.25,.36,1) forwards; }
-.reel-scene.active .yx-step:nth-child(1) { animation-delay: 0ms; }
-.reel-scene.active .yx-step:nth-child(3) { animation-delay: 55ms; }
-.reel-scene.active .yx-step:nth-child(5) { animation-delay: 110ms; }
-.reel-scene.active .yx-step:nth-child(7) { animation-delay: 165ms; }
-.reel-scene.active .yx-step:nth-child(9) { animation-delay: 220ms; background: #16a34a; color: #fff; border-color: transparent; box-shadow: 0 0 28px rgba(22, 163, 74, 0.45); }
-.yx-arrow { color: var(--accent); font-family: var(--mono); font-weight: 800; opacity: 0; }
-.reel-scene.active .yx-arrow { animation: yxPop 220ms cubic-bezier(.22,1.25,.36,1) forwards; }
-.reel-scene.active .yx-arrow:nth-child(2) { animation-delay: 28ms; }
-.reel-scene.active .yx-arrow:nth-child(4) { animation-delay: 83ms; }
-.reel-scene.active .yx-arrow:nth-child(6) { animation-delay: 138ms; }
-.reel-scene.active .yx-arrow:nth-child(8) { animation-delay: 193ms; }
-@keyframes yxPop { to { opacity: 1; transform: scale(1); color: #fff; } }
+.reel-scene.active .kb-fill { animation: railDraw 1850ms cubic-bezier(.22,.85,.32,1) 240ms forwards; }
+@keyframes railDraw { to { width: 100%; } }
+.kb-ticket {
+  position: absolute; top: -40px; left: 0%; transform: translateX(-50%);
+  padding: 5px 11px; border-radius: 9px; background: var(--accent); color: #fff;
+  font-family: var(--mono); font-size: 11px; font-weight: 800; white-space: nowrap;
+  box-shadow: 0 0 22px rgba(239, 91, 37, 0.55);
+}
+.reel-scene.active .kb-ticket { animation: ticketRide 1850ms cubic-bezier(.22,.85,.32,1) 240ms forwards; }
+@keyframes ticketRide {
+  0% { left: 0%; background: #ef5b25; }
+  78% { left: 82%; background: #3b82f6; }
+  100% { left: 100%; background: #16a34a; box-shadow: 0 0 26px rgba(22, 163, 74, 0.65); }
+}
+.kb-nodes {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: -10px; position: relative; z-index: 2;
+}
+.kb-node { display: flex; flex-direction: column; align-items: center; gap: 9px; }
+.kb-dot {
+  width: 16px; height: 16px; border-radius: 50%; background: #1c1c22;
+  border: 2px solid rgba(255, 255, 255, 0.28);
+}
+.reel-scene.active .kb-node:nth-child(1) .kb-dot { animation: dotLit 180ms 260ms forwards; }
+.reel-scene.active .kb-node:nth-child(2) .kb-dot { animation: dotLit 180ms 700ms forwards; }
+.reel-scene.active .kb-node:nth-child(3) .kb-dot { animation: dotLit 180ms 1120ms forwards; }
+.reel-scene.active .kb-node:nth-child(4) .kb-dot { animation: dotLit 180ms 1560ms forwards; }
+.reel-scene.active .kb-node:nth-child(5) .kb-dot { animation: dotOk 220ms 1980ms forwards; }
+@keyframes dotLit { to { background: #ef5b25; border-color: #ffbfa6; box-shadow: 0 0 12px rgba(239, 91, 37, 0.7); } }
+@keyframes dotOk { to { background: #16a34a; border-color: #86efac; box-shadow: 0 0 18px rgba(22, 163, 74, 0.85); transform: scale(1.25); } }
+.kb-lbl { font-size: 13px; font-weight: 700; color: #f4f4f5; }
+.kb-sub { font-family: var(--mono); font-size: 10.5px; color: #71717a; }
+.kb-stamp {
+  margin-top: 18px; display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 16px; border-radius: 999px; background: rgba(22, 163, 74, 0.16);
+  border: 1px solid rgba(74, 222, 128, 0.5); color: #4ade80;
+  font-size: 12.5px; font-weight: 800; opacity: 0; transform: scale(1.55);
+}
+.reel-scene.active .kb-stamp { animation: stampSlam 260ms cubic-bezier(.16,1.35,.32,1) 2020ms forwards; }
+@keyframes stampSlam { to { opacity: 1; transform: scale(1); } }
 
-/* Scene 6: Emergency DING Red Flash */
+/* Scene 6: Radar Pulse + Terminal Log Stream */
 .reel-scene.alert-bg {
   inset: 0; padding: 16px 32px 24px;
-  background: radial-gradient(660px 360px at 50% 50%, rgba(239, 68, 68, 0.28), transparent 72%);
+  background: radial-gradient(560px 320px at 26% 50%, rgba(239, 68, 68, 0.3), transparent 72%);
 }
-.ding-pill {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 6px 15px; border-radius: 999px;
-  background: rgba(239, 68, 68, 0.18); border: 1px solid rgba(239, 68, 68, 0.55);
-  color: #ff8a8a; font-family: var(--mono); font-size: 12.5px; font-weight: 800;
-  margin-bottom: 14px; animation: dingShake 0.45s ease-in-out infinite alternate;
+.s6-split {
+  display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 28px; width: min(920px, 100%); align-items: center; text-align: left;
 }
-@keyframes dingShake { from { transform: translateX(-2px); } to { transform: translateX(2px); } }
-.ding-steps {
-  display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 20px;
+.radar-core { display: flex; align-items: center; gap: 18px; margin-bottom: 12px; }
+.radar-box {
+  position: relative; width: 64px; height: 64px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
 }
-.ding-chip {
-  padding: 9px 15px; border-radius: 12px; background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12); font-size: 13px; font-weight: 600; color: #f4f4f5;
-  opacity: 0; transform: translateY(10px);
+.radar-ring {
+  position: absolute; inset: 0; border-radius: 50%;
+  border: 2px solid rgba(239, 68, 68, 0.65); animation: sonar 1.6s ease-out infinite;
 }
-.reel-scene.active .ding-chip { animation: riseIn 220ms cubic-bezier(.22,1,.36,1) forwards; }
-.reel-scene.active .ding-chip:nth-child(2) { animation-delay: 50ms; }
-.reel-scene.active .ding-chip:nth-child(3) { animation-delay: 100ms; }
-.reel-scene.active .ding-chip:nth-child(4) { animation-delay: 150ms; }
-.ding-chip.ok { border-color: rgba(74, 222, 128, 0.45); color: #4ade80; }
+.radar-ring.r2 { animation-delay: 0.8s; }
+@keyframes sonar {
+  0% { transform: scale(0.55); opacity: 0.95; }
+  100% { transform: scale(1.85); opacity: 0; }
+}
+.radar-badge {
+  position: relative; z-index: 2; width: 44px; height: 44px; border-radius: 12px;
+  background: #dc2626; color: #fff; font-family: var(--mono); font-size: 14px; font-weight: 900;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 26px rgba(239, 68, 68, 0.7);
+}
+.s6-left .rs-slam { font-size: clamp(28px, 3.6vw, 42px); }
+.s6-left .rs-sub { margin-top: 10px; font-size: 14px; }
+.log-term {
+  border-radius: 16px; background: #0d0d11; border: 1px solid rgba(239, 68, 68, 0.35);
+  overflow: hidden; font-family: var(--mono);
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.85);
+}
+.log-hd {
+  padding: 8px 14px; background: rgba(239, 68, 68, 0.14);
+  font-size: 11px; color: #fca5a5; display: flex; justify-content: space-between; font-weight: 700;
+}
+.log-bd { padding: 14px; display: flex; flex-direction: column; gap: 10px; font-size: 12px; line-height: 1.45; }
+.log-ln { color: #d4d4d8; opacity: 0; transform: translateX(-10px); }
+.log-ln .ts { color: #71717a; margin-right: 6px; }
+.log-ln.err { color: #fca5a5; }
+.log-ln.ok { color: #4ade80; font-weight: 700; padding-top: 6px; border-top: 1px dashed rgba(74, 222, 128, 0.25); }
+.reel-scene.active .log-ln { animation: logIn 220ms ease var(--ld, 140ms) forwards; }
+@keyframes logIn { to { opacity: 1; transform: translateX(0); } }
 
-/* Scene 7: Failover / Resilience Split */
-.res-grid {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
-  width: min(860px, 98%); margin-top: 22px;
+/* Scene 7: 3 Horizontal Breaker Switch Lanes */
+.lane-stack { display: flex; flex-direction: column; gap: 9px; width: min(880px, 100%); margin-top: 14px; }
+.res-lane {
+  display: grid; grid-template-columns: minmax(0, 1fr) 76px minmax(0, 1.35fr);
+  gap: 14px; align-items: center; padding: 11px 18px; border-radius: 15px;
+  background: #141419; border: 1px solid rgba(255, 255, 255, 0.09); text-align: left;
+  opacity: 0; transform: translateX(-16px);
 }
-.res-card {
-  padding: 18px 18px; border-radius: 16px; background: #141418;
-  border: 1px solid rgba(255, 255, 255, 0.1); text-align: left;
-  opacity: 0; transform: translateY(14px);
+.reel-scene.active .res-lane { animation: slideR 260ms cubic-bezier(.22,1,.36,1) var(--rd, 0ms) forwards; }
+@keyframes slideR { to { opacity: 1; transform: translateX(0); } }
+.rl-bad { font-family: var(--mono); font-size: 13px; color: #a1a1aa; text-decoration: line-through; }
+.rl-sw {
+  width: 58px; height: 28px; border-radius: 99px; background: #27272f;
+  position: relative; justify-self: center; border: 1px solid rgba(255, 255, 255, 0.14);
 }
-.reel-scene.active .res-card { animation: riseIn 250ms cubic-bezier(.22,1,.36,1) forwards; }
-.reel-scene.active .res-card:nth-child(2) { animation-delay: 70ms; }
-.reel-scene.active .res-card:nth-child(3) { animation-delay: 140ms; }
-.res-from { font-size: 12px; color: #71717a; text-decoration: line-through; font-family: var(--mono); }
-.res-to { font-size: 16px; font-weight: 800; color: #4ade80; margin: 6px 0 8px; }
-.res-d { font-size: 12.5px; color: #a1a1aa; }
+.reel-scene.active .rl-sw { animation: swBg 240ms ease var(--sd, 340ms) forwards; }
+@keyframes swBg { to { background: rgba(22, 163, 74, 0.25); border-color: rgba(74, 222, 128, 0.65); } }
+.rl-knob {
+  position: absolute; top: 3px; left: 4px; width: 20px; height: 20px; border-radius: 50%;
+  background: #ef4444;
+}
+.reel-scene.active .rl-knob { animation: swFlip 260ms cubic-bezier(.2,1.35,.35,1) var(--sd, 340ms) forwards; }
+@keyframes swFlip { to { left: 32px; background: #4ade80; box-shadow: 0 0 12px rgba(74, 222, 128, 0.8); } }
+.rl-ok strong { font-size: 14.5px; color: #4ade80; display: block; }
+.rl-ok span { font-size: 12px; color: #a1a1aa; }
 
-/* Scene 8: Finale */
-.finale-stats {
-  display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin: 20px 0 22px;
+/* Scene 8: Split Finale + Rising Digest Bar Chart */
+.s8-split {
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 30px; width: min(900px, 100%); align-items: center; text-align: left;
 }
-.f-pill {
-  padding: 10px 18px; border-radius: 14px; background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1); font-size: 14px; color: #e4e4e7; font-weight: 600;
-  opacity: 0; transform: translateY(10px);
+.s8-left .rs-slam { font-size: clamp(32px, 4.2vw, 52px); }
+.s8-left .rs-sub { margin: 10px 0 22px; font-size: 14.5px; }
+.digest-card {
+  padding: 18px 20px 16px; border-radius: 18px; background: #131614;
+  border: 1px solid rgba(74, 222, 128, 0.3);
+  box-shadow: 0 24px 60px -22px rgba(22, 163, 74, 0.25);
 }
-.reel-scene.active .f-pill { animation: riseIn 220ms cubic-bezier(.22,1,.36,1) forwards; }
-.reel-scene.active .f-pill:nth-child(2) { animation-delay: 50ms; }
-.reel-scene.active .f-pill:nth-child(3) { animation-delay: 100ms; }
-.reel-scene.active .f-pill:nth-child(4) { animation-delay: 150ms; }
-.f-pill b { font-family: var(--mono); color: #4ade80; margin-right: 4px; }
+.dc-hd {
+  display: flex; align-items: center; justify-content: space-between;
+  font-family: var(--mono); font-size: 11px; color: #86efac; font-weight: 700; margin-bottom: 16px;
+}
+.dc-bars {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+  align-items: end; height: 126px; padding-top: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.dc-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 6px; }
+.dc-num { font-family: var(--mono); font-size: 16px; font-weight: 900; color: #fff; }
+.dc-bar {
+  width: 100%; max-width: 44px; border-radius: 8px 8px 2px 2px;
+  transform-origin: bottom center; transform: scaleY(0);
+}
+.dc-bar.b1 { height: 78%; background: linear-gradient(180deg, #60a5fa, #2563eb); }
+.dc-bar.b2 { height: 42%; background: linear-gradient(180deg, #4ade80, #16a34a); }
+.dc-bar.b3 { height: 18%; background: linear-gradient(180deg, #ff8a5b, #ef5b25); }
+.dc-bar.b4 { height: 6%; background: rgba(255, 255, 255, 0.22); }
+.reel-scene.active .dc-bar { animation: barGrow 500ms cubic-bezier(.18,1.25,.32,1) var(--gd, 120ms) forwards; }
+@keyframes barGrow { to { transform: scaleY(1); } }
+.dc-lbls {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+  margin-top: 8px; font-size: 11px; color: #a1a1aa; text-align: center; font-weight: 600;
+}
 
 /* Chapter pills below reel */
 .reel-chapters {
@@ -661,21 +809,32 @@ button { font-family: inherit; }
 .rc-btn.active { background: var(--accent); color: #fff; border-color: transparent; }
 
 @media (max-width: 780px) {
-  .reel-stage { height: 520px; padding: 14px 16px 20px; }
+  .reel-stage { height: 560px; padding: 14px 16px 20px; }
   .reel-scene { inset: 14px 16px 20px; }
   .reel-scene.alert-bg { inset: 0; padding: 14px 16px 20px; }
-  .triage-cols, .relay-row, .res-grid { grid-template-columns: 1fr; }
+  .s1-split, .s3-split, .s6-split, .s8-split { grid-template-columns: 1fr; text-align: center; gap: 16px; }
+  .s4-strip { grid-template-columns: 1fr; }
+  .s4-arrow { display: none; }
+  .res-lane { grid-template-columns: 1fr; text-align: center; }
   .cmd-type { white-space: normal; font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ding-pill, .caret, .reel-rec, .reel-scene.active,
-  .reel-scene.active .msg-chip, .reel-scene.active .triage-card,
-  .reel-scene.active .relay-box, .reel-scene.active .yx-step,
-  .reel-scene.active .ding-chip, .reel-scene.active .res-card,
-  .reel-scene.active .f-pill, .reel-scene.active .yx-arrow,
-  .reel-scene.active .rs-slam .kc, .cmd-type .tchar, .reel-stage.kick {
+  .radar-ring, .caret, .reel-rec, .reel-scene.active,
+  .reel-scene.active .n-item, .reel-scene.active .funnel-bar,
+  .reel-scene.active .s3-pin, .reel-scene.active .cb-u,
+  .reel-scene.active .cb-b, .reel-scene.active .doc-scan,
+  .reel-scene.active .doc-laser, .reel-scene.active .wt-node,
+  .reel-scene.active .s4-arrow, .reel-scene.active .kb-fill,
+  .reel-scene.active .kb-ticket, .reel-scene.active .kb-stamp,
+  .reel-scene.active .log-ln, .reel-scene.active .res-lane,
+  .reel-scene.active .dc-bar, .reel-scene.active .rs-slam .kc,
+  .cmd-type .tchar, .reel-stage.kick {
     animation: none; opacity: 1; transform: none;
   }
+  .reel-scene.active .kb-fill { width: 100%; }
+  .reel-scene.active .kb-ticket { left: 100%; }
+  .reel-scene.active .doc-laser { display: none; }
+  .reel-scene.active .rl-knob { left: 32px; background: #4ade80; }
 }
 
 /* Metrics Strip */
@@ -1376,18 +1535,22 @@ footer {
     <div class="reel-stage" id="reel-stage">
       <div class="reel-flash" id="reel-flash"></div>
 
-      <!-- 01: Morning Message Tsunami -->
+      <!-- 01: Asymmetric Counter + Tilted Notification Stack -->
       <div class="reel-scene active" data-tc="08:59 · SCENE 01/08" data-dur="4400">
-        <div class="rs-kicker red">MORNING INBOX</div>
-        <h3 class="rs-slam">醒来，<span class="red">37 条</span>未读炸屏</h3>
-        <p class="rs-sub">联调催办、客户加急、审批提醒、十几页对接长文档……全堆在一起。</p>
-        <div class="tsunami-grid">
-          <span class="msg-chip">接口联调对齐 <b>12</b></span>
-          <span class="msg-chip">昨日对接方案确认 <b>7</b></span>
-          <span class="msg-chip">18 页技术文档待评审 <b>1</b></span>
-          <span class="msg-chip">云效单据状态催更 <b>5</b></span>
-          <span class="msg-chip">紧急告警加急提醒 <b>3</b></span>
-          <span class="msg-chip">权限与发布待拍板 <b>9</b></span>
+        <div class="s1-split">
+          <div class="s1-left">
+            <div class="rs-kicker red">MORNING INBOX</div>
+            <div class="s1-count" id="s1-counter">37</div>
+            <h3 class="rs-slam">条未读<span class="red">炸屏</span></h3>
+            <p class="rs-sub">联调催办、客户加急、审批提醒、十几页对接长文档……醒来全堆在一起。</p>
+          </div>
+          <div class="notif-stack">
+            <div class="n-item"><span><span class="n-src">群聊</span>接口联调对齐</span><b>12</b></div>
+            <div class="n-item"><span><span class="n-src">私聊</span>昨日对接方案确认</span><b>7</b></div>
+            <div class="n-item"><span><span class="n-src">云文档</span>18 页技术方案待评审</span><b>1</b></div>
+            <div class="n-item"><span><span class="n-src">云效</span>单据状态催更提醒</span><b>5</b></div>
+            <div class="n-item"><span><span class="n-src">告警</span>权限发布与异常加急</span><b>12</b></div>
+          </div>
         </div>
       </div>
 
@@ -1406,115 +1569,169 @@ footer {
         <p class="rs-sub">手机 Lark 发出去就能去洗漱——主脑立刻拉起实证排查与梳理。</p>
       </div>
 
-      <!-- 03: Instant Triage Card 2.0 -->
+      <!-- 03: Card 2.0 Funnel (30s honest timing) -->
       <div class="reel-scene" data-tc="09:00 · SCENE 03/08" data-dur="5400">
-        <div class="rs-kicker">CARD 2.0 · TRIAGE</div>
-        <h3 class="rs-slam"><em>1.8 秒</em>，整理成拍板清单</h3>
-        <div class="triage-cols">
-          <div class="triage-card hot">
-            <div class="tc-lbl">需拍板 / 阻塞</div>
-            <div class="tc-num">2</div>
-            <div class="tc-note">仅留真正要你决定的事：确认对接人、批准上线窗口。</div>
+        <div class="s3-split">
+          <div class="s3-left">
+            <div class="rs-kicker">CARD 2.0 · TRIAGE</div>
+            <h3 class="rs-slam"><em>30 秒</em><br>整理成拍板清单</h3>
+            <p class="rs-sub">逐条核验实际落地态，把已经解决的旧消息过滤掉，只留真正要你拍板的事。</p>
           </div>
-          <div class="triage-card mid">
-            <div class="tc-lbl">按节奏推进中</div>
-            <div class="tc-num">6</div>
-            <div class="tc-note">一句话说清卡点在谁那、做到哪一步，零冗余流水账。</div>
-          </div>
-          <div class="triage-card done">
-            <div class="tc-lbl">已结案自动剔除</div>
-            <div class="tc-num">29</div>
-            <div class="tc-note">核验实际落地态，不再把已解决的旧消息反复端上来。</div>
+          <div class="s3-card">
+            <div class="s3-card-hd">
+              <span>早间消息梳理 · 37 → 2</span>
+              <span class="mono">Card 2.0</span>
+            </div>
+            <div class="s3-card-bd">
+              <div class="funnel-row">
+                <span class="funnel-lbl">已结案剔除</span>
+                <div class="funnel-trk"><div class="funnel-bar done" style="--bd:80ms"></div></div>
+                <span class="funnel-n" style="color:#4ade80;">29</span>
+              </div>
+              <div class="funnel-row">
+                <span class="funnel-lbl">推进中</span>
+                <div class="funnel-trk"><div class="funnel-bar mid" style="--bd:180ms"></div></div>
+                <span class="funnel-n" style="color:#60a5fa;">6</span>
+              </div>
+              <div class="funnel-row">
+                <span class="funnel-lbl" style="color:#ff8a5b;">需拍板</span>
+                <div class="funnel-trk"><div class="funnel-bar hot" style="--bd:280ms"></div></div>
+                <span class="funnel-n" style="color:#ef5b25;">2</span>
+              </div>
+              <div class="s3-pins">
+                <div class="s3-pin" style="--pd:420ms"><span>① 确认昨日方案找谁对接</span><span class="s3-act">确认发起</span></div>
+                <div class="s3-pin" style="--pd:520ms"><span>② 批准今晚灰度发布窗口</span><span class="s3-act">批准</span></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- 04: Send as Identity + Long Doc -->
+      <!-- 04: 3-Shape Visual Relay (Chat Bubble -> Laser-Scanned Doc -> Wiki Tree) -->
       <div class="reel-scene" data-tc="09:02 · SCENE 04/08" data-dur="5800">
         <div class="rs-kicker">ACT ON YOUR BEHALF</div>
         <h3 class="rs-slam">你点头，它<em>直接对接</em></h3>
-        <div class="relay-row">
-          <div class="relay-box">
-            <div class="rb-tag">01 · CONFIRM</div>
-            <div class="rb-t">逐项确认找谁对接</div>
-            <div class="rb-d">卡片上点「确认发起」，Bot 即以授权身份发出正式对接消息。</div>
+        <div class="s4-strip">
+          <div class="chat-mock">
+            <div class="cb-u">确认，找接口负责人对齐字段差异</div>
+            <div class="cb-b"><span class="cb-tag">授权代发</span>已发出正式对接消息，对方回传 18 页技术文档</div>
           </div>
-          <div class="relay-box">
-            <div class="rb-tag">02 · LONG DOC</div>
-            <div class="rb-t">对方甩来 18 页长文档</div>
-            <div class="rb-d">自动拉取飞书云文档全文，提炼字段差异、依赖项与风险清单。</div>
+          <span class="s4-arrow" style="--ad:300ms">→</span>
+          <div class="doc-scan">
+            <div class="doc-laser" aria-hidden="true"></div>
+            <div class="doc-hd">DOCX · 18 PAGES</div>
+            <div class="doc-ln"></div>
+            <div class="doc-ln m h"></div>
+            <div class="doc-ln"></div>
+            <div class="doc-ln s h"></div>
+            <div class="doc-ln m"></div>
+            <div class="doc-ln"></div>
+            <div class="doc-ln s"></div>
           </div>
-          <div class="relay-box">
-            <div class="rb-tag">03 · KNOWLEDGE</div>
-            <div class="rb-t">拆解 6 条待办入库</div>
-            <div class="rb-d">回写 Lark Wiki 知识库编排与委托台账，后续 Worker 直接按图施工。</div>
+          <span class="s4-arrow" style="--ad:520ms">→</span>
+          <div class="wiki-tree">
+            <div class="wt-node root" style="--wd:560ms"><i>#</i> Lark Wiki 知识库已回写</div>
+            <div class="wt-node" style="--wd:660ms"><i>✓</i> 提炼字段差异与风险项</div>
+            <div class="wt-node" style="--wd:760ms"><i>✓</i> 拆解 6 条待办分派 Worker</div>
           </div>
         </div>
       </div>
 
-      <!-- 05: Yunxiao Workflow -->
+      <!-- 05: Kanban Pipeline Rail + Gliding Ticket -->
       <div class="reel-scene" data-tc="11:30 · SCENE 05/08" data-dur="4800">
         <div class="rs-kicker">END-TO-END WORKFLOW</div>
         <h3 class="rs-slam">云效流程，<em>全自动跟进</em></h3>
-        <p class="rs-sub">从改状态、写 spec 留痕、代码实现、对抗审查到待测试回写，全程有据可查。</p>
-        <div class="yx-flow">
-          <span class="yx-step">切「处理中」</span><span class="yx-arrow">→</span>
-          <span class="yx-step">写 spec 留痕</span><span class="yx-arrow">→</span>
-          <span class="yx-step">Worker 并行开发</span><span class="yx-arrow">→</span>
-          <span class="yx-step">双模型对抗审查</span><span class="yx-arrow">→</span>
-          <span class="yx-step">待测试 + Lark 通知</span>
+        <p class="rs-sub">状态切换、spec 留痕、并行开发、双模型对抗审查到待测试回写，全程有据可查。</p>
+        <div class="kb-rail-wrap">
+          <div class="kb-track">
+            <div class="kb-fill"></div>
+            <div class="kb-ticket">TASK · 闭环追踪</div>
+          </div>
+          <div class="kb-nodes">
+            <div class="kb-node"><span class="kb-dot"></span><span class="kb-lbl">处理中</span><span class="kb-sub">状态切换</span></div>
+            <div class="kb-node"><span class="kb-dot"></span><span class="kb-lbl">写 spec</span><span class="kb-sub">评论留痕</span></div>
+            <div class="kb-node"><span class="kb-dot"></span><span class="kb-lbl">并行开发</span><span class="kb-sub">多 Worker</span></div>
+            <div class="kb-node"><span class="kb-dot"></span><span class="kb-lbl">对抗审查</span><span class="kb-sub">双模型</span></div>
+            <div class="kb-node"><span class="kb-dot"></span><span class="kb-lbl">待测试</span><span class="kb-sub">回写单据</span></div>
+          </div>
         </div>
+        <span class="kb-stamp">✓ 已通知 Lark 并附完整处理记录</span>
       </div>
 
-      <!-- 06: Emergency P0 DING -->
+      <!-- 06: Radar Pulse + Terminal Log Stream -->
       <div class="reel-scene alert-bg" data-tc="14:17 · SCENE 06/08" data-dur="4600">
-        <span class="ding-pill">● 紧急 DING · P0 生产告警</span>
-        <h3 class="rs-slam">异常秒响，<span class="red">不漏一件大事</span></h3>
-        <p class="rs-sub">普通进度静默汇总，唯有真故障与阻塞立刻加急通知并启动只读排障。</p>
-        <div class="ding-steps">
-          <span class="ding-chip">只读日志秒级定位</span>
-          <span class="ding-chip">影响范围快报</span>
-          <span class="ding-chip">止血方案待拍板</span>
-          <span class="ding-chip ok">✓ 修复留痕 · 同步全群</span>
+        <div class="s6-split">
+          <div class="s6-left">
+            <div class="radar-core">
+              <div class="radar-box">
+                <span class="radar-ring"></span>
+                <span class="radar-ring r2"></span>
+                <span class="radar-badge">P0</span>
+              </div>
+              <span class="rs-kicker red" style="margin:0;">EMERGENCY DING</span>
+            </div>
+            <h3 class="rs-slam">异常<span class="red">即时告警</span><br>不漏一件大事</h3>
+            <p class="rs-sub">日常进度静默汇总，真故障与阻塞立刻加急提醒并拉起只读排障。</p>
+          </div>
+          <div class="log-term">
+            <div class="log-hd"><span>● INCIDENT STREAM</span><span>READ-ONLY</span></div>
+            <div class="log-bd">
+              <div class="log-ln err" style="--ld:120ms"><span class="ts">14:17:02</span>检测到生产 P0 异常，已触发加急 DING</div>
+              <div class="log-ln" style="--ld:360ms"><span class="ts">14:17:18</span>拉取只读日志，锁定受影响接口与范围</div>
+              <div class="log-ln" style="--ld:620ms"><span class="ts">14:17:35</span>生成止血方案与回滚路径，等待拍板</div>
+              <div class="log-ln ok" style="--ld:880ms">✓ 修复完成已留痕，自动同步相关群</div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- 07: Disaster Recovery & Failover -->
+      <!-- 07: 3 Horizontal Breaker Switch Lanes -->
       <div class="reel-scene" data-tc="16:45 · SCENE 07/08" data-dur="5200">
         <div class="rs-kicker green">ZERO-DOWNTIME RESILIENCE</div>
         <h3 class="rs-slam">遇到故障，<span class="green">自己扛过去</span></h3>
-        <div class="res-grid">
-          <div class="res-card">
-            <div class="res-from">主模型配额耗尽</div>
-            <div class="res-to">→ 免费替补无缝顶上</div>
-            <div class="res-d">第二视角与辅助任务自动回落，流程绝不半路卡死。</div>
+        <div class="lane-stack">
+          <div class="res-lane" style="--rd:40ms;--sd:340ms">
+            <span class="rl-bad">主模型配额耗尽</span>
+            <div class="rl-sw"><span class="rl-knob"></span></div>
+            <div class="rl-ok"><strong>免费替补无缝接力</strong><span>第二视角与辅助任务自动回落，不半路卡死</span></div>
           </div>
-          <div class="res-card">
-            <div class="res-from">CLI 后台强制更新</div>
-            <div class="res-to">→ 忙时跳过 · --drain</div>
-            <div class="res-d">在途任务跑完再重启，零强杀、零脏状态。</div>
+          <div class="res-lane" style="--rd:150ms;--sd:460ms">
+            <span class="rl-bad">CLI 后台触发更新</span>
+            <div class="rl-sw"><span class="rl-knob"></span></div>
+            <div class="rl-ok"><strong>忙时跳过 · --drain</strong><span>在途任务跑完再平滑重启，零强杀脏状态</span></div>
           </div>
-          <div class="res-card">
-            <div class="res-from">本地异常或误操作</div>
-            <div class="res-to">→ 29 表定时快照容灾</div>
-            <div class="res-d">SCM 5 服务崩溃自动拉起，幂等恢复有账可查。</div>
+          <div class="res-lane" style="--rd:260ms;--sd:580ms">
+            <span class="rl-bad">本地异常或误操作</span>
+            <div class="rl-sw"><span class="rl-knob"></span></div>
+            <div class="rl-ok"><strong>29 表定时快照恢复</strong><span>SCM 5 服务崩溃自动拉起，幂等恢复可追溯</span></div>
           </div>
         </div>
       </div>
 
-      <!-- 08: Daily / Weekly Report & Finale -->
+      <!-- 08: Split Finale + Rising Digest Bar Chart -->
       <div class="reel-scene" data-tc="20:00 · SCENE 08/08" data-dur="4600">
-        <div class="rs-kicker green">DAILY &amp; WEEKLY DIGEST</div>
-        <h3 class="rs-slam">日报周报，<span class="green">准时送达</span></h3>
-        <div class="finale-stats">
-          <span class="f-pill"><b>14</b>项推进中</span>
-          <span class="f-pill"><b>5</b>项已结案</span>
-          <span class="f-pill"><b>1</b>项需拍板</span>
-          <span class="f-pill"><b>0</b>条废话</span>
+        <div class="s8-split">
+          <div class="s8-left">
+            <div class="rs-kicker green">DAILY &amp; WEEKLY DIGEST</div>
+            <h3 class="rs-slam">日报周报<br><span class="green">准时送达</span></h3>
+            <p class="rs-sub">只汇总事实与落地状态，剔除群聊噪音，打开手机一眼看清全盘进展。</p>
+            <a class="btn btn-accent magnetic" href="https://github.com/phily027/lark-hub-studio/releases/download/v1.0.3/LarkHubStudio-Setup-1.0.3.exe">
+              立即下载 v1.0.3 · 一键装到电脑
+            </a>
+          </div>
+          <div class="digest-card">
+            <div class="dc-hd"><span>DAILY DIGEST</span><span>20:00 · 已送达</span></div>
+            <div class="dc-bars">
+              <div class="dc-col"><span class="dc-num" style="color:#60a5fa;">14</span><div class="dc-bar b1" style="--gd:80ms"></div></div>
+              <div class="dc-col"><span class="dc-num" style="color:#4ade80;">5</span><div class="dc-bar b2" style="--gd:160ms"></div></div>
+              <div class="dc-col"><span class="dc-num" style="color:#ff8a5b;">1</span><div class="dc-bar b3" style="--gd:240ms"></div></div>
+              <div class="dc-col"><span class="dc-num" style="color:#71717a;">0</span><div class="dc-bar b4" style="--gd:320ms"></div></div>
+            </div>
+            <div class="dc-lbls">
+              <span>推进中</span><span>已结案</span><span>需拍板</span><span>废话</span>
+            </div>
+          </div>
         </div>
-        <a class="btn btn-accent magnetic" href="https://github.com/phily027/lark-hub-studio/releases/download/v1.0.3/LarkHubStudio-Setup-1.0.3.exe">
-          立即下载 v1.0.3 · 把这套装到你的电脑
-        </a>
       </div>
     </div>
 
@@ -2458,11 +2675,26 @@ footer {
     const segs = [...reelProg.querySelectorAll('.rp-seg')];
     const chapBtns = [...reelChaps.querySelectorAll('.rc-btn')];
 
-    let rIdx = 0, rElapsed = 0, rLast = 0, rPlaying = !reduced, rVisible = false, typeTimers = [], firstSeen = false;
+    let rIdx = 0, rElapsed = 0, rLast = 0, rPlaying = !reduced, rVisible = false, typeTimers = [], countTimer = null, firstSeen = false;
+
+    function runCounter37() {
+      clearInterval(countTimer);
+      const el = document.getElementById('s1-counter');
+      if (!el) return;
+      if (reduced) { el.textContent = '37'; return; }
+      let n = 0;
+      el.textContent = '0';
+      countTimer = setInterval(() => {
+        n += Math.max(1, Math.ceil((37 - n) / 4));
+        if (n >= 37) { n = 37; clearInterval(countTimer); }
+        el.textContent = String(n);
+      }, 36);
+    }
 
     function clearTypeTimers() {
       typeTimers.forEach(id => clearTimeout(id));
       typeTimers = [];
+      clearInterval(countTimer);
     }
 
     function runTypewriter() {
@@ -2524,6 +2756,7 @@ footer {
         reelFlash.classList.remove('pop'); void reelFlash.offsetWidth; reelFlash.classList.add('pop');
       }
       if (rIdx === 0 || rIdx === 5) triggerKick();
+      if (rIdx === 0) runCounter37();
       if (rIdx === 1) runTypewriter();
     }
 
