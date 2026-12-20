@@ -177,8 +177,8 @@ jobs:
               with tempfile.TemporaryDirectory() as td:
                   (pathlib.Path(td) / "note.md").write_text("# macOS Hub\nPostgres + SQLite FTS5 verified.\n", encoding="utf-8")
                   db_p = pathlib.Path(td) / "kb.sqlite"
-                  r1 = subprocess.run([sys.executable, str(kb_script), "index", "--root", td, "--db", str(db_p)], capture_output=True, text=True)
-                  r2 = subprocess.run([sys.executable, str(kb_script), "search", "SQLite", "--db", str(db_p)], capture_output=True, text=True)
+                  r1 = subprocess.run([sys.executable, str(kb_script), "index", "--root", td, "--glob", "*.md", "--db", str(db_p)], capture_output=True, text=True)
+                  r2 = subprocess.run([sys.executable, str(kb_script), "search", "SQLite", "--root", td, "--glob", "*.md", "--db", str(db_p)], capture_output=True, text=True)
                   assert r1.returncode == 0 and r2.returncode == 0 and "note.md" in r2.stdout, (r1.stdout, r1.stderr, r2.stdout, r2.stderr)
                   print("PASS SQLite FTS5 kb_search")
 
