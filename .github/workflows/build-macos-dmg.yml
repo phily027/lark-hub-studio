@@ -188,12 +188,60 @@ jobs:
               assert r.returncode == 0, r.stderr
               print("PASS diff_tier.py")
 
-          # 5. Live Lark Hub Studio loopback HTTP server smoke on macOS
+          # 5. Live Lark Hub Studio loopback HTTP server + End-to-End macOS Fresh Wizard Deploy (passwordless Homebrew PG16)
           import server, wizard
           with tempfile.TemporaryDirectory() as td:
               w = wizard.SetupWizard(pathlib.Path(td) / "state.json")
               env_probe = w.probe_env()
-              assert any("macOS" in i["label"] for i in env_probe["items"]), env_probe
+              by_id = {i["id"]: i for i in env_probe["items"]}
+              assert "macOS" in by_id["webview2"]["label"], env_probe
+              assert by_id["postgres"]["ok"] is True, by_id["postgres"]
+
+              # Simulate v1.1.0 leftover empty skeleton config.json -> must still be treated as 'fresh'
+              wiz_hub = pathlib.Path(td) / "LarkAgentHubFresh"
+              (wiz_hub / "runtime").mkdir(parents=True)
+              (wiz_hub / "runtime" / "config.json").write_text(json.dumps({"lark": {"profile_app_ids": {}, "owner_ids": {}}}), encoding="utf-8")
+              det = w.detect_hub(str(wiz_hub))
+              assert det["mode"] == "fresh" and det["initialized"] is False, det
+
+              # Simulate Steps 3-4 saved bot & owner state, then run Step 5 deploy_hub with EMPTY password on macOS PG16
+              w.save_state({
+                  "platform": "lark",
+                  "bot_mode": "dual_bot",
+                  "command_profile": "hub-command",
+                  "output_profile": "hub-digest",
+                  "app_ids": {"command_bot": "cli_wiz_cmd_000001", "digest_bot": "cli_wiz_out_000002"},
+                  "owner_open_id": "ou_wiz_ci_owner_001",
+                  "allowed_worker_roots": [td],
+              })
+              dep = w.deploy_hub({
+                  "hub_root": str(wiz_hub),
+                  "mode": "fresh",
+                  "bot_mode": "dual_bot",
+                  "run_pg_migrations": True,
+                  "pg": {"host": "127.0.0.1", "port": 5432, "dbname": "larkhub_wiz_ci", "user": "postgres", "password": ""},
+              })
+              assert dep.get("ok") is True and dep.get("mode") == "fresh", dep
+              assert "launchctl" in dep["elevated_preview"]["command_preview"]
+              assert "pwsh.exe" not in dep["elevated_preview"]["command_preview"]
+
+              wiz_cfg = json.loads((wiz_hub / "runtime" / "config.json").read_text(encoding="utf-8"))
+              assert wiz_cfg["platform"] == "macos"
+              assert wiz_cfg["paths"]["shell"] == "/bin/zsh"
+              assert wiz_cfg["codex"]["service_tier"] == "fast"
+              assert wiz_cfg["supervisor"]["allow_phone_sms_urgent"] is False
+              assert wiz_cfg["lark"]["profile_app_ids"]["hub-command"] == "cli_wiz_cmd_000001"
+              assert wiz_cfg["lark"]["profile_app_ids"]["hub-digest"] == "cli_wiz_out_000002"
+
+              # Prove `python3 -m hub status` succeeds directly against the Wizard-provisioned Hub!
+              st_run = subprocess.run(
+                  [sys.executable, "-X", "utf8", "-m", "hub", "status"],
+                  cwd=str(wiz_hub),
+                  env={**os.environ, "HUB_CONFIG": str(wiz_hub / "runtime" / "config.json")},
+                  capture_output=True, text=True, timeout=20,
+              )
+              assert st_run.returncode == 0 and "larkhub_wiz_ci" in st_run.stdout, (st_run.returncode, st_run.stdout, st_run.stderr)
+              print("PASS End-to-End macOS 6-Step Wizard fresh deploy + passwordless PG16 + hub status!")
 
           srv, state, port = server.start_server(port=0)
           try:
@@ -260,7 +308,7 @@ jobs:
           cat > "${APP_BUNDLE}/Contents/MacOS/LarkHubStudio" <<'LAUNCHER'
           #!/usr/bin/env bash
           set -euo pipefail
-          export PATH="/opt/homebrew/bin:/usr/local/bin:${HOME}/.local/bin:/usr/bin:/bin:/usr/sbin:/sbin:${PATH}"
+          export PATH="/opt/homebrew/bin:/opt/homebrew/opt/postgresql@16/bin:/opt/homebrew/opt/node@22/bin:/usr/local/bin:/usr/local/opt/postgresql@16/bin:/usr/local/opt/node@22/bin:${HOME}/.local/bin:/usr/bin:/bin:/usr/sbin:/sbin:${PATH}"
           export AGY_CLI_DISABLE_AUTO_UPDATE="true"
           export LARKSUITE_CLI_NO_UPDATE_NOTIFIER="1"
           export LARKSUITE_CLI_NO_SKILLS_NOTIFIER="1"
@@ -296,8 +344,8 @@ jobs:
             "${VENV_DIR}/bin/pip" install --quiet psycopg2-binary >>"${LOG_FILE}" 2>&1 || true
           fi
 
-          if [[ ! -f "${HUB_ROOT}/runtime/config.json" ]]; then
-            "${VENV_DIR}/bin/python" -X utf8 "${APP_DIR}/macos/setup_macos.py" --execute --root "${HUB_ROOT}" --no-launch-agents >>"${LOG_FILE}" 2>&1 || true
+          if [[ $# -eq 0 && ! -f "${HUB_ROOT}/runtime/secrets/database.json" ]]; then
+            exec "${VENV_DIR}/bin/python" -X utf8 "${APP_DIR}/macos/launch_macos.py" --wizard
           fi
 
           exec "${VENV_DIR}/bin/python" -X utf8 "${APP_DIR}/macos/launch_macos.py" "$@"
