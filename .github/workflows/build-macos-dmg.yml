@@ -197,7 +197,7 @@ jobs:
 
           srv, state, port = server.start_server(port=0)
           try:
-              for path in ("/api/settings", "/api/snapshot", "/api/wizard/state"):
+              for path in ("/api/ping", "/api/snapshot", "/api/wizard/state", "/api/wizard/lark/template"):
                   req = urllib.request.Request(
                       f"http://127.0.0.1:{port}{path}",
                       headers={"X-Hub-Studio-Token": state.token},
