@@ -147,7 +147,7 @@ jobs:
           secret = lark_tokens._existing_app_secret("command", "cli_a1b2c3d4e5f60001")
           assert secret == "test_secret_value_0123456789abcdef"
           with tempfile.TemporaryDirectory() as td:
-              with lark_tokens._file_lock(pathlib.Path(td) / "test.lock"):
+              with lark_tokens._file_lock(pathlib.Path(td) / "test.lock", 5.0):
                   pass
 
           # 2. POSIX owner_env shell preparation
