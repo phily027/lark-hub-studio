@@ -1,0 +1,357 @@
+name: Build & Verify macOS DMG
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release tag (e.g. v1.1.0)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  verify-and-build-dmg:
+    runs-on: macos-latest
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+      AGY_CLI_DISABLE_AUTO_UPDATE: "true"
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+    steps:
+      - name: Set version variables
+        id: vars
+        run: |
+          TAG="${{ inputs.version }}"
+          VER="${TAG#v}"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "ver=${VER}" >> "$GITHUB_OUTPUT"
+          echo "Runner: $(uname -a)"
+          sw_vers
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download macOS tarball from Release ${{ steps.vars.outputs.tag }}
+        run: |
+          mkdir -p work
+          gh release download "${{ steps.vars.outputs.tag }}" \
+            -R "${{ github.repository }}" \
+            -p "LarkHubStudio-macOS-${{ steps.vars.outputs.ver }}.tar.gz" \
+            -D work
+          tar -xzf "work/LarkHubStudio-macOS-${{ steps.vars.outputs.ver }}.tar.gz" -C work
+          SRC_DIR="$(find work -maxdepth 2 -name server.py -print -quit | xargs dirname)"
+          echo "SRC_DIR=${SRC_DIR}" >> "$GITHUB_ENV"
+          echo "Extracted bundle at: ${SRC_DIR}"
+          ls -la "${SRC_DIR}"
+
+      - name: Install psycopg2-binary & verify every hub/* module imports cleanly on macOS
+        run: |
+          python3 -m pip install --quiet psycopg2-binary
+          python3 -X utf8 - <<'PY'
+          import importlib, os, pathlib, sys
+          src = pathlib.Path(os.environ["SRC_DIR"]).resolve()
+          hub_core = src / "hub-core"
+          sys.path.insert(0, str(hub_core))
+          sys.path.insert(0, str(src))
+          sys.path.insert(0, str(src / "macos"))
+
+          mods = sorted(p.stem for p in (hub_core / "hub").glob("*.py") if not p.name.startswith("__"))
+          print(f"Testing {len(mods)} hub modules on {sys.platform} ({os.name})...")
+          for m in mods:
+              importlib.import_module(f"hub.{m}")
+          for extra in ("server", "wizard", "platform_macos", "setup_macos", "launch_macos"):
+              importlib.import_module(extra)
+          print(f"PASS: all {len(mods)} hub modules + 5 Studio/macOS modules imported cleanly on macOS!")
+          PY
+
+      - name: Start real Homebrew PostgreSQL 16 & run end-to-end Hub migration + status + POSIX runtime suite
+        run: |
+          brew install postgresql@16
+          PG_PREFIX="$(brew --prefix postgresql@16)"
+          export PATH="${PG_PREFIX}/bin:${PATH}"
+          PGDATA="${RUNNER_TEMP}/pgdata"
+          initdb -D "${PGDATA}" --username=postgres --auth=trust >/dev/null
+          pg_ctl -D "${PGDATA}" -l "${RUNNER_TEMP}/pg.log" -o "-p 5432 -k /tmp" start
+          for i in $(seq 1 20); do
+            pg_isready -h 127.0.0.1 -p 5432 -U postgres && break
+            sleep 0.5
+          done
+          createdb -h 127.0.0.1 -p 5432 -U postgres larkhub_ci
+
+          HUB_TEST_ROOT="${RUNNER_TEMP}/LarkAgentHubTest"
+          WS_TEST_ROOT="${RUNNER_TEMP}/Workspaces"
+          python3 -X utf8 "${SRC_DIR}/macos/setup_macos.py" \
+            --execute \
+            --root "${HUB_TEST_ROOT}" \
+            --workspace "${WS_TEST_ROOT}" \
+            --no-launch-agents
+
+          python3 -X utf8 - "${HUB_TEST_ROOT}" <<'PY'
+          import json, os, pathlib, sys
+          root = pathlib.Path(sys.argv[1])
+          cfg_path = root / "runtime" / "config.json"
+          cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+          cfg["lark"]["profile_app_ids"] = {
+              "command": "cli_a1b2c3d4e5f60001",
+              "digest": "cli_a1b2c3d4e5f60002",
+          }
+          cfg["lark"]["owner_ids"] = {
+              "command": "ou_ci_test_owner_0001",
+              "digest": "ou_ci_test_owner_0001",
+          }
+          cfg_path.write_text(json.dumps(cfg, indent=2), encoding="utf-8")
+
+          sec_dir = root / "runtime" / "secrets"
+          sec_dir.mkdir(parents=True, exist_ok=True)
+          db_json = sec_dir / "database.json"
+          db_json.write_text(json.dumps({
+              "host": "127.0.0.1",
+              "port": 5432,
+              "dbname": "larkhub_ci",
+              "user": "postgres",
+              "password": "",
+          }, indent=2), encoding="utf-8")
+          os.chmod(db_json, 0o600)
+
+          app_sec = sec_dir / "lark-app-secrets.json"
+          app_sec.write_text(json.dumps({
+              "cli_a1b2c3d4e5f60001": "test_secret_value_0123456789abcdef",
+          }), encoding="utf-8")
+          os.chmod(app_sec, 0o600)
+          PY
+
+          (
+            cd "${HUB_TEST_ROOT}"
+            export HUB_CONFIG="${HUB_TEST_ROOT}/runtime/config.json"
+            python3 -X utf8 -m hub migrate
+            python3 -X utf8 -m hub status
+          )
+
+          python3 -X utf8 - "${SRC_DIR}" "${HUB_TEST_ROOT}" <<'PY'
+          import json, os, pathlib, subprocess, sys, tempfile, time, urllib.request
+          src = pathlib.Path(sys.argv[1]).resolve()
+          hub_root = pathlib.Path(sys.argv[2]).resolve()
+          sys.path.insert(0, str(hub_root))
+          sys.path.insert(0, str(src))
+          sys.path.insert(0, str(src / "macos"))
+
+          # 1. POSIX lark_tokens identity + file_lock + secret read
+          from hub import lark_tokens, owner_env, windows_worker
+          ident = lark_tokens._identity()
+          assert ident.startswith("posix-uid-"), f"unexpected identity: {ident}"
+          assert lark_tokens._SID.fullmatch(ident), f"identity regex mismatch: {ident}"
+          secret = lark_tokens._existing_app_secret("command", "cli_a1b2c3d4e5f60001")
+          assert secret == "test_secret_value_0123456789abcdef"
+          with tempfile.TemporaryDirectory() as td:
+              with lark_tokens._file_lock(pathlib.Path(td) / "test.lock"):
+                  pass
+
+          # 2. POSIX owner_env shell preparation
+          env_prep = owner_env.prepare_claude_shell_environment({})
+          assert env_prep["shell"] == "/bin/zsh", env_prep
+          assert "/opt/homebrew/bin" in env_prep["env"]["PATH"]
+
+          # 3. POSIX contained worker spawn + process group + nice(+10)
+          with tempfile.TemporaryDirectory() as td:
+              log_path = pathlib.Path(td) / "worker.log"
+              w = windows_worker.spawn_worker(
+                  [sys.executable, "-c", "import os; print('MAC_WORKER_OK', os.getpgid(0), os.nice(0))"],
+                  cwd=td,
+                  env=os.environ.copy(),
+                  log_path=str(log_path),
+                  below_normal=True,
+              )
+              rc = w.wait(timeout=15)
+              w.close()
+              out = log_path.read_text(encoding="utf-8")
+              assert rc == 0 and "MAC_WORKER_OK" in out, f"rc={rc} out={out!r}"
+              print("PASS POSIX worker:", out.strip())
+
+          # 4. SQLite FTS5 kb_search & diff_tier smoke
+          kb_script = hub_root / "scripts" / "kb_search.py"
+          if kb_script.is_file():
+              with tempfile.TemporaryDirectory() as td:
+                  (pathlib.Path(td) / "note.md").write_text("# macOS Hub\nPostgres + SQLite FTS5 verified.\n", encoding="utf-8")
+                  db_p = pathlib.Path(td) / "kb.sqlite"
+                  r1 = subprocess.run([sys.executable, str(kb_script), "index", "--root", td, "--db", str(db_p)], capture_output=True, text=True)
+                  r2 = subprocess.run([sys.executable, str(kb_script), "search", "SQLite", "--db", str(db_p)], capture_output=True, text=True)
+                  assert r1.returncode == 0 and r2.returncode == 0 and "note.md" in r2.stdout, (r1.stdout, r1.stderr, r2.stdout, r2.stderr)
+                  print("PASS SQLite FTS5 kb_search")
+
+          diff_script = hub_root / "scripts" / "diff_tier.py"
+          if diff_script.is_file():
+              r = subprocess.run([sys.executable, str(diff_script), "--help"], capture_output=True, text=True)
+              assert r.returncode == 0, r.stderr
+              print("PASS diff_tier.py")
+
+          # 5. Live Lark Hub Studio loopback HTTP server smoke on macOS
+          import server, wizard
+          with tempfile.TemporaryDirectory() as td:
+              w = wizard.SetupWizard(pathlib.Path(td) / "state.json")
+              env_probe = w.probe_env()
+              assert any("macOS" in i["label"] for i in env_probe["items"]), env_probe
+
+          srv, state, port = server.start_server(port=0)
+          try:
+              for path in ("/api/settings", "/api/snapshot", "/api/wizard/state"):
+                  req = urllib.request.Request(
+                      f"http://127.0.0.1:{port}{path}",
+                      headers={"X-Hub-Studio-Token": state.token},
+                  )
+                  with urllib.request.urlopen(req, timeout=15) as resp:
+                      assert resp.status == 200, f"{path} -> {resp.status}"
+                      body = json.loads(resp.read().decode("utf-8"))
+                      assert isinstance(body, dict)
+              print(f"PASS Lark Hub Studio live loopback server on port {port}!")
+          finally:
+              srv.shutdown()
+          PY
+
+          pg_ctl -D "${PGDATA}" stop >/dev/null || true
+
+      - name: Build native LarkHubStudio.app (with AppIcon.icns) and UDZO .dmg
+        id: dmg
+        run: |
+          VER="${{ steps.vars.outputs.ver }}"
+          DMG_STAGE="dmg_stage"
+          APP_BUNDLE="${DMG_STAGE}/LarkHubStudio.app"
+          rm -rf "${DMG_STAGE}" icon.iconset
+          mkdir -p "${APP_BUNDLE}/Contents/MacOS" "${APP_BUNDLE}/Contents/Resources/app"
+
+          # Copy sanitized Studio + macOS + hub-core into app bundle
+          cp -R "${SRC_DIR}/." "${APP_BUNDLE}/Contents/Resources/app/"
+
+          # Generate native macOS AppIcon.icns from icon.png via sips + iconutil
+          if [[ -f "${SRC_DIR}/icon.png" ]]; then
+            mkdir -p icon.iconset
+            for sz in 16 32 64 128 256 512; do
+              sips -z $sz $sz "${SRC_DIR}/icon.png" --out "icon.iconset/icon_${sz}x${sz}.png" >/dev/null
+              dbl=$((sz * 2))
+              sips -z $dbl $dbl "${SRC_DIR}/icon.png" --out "icon.iconset/icon_${sz}x${sz}@2x.png" >/dev/null
+            done
+            iconutil -c icns icon.iconset -o "${APP_BUNDLE}/Contents/Resources/AppIcon.icns"
+          fi
+
+          # Info.plist
+          cat > "${APP_BUNDLE}/Contents/Info.plist" <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>CFBundleName</key><string>Lark Hub Studio</string>
+            <key>CFBundleDisplayName</key><string>Lark Hub Studio</string>
+            <key>CFBundleIdentifier</key><string>com.larkhub.studio</string>
+            <key>CFBundleVersion</key><string>${VER}</string>
+            <key>CFBundleShortVersionString</key><string>${VER}</string>
+            <key>CFBundlePackageType</key><string>APPL</string>
+            <key>CFBundleExecutable</key><string>LarkHubStudio</string>
+            <key>CFBundleIconFile</key><string>AppIcon</string>
+            <key>LSMinimumSystemVersion</key><string>13.0</string>
+            <key>NSHighResolutionCapable</key><true/>
+          </dict>
+          </plist>
+          EOF
+
+          # Self-bootstrapping macOS app launcher (works cleanly right after dragging .app to /Applications)
+          cat > "${APP_BUNDLE}/Contents/MacOS/LarkHubStudio" <<'LAUNCHER'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          export PATH="/opt/homebrew/bin:/usr/local/bin:${HOME}/.local/bin:/usr/bin:/bin:/usr/sbin:/sbin:${PATH}"
+          export AGY_CLI_DISABLE_AUTO_UPDATE="true"
+          export LARKSUITE_CLI_NO_UPDATE_NOTIFIER="1"
+          export LARKSUITE_CLI_NO_SKILLS_NOTIFIER="1"
+
+          APP_DIR="$(cd "$(dirname "$0")/../Resources/app" && pwd)"
+          APP_SUPPORT="${HOME}/Library/Application Support/LarkHubStudio"
+          VENV_DIR="${APP_SUPPORT}/venv"
+          HUB_ROOT="${HUB_ROOT:-${HOME}/LarkAgentHub}"
+          mkdir -p "${APP_SUPPORT}/logs"
+          LOG_FILE="${APP_SUPPORT}/logs/launcher.log"
+
+          PY_BIN=""
+          for cand in /opt/homebrew/bin/python3.12 /opt/homebrew/bin/python3.13 /opt/homebrew/bin/python3 /usr/local/bin/python3.12 /usr/local/bin/python3 python3.12 python3; do
+            if command -v "$cand" >/dev/null 2>&1; then
+              if "$cand" -c 'import sys; raise SystemExit(0 if sys.version_info >= (3, 11) else 1)' 2>/dev/null; then
+                PY_BIN="$(command -v "$cand")"
+                break
+              fi
+            fi
+          done
+
+          if [[ -z "${PY_BIN}" ]]; then
+            /usr/bin/osascript -e 'display dialog "未检测到 Python 3.11+。请先在终端运行：\nbrew install python@3.12 postgresql@16\n然后重新双击打开 Lark Hub Studio。" with title "Lark Hub Studio" buttons {"确定"} default button 1' || true
+            exit 1
+          fi
+
+          if [[ ! -x "${VENV_DIR}/bin/python" ]]; then
+            "${PY_BIN}" -m venv "${VENV_DIR}" >>"${LOG_FILE}" 2>&1
+            "${VENV_DIR}/bin/pip" install --quiet --upgrade pip >>"${LOG_FILE}" 2>&1 || true
+          fi
+
+          if ! "${VENV_DIR}/bin/python" -c "import psycopg2" 2>/dev/null; then
+            "${VENV_DIR}/bin/pip" install --quiet psycopg2-binary >>"${LOG_FILE}" 2>&1 || true
+          fi
+
+          if [[ ! -f "${HUB_ROOT}/runtime/config.json" ]]; then
+            "${VENV_DIR}/bin/python" -X utf8 "${APP_DIR}/macos/setup_macos.py" --execute --root "${HUB_ROOT}" --no-launch-agents >>"${LOG_FILE}" 2>&1 || true
+          fi
+
+          exec "${VENV_DIR}/bin/python" -X utf8 "${APP_DIR}/macos/launch_macos.py" "$@"
+          LAUNCHER
+          chmod +x "${APP_BUNDLE}/Contents/MacOS/LarkHubStudio"
+          chmod +x "${APP_BUNDLE}/Contents/Resources/app/macos/install-macos.sh"
+          chmod +x "${APP_BUNDLE}/Contents/Resources/app/Install Lark Hub Studio.command"
+
+          # Ad-hoc sign bundle so Apple Silicon Gatekeeper handles local execution cleanly
+          codesign --force --deep --sign - "${APP_BUNDLE}"
+
+          # Add standard macOS drag-to-Applications symlink + docs + fallback terminal installer
+          ln -s /Applications "${DMG_STAGE}/Applications"
+          cp "${SRC_DIR}/README-macOS.md" "${DMG_STAGE}/README-macOS.md"
+          cat > "${DMG_STAGE}/Install Lark Hub Studio.command" <<'CMD'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          DIR="$(cd "$(dirname "$0")" && pwd)"
+          bash "${DIR}/LarkHubStudio.app/Contents/Resources/app/macos/install-macos.sh"
+          echo ""
+          read -r -p "按回车键关闭窗口..." _
+          CMD
+          chmod +x "${DMG_STAGE}/Install Lark Hub Studio.command"
+
+          DMG_FILE="LarkHubStudio-macOS-${VER}.dmg"
+          hdiutil create \
+            -volname "Lark Hub Studio ${VER}" \
+            -srcfolder "${DMG_STAGE}" \
+            -ov -format UDZO \
+            "${DMG_FILE}"
+
+          hdiutil verify "${DMG_FILE}"
+
+          # Mount & verify contents inside the built DMG
+          MOUNT_DIR="${RUNNER_TEMP}/dmg_mount"
+          mkdir -p "${MOUNT_DIR}"
+          hdiutil attach "${DMG_FILE}" -nobrowse -readonly -mountpoint "${MOUNT_DIR}"
+          test -x "${MOUNT_DIR}/LarkHubStudio.app/Contents/MacOS/LarkHubStudio"
+          test -f "${MOUNT_DIR}/LarkHubStudio.app/Contents/Resources/AppIcon.icns"
+          test -L "${MOUNT_DIR}/Applications"
+          hdiutil detach "${MOUNT_DIR}"
+
+          DMG_BYTES="$(stat -f%z "${DMG_FILE}")"
+          DMG_SHA256="$(shasum -a 256 "${DMG_FILE}" | awk '{print $1}')"
+          echo "dmg_file=${DMG_FILE}" >> "$GITHUB_OUTPUT"
+          echo "dmg_bytes=${DMG_BYTES}" >> "$GITHUB_OUTPUT"
+          echo "dmg_sha256=${DMG_SHA256}" >> "$GITHUB_OUTPUT"
+          echo "${DMG_SHA256}  ${DMG_FILE}" > SHA256SUMS-macos.txt
+          echo "BUILT & VERIFIED: ${DMG_FILE} (${DMG_BYTES} bytes) sha256=${DMG_SHA256}"
+
+      - name: Upload macOS DMG & checksum to Release ${{ steps.vars.outputs.tag }}
+        run: |
+          gh release upload "${{ steps.vars.outputs.tag }}" \
+            "${{ steps.dmg.outputs.dmg_file }}" \
+            SHA256SUMS-macos.txt \
+            -R "${{ github.repository }}" \
+            --clobber
