@@ -151,24 +151,24 @@ jobs:
                   pass
 
           # 2. POSIX owner_env shell preparation
-          env_prep = owner_env.prepare_claude_shell_environment({})
-          assert env_prep["shell"] == "/bin/zsh", env_prep
-          assert "/opt/homebrew/bin" in env_prep["env"]["PATH"]
+          merged_env, shell_ev = owner_env.prepare_claude_shell_environment({})
+          assert shell_ev["version"] == "posix" and shell_ev["path"].startswith("/"), shell_ev
+          assert "/opt/homebrew/bin" in merged_env["PATH"], merged_env["PATH"]
+          print("PASS owner_env POSIX:", shell_ev["path"])
 
           # 3. POSIX contained worker spawn + process group + nice(+10)
           with tempfile.TemporaryDirectory() as td:
-              log_path = pathlib.Path(td) / "worker.log"
               w = windows_worker.spawn_worker(
+                  {"allowed_worker_roots": [td]},
                   [sys.executable, "-c", "import os; print('MAC_WORKER_OK', os.getpgid(0), os.nice(0))"],
-                  cwd=td,
-                  env=os.environ.copy(),
-                  log_path=str(log_path),
-                  below_normal=True,
+                  td,
+                  purpose="native",
               )
+              out = w.stdout.read()
+              err = w.stderr.read()
               rc = w.wait(timeout=15)
-              w.close()
-              out = log_path.read_text(encoding="utf-8")
-              assert rc == 0 and "MAC_WORKER_OK" in out, f"rc={rc} out={out!r}"
+              assert rc == 0 and "MAC_WORKER_OK" in out, f"rc={rc} out={out!r} err={err!r}"
+              assert w.identity.get("posix") is True
               print("PASS POSIX worker:", out.strip())
 
           # 4. SQLite FTS5 kb_search & diff_tier smoke
