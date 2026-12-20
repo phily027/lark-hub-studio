@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lark Hub Studio — 把多模型 AI 团队装进飞书 / Lark</title>
-<meta name="description" content="轻量级 Windows 桌面安装器与控制中枢：双 Bot 读写分轨、多模型协作路由、6-CLI 统一跟随最新、Lark 云文档知识库自由编排与本地 DPAPI 加密。">
+<meta name="description" content="轻量级 Windows & macOS 桌面安装器与控制中枢：双 Bot 读写分轨、多模型协作路由（AGY + Codex Fast + CodeBuddy）、SQLite FTS5 本地检索、S/M/L 门禁、6-CLI 统一跟随最新与应用内强提醒。">
 <link rel="icon" type="image/png" href="assets/icon.png">
 <style>
 :root {
@@ -1370,7 +1370,7 @@ footer {
     </nav>
     <div class="nav-right">
       <button class="cmd-btn" id="btn-open-pal" type="button"><span>快捷跳转</span><span class="kbd">Ctrl K</span></button>
-      <a class="nav-cta" href="https://github.com/phily027/lark-hub-studio/releases/download/v1.0.3/LarkHubStudio-Setup-1.0.3.exe">下载 v1.0.3</a>
+      <a class="nav-cta" href="https://github.com/phily027/lark-hub-studio/releases/download/v1.0.4/LarkHubStudio-Setup-1.0.4.exe">下载 v1.0.4</a>
     </div>
   </div>
 </header>
@@ -1380,23 +1380,26 @@ footer {
   <div class="hero-fade" aria-hidden="true"></div>
   <section class="wrap hero">
     <div class="eyebrow">
-      <span class="eyebrow-ver">v1.0.3</span>
-      <span>Windows 10 / 11 x64 原生桌面一键部署中枢</span>
+      <span class="eyebrow-ver">v1.0.4</span>
+      <span>Windows 10 / 11 x64 &amp; macOS 13+（Apple Silicon / Intel）一键部署中枢</span>
     </div>
     <h1>把多模型 AI 团队，<br>装进你的<span class="hl">飞书 / Lark</span></h1>
     <p class="hero-lead">
-      仅 8.18 MB 的轻量级安装器与控制中枢。零命令行完成双 Bot 读写分轨、多模型路由调度、6-CLI 统一跟随最新与 Lark 云文档知识库编排。
+      轻量级双平台安装器与控制中枢。零命令行完成双 Bot 读写分轨、多模型路由（AGY + Codex Fast + CodeBuddy）、SQLite FTS5 知识库检索、S/M/L 门禁与应用内强提醒。
     </p>
     <div class="hero-actions">
-      <a class="btn btn-accent magnetic" href="https://github.com/phily027/lark-hub-studio/releases/download/v1.0.3/LarkHubStudio-Setup-1.0.3.exe">
+      <a class="btn btn-accent magnetic" href="https://github.com/phily027/lark-hub-studio/releases/download/v1.0.4/LarkHubStudio-Setup-1.0.4.exe">
         下载 Windows 安装包
+      </a>
+      <a class="btn magnetic" href="https://github.com/phily027/lark-hub-studio/releases/download/v1.0.4/LarkHubStudio-macOS-1.0.4.tar.gz">
+        下载 macOS 安装包
       </a>
       <a class="btn magnetic" href="#preview">体验交互预览</a>
     </div>
     <div class="hero-meta">
-      <span><i class="pulse-dot"></i>LarkHubStudio-Setup-1.0.3.exe · 8.18 MB</span>
-      <span>原地覆盖升级</span>
-      <span>DPAPI 本地加密</span>
+      <span><i class="pulse-dot"></i>Win 8.18 MB · macOS 0.72 MB</span>
+      <span>Codex Fast 加速</span>
+      <span>DPAPI / Keychain 本地加密</span>
     </div>
   </section>
 </div>
@@ -1752,8 +1755,8 @@ footer {
             <div class="rs-kicker green">DAILY &amp; WEEKLY DIGEST</div>
             <h3 class="rs-slam">日报周报<br><span class="green">准时送达</span></h3>
             <p class="rs-sub">只汇总事实与落地状态，剔除群聊噪音，打开手机一眼看清全盘进展。</p>
-            <a class="btn btn-accent magnetic" href="https://github.com/phily027/lark-hub-studio/releases/download/v1.0.3/LarkHubStudio-Setup-1.0.3.exe">
-              立即下载 v1.0.3 · 一键装到电脑
+            <a class="btn btn-accent magnetic" href="https://github.com/phily027/lark-hub-studio/releases/download/v1.0.4/LarkHubStudio-Setup-1.0.4.exe">
+              立即下载 v1.0.4 · 一键装到电脑
             </a>
           </div>
           <div class="digest-card">
@@ -2118,24 +2121,28 @@ footer {
   <div class="dl-slab reveal">
     <div style="min-width:0; position:relative; z-index:1;">
       <div class="dl-title">准备好上线你的 AI 中枢了吗？</div>
-      <div class="dl-sub">LarkHubStudio-Setup-1.0.3.exe · Windows 10 / 11 x64 · 8.18 MB（8,579,101 字节）</div>
+      <div class="dl-sub">Windows: LarkHubStudio-Setup-1.0.4.exe（8.18 MB） · macOS: LarkHubStudio-macOS-1.0.4.tar.gz（0.72 MB）</div>
       <div class="dl-tabs">
-        <button class="dl-tab active" type="button" data-c="sha">SHA-256 指纹</button>
-        <button class="dl-tab" type="button" data-c="ps">PowerShell 校验命令</button>
+        <button class="dl-tab active" type="button" data-c="sha">Win SHA-256</button>
+        <button class="dl-tab" type="button" data-c="ps">PowerShell 校验</button>
+        <button class="dl-tab" type="button" data-c="mac">macOS 一键安装</button>
       </div>
       <div class="code-bar mono">
-        <code id="dl-code">61955102EC60A91F1A4D0A7D030DD734A828E96BD4E42994F30DBB735661952E</code>
+        <code id="dl-code">D864D758D863BA200078B00C4444D54FBB815349AF46C39590A3CB396DC20081</code>
         <button class="copy-pill" id="btn-copy-code" type="button">复制</button>
       </div>
     </div>
     <div class="dl-right">
-      <a class="btn btn-accent magnetic" style="padding:15px 34px; font-size:16px;" href="https://github.com/phily027/lark-hub-studio/releases/download/v1.0.3/LarkHubStudio-Setup-1.0.3.exe">
-        立即下载 v1.0.3
+      <a class="btn btn-accent magnetic" style="padding:15px 34px; font-size:16px;" href="https://github.com/phily027/lark-hub-studio/releases/download/v1.0.4/LarkHubStudio-Setup-1.0.4.exe">
+        下载 Windows v1.0.4
       </a>
-      <a class="btn btn-ghost-dark" style="padding:10px 22px; font-size:13.5px;" href="https://github.com/phily027/lark-hub-studio/releases/tag/v1.0.3">
+      <a class="btn btn-ghost-dark" style="padding:11px 22px; font-size:14px;" href="https://github.com/phily027/lark-hub-studio/releases/download/v1.0.4/LarkHubStudio-macOS-1.0.4.tar.gz">
+        下载 macOS v1.0.4 (.tar.gz)
+      </a>
+      <a class="btn btn-ghost-dark" style="padding:10px 22px; font-size:13.5px;" href="https://github.com/phily027/lark-hub-studio/releases/tag/v1.0.4">
         查看 GitHub Release
       </a>
-      <div class="dl-note">轻量在线引导包；需自备飞书 / Lark 开放平台应用及各 CLI 登录账号</div>
+      <div class="dl-note">Windows 10/11 &amp; macOS 13+（Apple Silicon / Intel）双平台；需自备飞书 / Lark 开放平台应用及各 CLI 账号</div>
     </div>
   </div>
 </section>
@@ -2161,7 +2168,7 @@ footer {
 
 <footer>
   <div class="wrap foot-in">
-    <span>Lark Hub Studio · v1.0.3 · Built for Windows &amp; Lark / Feishu</span>
+    <span>Lark Hub Studio · v1.0.4 · Built for Windows, macOS &amp; Lark / Feishu</span>
     <span class="mono">开源贡献者：phily · 2798472137@qq.com</span>
   </div>
 </footer>
@@ -2178,9 +2185,11 @@ footer {
 
 <script>
 (() => {
-  const SHA = '61955102EC60A91F1A4D0A7D030DD734A828E96BD4E42994F30DBB735661952E';
-  const DL_URL = 'https://github.com/phily027/lark-hub-studio/releases/download/v1.0.3/LarkHubStudio-Setup-1.0.3.exe';
-  const PS_CMD = 'Get-FileHash .\\LarkHubStudio-Setup-1.0.3.exe -Algorithm SHA256';
+  const SHA = 'D864D758D863BA200078B00C4444D54FBB815349AF46C39590A3CB396DC20081';
+  const DL_URL = 'https://github.com/phily027/lark-hub-studio/releases/download/v1.0.4/LarkHubStudio-Setup-1.0.4.exe';
+  const MAC_DL_URL = 'https://github.com/phily027/lark-hub-studio/releases/download/v1.0.4/LarkHubStudio-macOS-1.0.4.tar.gz';
+  const PS_CMD = 'Get-FileHash .\\LarkHubStudio-Setup-1.0.4.exe -Algorithm SHA256';
+  const MAC_CMD = 'curl -fsSL https://github.com/phily027/lark-hub-studio/releases/download/v1.0.4/install-macos.sh | bash';
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const toast = (m) => {
     const el = document.getElementById('toast');
@@ -2909,7 +2918,7 @@ footer {
   const codeEl = document.getElementById('dl-code');
   document.querySelectorAll('.dl-tab').forEach(t => t.addEventListener('click', () => {
     document.querySelectorAll('.dl-tab').forEach(x => x.classList.toggle('active', x === t));
-    activeCode = t.dataset.c === 'ps' ? PS_CMD : SHA;
+    activeCode = t.dataset.c === 'ps' ? PS_CMD : (t.dataset.c === 'mac' ? MAC_CMD : SHA);
     codeEl.textContent = activeCode;
   }));
   document.getElementById('btn-copy-code').addEventListener('click', () => {
@@ -2921,7 +2930,8 @@ footer {
   const palInput = document.getElementById('pal-input');
   const palList = document.getElementById('pal-list');
   const actions = [
-    { label: '下载 LarkHubStudio-Setup-1.0.3.exe', k: '8.18 MB', run: () => { location.href = DL_URL; } },
+    { label: '下载 LarkHubStudio-Setup-1.0.4.exe (Windows)', k: '8.18 MB', run: () => { location.href = DL_URL; } },
+    { label: '下载 LarkHubStudio-macOS-1.0.4.tar.gz (macOS)', k: '0.72 MB', run: () => { location.href = MAC_DL_URL; } },
     { label: '复制安装包 SHA-256 指纹', k: 'COPY', run: () => navigator.clipboard?.writeText(SHA).then(() => toast('已复制 SHA-256')) },
     { label: '跳转到 交互预览 · 仪表盘', k: 'TAB', run: () => { switchPane('dash'); location.hash = '#preview'; } },
     { label: '跳转到 交互预览 · 6 步向导', k: 'TAB', run: () => { switchPane('wiz'); location.hash = '#preview'; } },
