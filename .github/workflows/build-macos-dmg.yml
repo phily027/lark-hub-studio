@@ -310,7 +310,19 @@ jobs:
           cat > "${APP_BUNDLE}/Contents/MacOS/LarkHubStudio" <<'LAUNCHER'
           #!/usr/bin/env bash
           set -euo pipefail
-          export PATH="/opt/homebrew/bin:/opt/homebrew/opt/postgresql@16/bin:/opt/homebrew/opt/node@22/bin:/usr/local/bin:/usr/local/opt/postgresql@16/bin:/usr/local/opt/node@22/bin:${HOME}/.local/bin:/usr/bin:/bin:/usr/sbin:/sbin:${PATH}"
+          NVM_BIN=""
+          if [[ -d "${HOME}/.nvm/versions/node" ]]; then
+            NVM_ALIAS=""
+            [[ -f "${HOME}/.nvm/alias/default" ]] && NVM_ALIAS="$(tr -d '[:space:]' < "${HOME}/.nvm/alias/default" | sed 's/^v//' | cut -d. -f1)"
+            if [[ "${NVM_ALIAS}" =~ ^[0-9]+$ ]]; then
+              NVM_BIN="$(find "${HOME}/.nvm/versions/node" -maxdepth 2 -type d -name "v${NVM_ALIAS}.*" 2>/dev/null | sort -V | tail -n 1)/bin"
+            fi
+            if [[ -z "${NVM_BIN}" || ! -d "${NVM_BIN}" ]]; then
+              NVM_BIN="$(find "${HOME}/.nvm/versions/node" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | sort -V | tail -n 1)/bin"
+            fi
+            [[ ! -d "${NVM_BIN}" ]] && NVM_BIN=""
+          fi
+          export PATH="${HOME}/.local/bin:${NVM_BIN:+${NVM_BIN}:}/opt/homebrew/bin:/opt/homebrew/opt/postgresql@16/bin:/opt/homebrew/opt/node@22/bin:/usr/local/bin:/usr/local/opt/postgresql@16/bin:/usr/local/opt/node@22/bin:/usr/bin:/bin:/usr/sbin:/sbin:${PATH}"
           export AGY_CLI_DISABLE_AUTO_UPDATE="true"
           export LARKSUITE_CLI_NO_UPDATE_NOTIFIER="1"
           export LARKSUITE_CLI_NO_SKILLS_NOTIFIER="1"
@@ -343,11 +355,12 @@ jobs:
           fi
 
           if ! "${VENV_DIR}/bin/python" -c "import psycopg2" 2>/dev/null; then
-            "${VENV_DIR}/bin/pip" install --quiet psycopg2-binary >>"${LOG_FILE}" 2>&1 || true
+            "${VENV_DIR}/bin/pip" install --quiet --prefer-binary psycopg2-binary >>"${LOG_FILE}" 2>&1 || true
           fi
 
           if ! "${VENV_DIR}/bin/python" -c "import webview" 2>/dev/null; then
-            "${VENV_DIR}/bin/pip" install --quiet pywebview >>"${LOG_FILE}" 2>&1 || true
+            /usr/bin/osascript -e 'display notification "首次启动正在准备独立桌面窗口组件（约 5–15 秒）…" with title "Lark Hub Studio"' 2>/dev/null || true
+            "${VENV_DIR}/bin/pip" install --quiet --prefer-binary pywebview >>"${LOG_FILE}" 2>&1 || true
           fi
 
           if [[ $# -eq 0 && ! -f "${HUB_ROOT}/runtime/secrets/database.json" ]]; then
