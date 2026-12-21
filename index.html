@@ -1176,17 +1176,35 @@ section.blk { padding: 92px 0 0; }
 .dl-right { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; position: relative; z-index: 1; }
 .dl-note { font-size: 12px; color: #8a8a94; text-align: right; max-width: 280px; }
 
-/* Minimal Support Section */
+/* Minimal Support & Optional Remote Assistance Section */
 .support-wrap {
-  max-width: 680px; margin: 0 auto;
+  max-width: 820px; margin: 0 auto;
   background: var(--surface); border: 1px solid var(--line); border-radius: 26px;
-  padding: 28px; display: grid; grid-template-columns: 184px 1fr; gap: 28px; align-items: center;
+  padding: 28px 30px; display: grid; grid-template-columns: 1fr 140px; gap: 30px; align-items: center;
   box-shadow: var(--shadow-sm);
 }
-.qr-frame { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 8px; }
-.qr-frame img { width: 100%; display: block; border-radius: 10px; }
-.support-wrap h3 { margin: 0 0 8px; font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
-.support-wrap p { margin: 0 0 14px; font-size: 14px; color: var(--ink-2); }
+.support-main h3 { margin: 0 0 10px; font-size: 19px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+.support-main p { margin: 0 0 10px; font-size: 14px; line-height: 1.68; color: var(--ink-2); }
+.support-main p:last-of-type { margin-bottom: 16px; }
+.support-meta {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+  font-size: 12.5px; color: var(--ink-3); font-family: var(--mono);
+}
+.support-mail {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 12px; border-radius: 999px;
+  background: var(--surface-2); border: 1px solid var(--line-strong);
+  color: var(--ink); font-weight: 600; font-size: 12.5px; cursor: pointer;
+  transition: border-color 140ms ease, color 140ms ease;
+}
+.support-mail:hover { border-color: var(--accent); color: var(--accent-ink); }
+.support-side {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding-left: 24px; border-left: 1px solid var(--line);
+}
+.qr-frame { width: 112px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 6px; }
+.qr-frame img { width: 100%; display: block; border-radius: 9px; }
+.qr-cap { font-size: 11.5px; color: var(--ink-3); }
 .credit-line { font-size: 12.5px; color: var(--ink-3); font-family: var(--mono); }
 
 footer {
@@ -1361,9 +1379,10 @@ footer {
   .nav-links, .cmd-btn { display: none; }
   .hero-wrap { padding: 58px 0 30px; }
   .sp-grid-3, .sp-grid-2, .support-wrap { grid-template-columns: 1fr; }
+  .support-side { padding-left: 0; padding-top: 18px; border-left: none; border-top: 1px solid var(--line); }
   .sp-steps { grid-template-columns: repeat(3, 1fr); }
   .dl-slab { padding: 34px 24px; }
-  .qr-frame { max-width: 190px; margin: 0 auto; }
+  .qr-frame { max-width: 120px; margin: 0 auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sig-dash, .sig-dash-ok, .pulse-dot, .spark-path { animation: none; stroke-dashoffset: 0; }
@@ -1387,7 +1406,7 @@ footer {
       <a href="#features">核心优势</a>
       <a href="#architecture">五层架构</a>
       <a href="#wizard">6 步向导</a>
-      <a href="#support">支持作者</a>
+      <a href="#support">支持与交流</a>
     </nav>
     <div class="nav-right">
       <button class="cmd-btn" id="btn-open-pal" type="button"><span>快捷跳转</span><span class="kbd">Ctrl K</span></button>
@@ -2183,18 +2202,25 @@ footer {
 <!-- Support -->
 <section class="wrap blk" id="support">
   <div class="sec-head reveal" style="text-align:center; margin:0 auto 28px;">
-    <div class="sec-kicker">SUPPORT</div>
-    <h2 style="font-size:28px;">如果这套工具帮到你</h2>
-    <p>开源免费分享，欢迎请作者喝杯咖啡，也欢迎发邮件交流使用反馈。</p>
+    <div class="sec-kicker">OPEN SOURCE &amp; SUPPORT</div>
+    <h2 style="font-size:28px;">开源免费，需要时也可以联系我</h2>
+    <p>持续维护与原地升级，有问题欢迎交流。</p>
   </div>
   <div class="support-wrap reveal">
-    <div class="qr-frame">
-      <img src="assets/alipay-qr.jpg" alt="支付宝打赏二维码">
+    <div class="support-main">
+      <h3>交流反馈与可选远程协助</h3>
+      <p>核心代码保持开源免费，常规使用问题与建议欢迎直接发邮件沟通。</p>
+      <p>如果在环境配置、部署排障，或团队接入内部系统（如云效、GitLab、日志、知识库等）过程中遇到困难，时间紧也可以联系我提供付费远程支持。</p>
+      <div class="support-meta">
+        <a class="support-mail" href="mailto:2798472137@qq.com">2798472137@qq.com</a>
+        <span>开源贡献者：phily</span>
+      </div>
     </div>
-    <div>
-      <h3>支付宝扫一扫支持作者</h3>
-      <p>后续版本将持续保持原地覆盖升级、卸载保留数据的克制设计，把时间还给真正重要的开发与决策。</p>
-      <div class="credit-line">开源贡献者：phily · 2798472137@qq.com</div>
+    <div class="support-side">
+      <div class="qr-frame">
+        <img src="assets/alipay-qr.jpg" alt="支付宝打赏二维码">
+      </div>
+      <span class="qr-cap">随缘支持作者</span>
     </div>
   </div>
 </section>
