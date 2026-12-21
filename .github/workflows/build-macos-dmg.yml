@@ -43,7 +43,9 @@ jobs:
             -p "LarkHubStudio-macOS-${{ steps.vars.outputs.ver }}.tar.gz" \
             -D work
           tar -xzf "work/LarkHubStudio-macOS-${{ steps.vars.outputs.ver }}.tar.gz" -C work
-          SRC_DIR="$(find work -maxdepth 2 -name server.py -print -quit | xargs dirname)"
+          SERVER_FOUND="$(find work -maxdepth 2 -name server.py -print | head -n 1 || true)"
+          test -n "${SERVER_FOUND}"
+          SRC_DIR="$(dirname -- "${SERVER_FOUND}")"
           echo "SRC_DIR=${SRC_DIR}" >> "$GITHUB_ENV"
           echo "Extracted bundle at: ${SRC_DIR}"
           ls -la "${SRC_DIR}"
@@ -193,57 +195,62 @@ jobs:
           # 5. Live Lark Hub Studio loopback HTTP server + End-to-End macOS Fresh Wizard Deploy (passwordless Homebrew PG16)
           import server, wizard
           with tempfile.TemporaryDirectory() as td:
-              w = wizard.SetupWizard(pathlib.Path(td) / "state.json")
-              env_probe = w.probe_env()
-              by_id = {i["id"]: i for i in env_probe["items"]}
-              assert "macOS" in by_id["webview2"]["label"], env_probe
-              assert by_id["postgres"]["ok"] is True, by_id["postgres"]
+              orig_state_path = wizard.WIZARD_STATE_PATH
+              wizard.WIZARD_STATE_PATH = pathlib.Path(td) / "state.json"
+              try:
+                  w = wizard.SetupWizard()
+                  env_probe = w.probe_env()
+                  by_id = {i["id"]: i for i in env_probe["items"]}
+                  assert "macOS" in by_id["webview2"]["label"], env_probe
+                  assert by_id["postgres"]["ok"] is True, by_id["postgres"]
 
-              # Simulate v1.1.0 leftover empty skeleton config.json -> must still be treated as 'fresh'
-              wiz_hub = pathlib.Path(td) / "LarkAgentHubFresh"
-              (wiz_hub / "runtime").mkdir(parents=True)
-              (wiz_hub / "runtime" / "config.json").write_text(json.dumps({"lark": {"profile_app_ids": {}, "owner_ids": {}}}), encoding="utf-8")
-              det = w.detect_hub(str(wiz_hub))
-              assert det["mode"] == "fresh" and det["initialized"] is False, det
+                  # Simulate v1.1.0 leftover empty skeleton config.json -> must still be treated as 'fresh'
+                  wiz_hub = pathlib.Path(td) / "LarkAgentHubFresh"
+                  (wiz_hub / "runtime").mkdir(parents=True)
+                  (wiz_hub / "runtime" / "config.json").write_text(json.dumps({"lark": {"profile_app_ids": {}, "owner_ids": {}}}), encoding="utf-8")
+                  det = w.detect_hub(str(wiz_hub))
+                  assert det["mode"] == "fresh" and det["initialized"] is False and det["platform"] == "macos", det
 
-              # Simulate Steps 3-4 saved bot & owner state, then run Step 5 deploy_hub with EMPTY password on macOS PG16
-              w.save_state({
-                  "platform": "lark",
-                  "bot_mode": "dual_bot",
-                  "command_profile": "hub-command",
-                  "output_profile": "hub-digest",
-                  "app_ids": {"command_bot": "cli_wiz_cmd_000001", "digest_bot": "cli_wiz_out_000002"},
-                  "owner_open_id": "ou_wiz_ci_owner_001",
-                  "allowed_worker_roots": [td],
-              })
-              dep = w.deploy_hub({
-                  "hub_root": str(wiz_hub),
-                  "mode": "fresh",
-                  "bot_mode": "dual_bot",
-                  "run_pg_migrations": True,
-                  "pg": {"host": "127.0.0.1", "port": 5432, "dbname": "larkhub_wiz_ci", "user": "postgres", "password": ""},
-              })
-              assert dep.get("ok") is True and dep.get("mode") == "fresh", dep
-              assert "launchctl" in dep["elevated_preview"]["command_preview"]
-              assert "pwsh.exe" not in dep["elevated_preview"]["command_preview"]
+                  # Simulate Steps 3-4 saved bot & owner state, then run Step 5 deploy_hub with EMPTY password on macOS PG16
+                  w.save_state({
+                      "platform": "lark",
+                      "bot_mode": "dual_bot",
+                      "command_profile": "hub-command",
+                      "output_profile": "hub-digest",
+                      "app_ids": {"command_bot": "cli_wiz_cmd_000001", "digest_bot": "cli_wiz_out_000002"},
+                      "owner_open_id": "ou_wiz_ci_owner_001",
+                      "allowed_worker_roots": [td],
+                  })
+                  dep = w.deploy_hub({
+                      "hub_root": str(wiz_hub),
+                      "mode": "fresh",
+                      "bot_mode": "dual_bot",
+                      "run_pg_migrations": True,
+                      "pg": {"host": "127.0.0.1", "port": 5432, "dbname": "larkhub_wiz_ci", "user": "postgres", "password": ""},
+                  })
+                  assert dep.get("ok") is True and dep.get("mode") == "fresh", dep
+                  assert "launchctl" in dep["elevated_preview"]["command_preview"]
+                  assert "pwsh.exe" not in dep["elevated_preview"]["command_preview"]
 
-              wiz_cfg = json.loads((wiz_hub / "runtime" / "config.json").read_text(encoding="utf-8"))
-              assert wiz_cfg["platform"] == "macos"
-              assert wiz_cfg["paths"]["shell"] == "/bin/zsh"
-              assert wiz_cfg["codex"]["service_tier"] == "fast"
-              assert wiz_cfg["supervisor"]["allow_phone_sms_urgent"] is False
-              assert wiz_cfg["lark"]["profile_app_ids"]["hub-command"] == "cli_wiz_cmd_000001"
-              assert wiz_cfg["lark"]["profile_app_ids"]["hub-digest"] == "cli_wiz_out_000002"
+                  wiz_cfg = json.loads((wiz_hub / "runtime" / "config.json").read_text(encoding="utf-8"))
+                  assert wiz_cfg["platform"] == "macos"
+                  assert wiz_cfg["paths"]["shell"] == "/bin/zsh"
+                  assert wiz_cfg["codex"]["service_tier"] == "fast"
+                  assert wiz_cfg["supervisor"]["allow_phone_sms_urgent"] is False
+                  assert wiz_cfg["lark"]["profile_app_ids"]["hub-command"] == "cli_wiz_cmd_000001"
+                  assert wiz_cfg["lark"]["profile_app_ids"]["hub-digest"] == "cli_wiz_out_000002"
 
-              # Prove `python3 -m hub status` succeeds directly against the Wizard-provisioned Hub!
-              st_run = subprocess.run(
-                  [sys.executable, "-X", "utf8", "-m", "hub", "status"],
-                  cwd=str(wiz_hub),
-                  env={**os.environ, "HUB_CONFIG": str(wiz_hub / "runtime" / "config.json")},
-                  capture_output=True, text=True, timeout=20,
-              )
-              assert st_run.returncode == 0 and "larkhub_wiz_ci" in st_run.stdout, (st_run.returncode, st_run.stdout, st_run.stderr)
-              print("PASS End-to-End macOS 6-Step Wizard fresh deploy + passwordless PG16 + hub status!")
+                  # Prove `python3 -m hub status` succeeds directly against the Wizard-provisioned Hub!
+                  st_run = subprocess.run(
+                      [sys.executable, "-X", "utf8", "-m", "hub", "status"],
+                      cwd=str(wiz_hub),
+                      env={**os.environ, "HUB_CONFIG": str(wiz_hub / "runtime" / "config.json")},
+                      capture_output=True, text=True, timeout=20,
+                  )
+                  assert st_run.returncode == 0 and "larkhub_wiz_ci" in st_run.stdout, (st_run.returncode, st_run.stdout, st_run.stderr)
+                  print("PASS End-to-End macOS 6-Step Wizard fresh deploy + passwordless PG16 + hub status!")
+              finally:
+                  wizard.WIZARD_STATE_PATH = orig_state_path
 
           srv, state, port = server.start_server(port=0)
           try:
@@ -311,17 +318,16 @@ jobs:
           #!/usr/bin/env bash
           set -euo pipefail
           NVM_BIN=""
-          if [[ -d "${HOME}/.nvm/versions/node" ]]; then
-            NVM_ALIAS=""
-            [[ -f "${HOME}/.nvm/alias/default" ]] && NVM_ALIAS="$(tr -d '[:space:]' < "${HOME}/.nvm/alias/default" | sed 's/^v//' | cut -d. -f1)"
-            NVM_MATCH=""
-            if [[ "${NVM_ALIAS}" =~ ^[0-9]+$ ]]; then
-              NVM_MATCH="$(find "${HOME}/.nvm/versions/node" -maxdepth 2 -type d -name "v${NVM_ALIAS}.*" 2>/dev/null | sort | tail -n 1 || true)"
-            fi
-            if [[ -z "${NVM_MATCH}" ]]; then
-              NVM_MATCH="$(find "${HOME}/.nvm/versions/node" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | sort | tail -n 1 || true)"
-            fi
-            [[ -n "${NVM_MATCH}" && -d "${NVM_MATCH}/bin" ]] && NVM_BIN="${NVM_MATCH}/bin"
+          if [[ -d "${HOME}/.nvm/versions/node" ]] && command -v python3 >/dev/null 2>&1; then
+            NVM_BIN="$(python3 -c '
+          import pathlib, re
+          base = pathlib.Path.home() / ".nvm/versions/node"
+          alias_f = pathlib.Path.home() / ".nvm/alias/default"
+          major = alias_f.read_text(encoding="utf-8").strip().lstrip("v").split(".", 1)[0] if alias_f.is_file() else ""
+          cands = sorted([p for p in base.iterdir() if p.is_dir() and (p / "bin").is_dir()], key=lambda p: tuple(int(x) for x in re.findall(r"\d+", p.name)), reverse=True)
+          hit = next((p for p in cands if major.isdigit() and p.name.lstrip("v").split(".", 1)[0] == major), cands[0] if cands else None)
+          print(hit / "bin" if hit else "")
+          ' 2>/dev/null || true)"
           fi
           export PATH="${HOME}/.local/bin:${NVM_BIN:+${NVM_BIN}:}/opt/homebrew/bin:/opt/homebrew/opt/postgresql@16/bin:/opt/homebrew/opt/node@22/bin:/usr/local/bin:/usr/local/opt/postgresql@16/bin:/usr/local/opt/node@22/bin:/usr/bin:/bin:/usr/sbin:/sbin:${PATH}"
           export AGY_CLI_DISABLE_AUTO_UPDATE="true"
@@ -336,7 +342,7 @@ jobs:
           LOG_FILE="${APP_SUPPORT}/logs/launcher.log"
 
           PY_BIN=""
-          for cand in /opt/homebrew/bin/python3.12 /opt/homebrew/bin/python3.13 /opt/homebrew/bin/python3 /usr/local/bin/python3.12 /usr/local/bin/python3 python3.12 python3; do
+          for cand in /opt/homebrew/bin/python3.12 /opt/homebrew/bin/python3.13 /opt/homebrew/bin/python3.11 /opt/homebrew/bin/python3 /usr/local/bin/python3.12 /usr/local/bin/python3.13 /usr/local/bin/python3.11 /usr/local/bin/python3 python3.12 python3.13 python3.11 python3; do
             if command -v "$cand" >/dev/null 2>&1; then
               if "$cand" -c 'import sys; raise SystemExit(0 if sys.version_info >= (3, 11) else 1)' 2>/dev/null; then
                 PY_BIN="$(command -v "$cand")"
@@ -351,7 +357,10 @@ jobs:
           fi
 
           if [[ ! -x "${VENV_DIR}/bin/python" ]]; then
-            "${PY_BIN}" -m venv "${VENV_DIR}" >>"${LOG_FILE}" 2>&1
+            if ! "${PY_BIN}" -m venv "${VENV_DIR}" >>"${LOG_FILE}" 2>&1; then
+              /usr/bin/osascript -e 'display dialog "初始化运行环境失败，请查看 ~/Library/Application Support/LarkHubStudio/logs/launcher.log。" with title "Lark Hub Studio" buttons {"确定"} default button 1' || true
+              exit 1
+            fi
             "${VENV_DIR}/bin/pip" install --quiet --upgrade pip >>"${LOG_FILE}" 2>&1 || true
           fi
 
