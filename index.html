@@ -938,6 +938,21 @@ section.blk { padding: 132px 0 0; }
 .bcard:hover::before { opacity: 1; }
 .bcard:hover { transform: translateY(-3px); border-color: var(--line-strong); box-shadow: 0 22px 48px -20px rgba(13, 13, 15, 0.14); }
 .bcard.span-2 { grid-column: span 2; }
+.bcard.span-3 { grid-column: 1 / -1; }
+.doc-split {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 32px; align-items: center;
+}
+.doc-steps { display: flex; flex-direction: column; gap: 10px; }
+.doc-step {
+  display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: baseline;
+  padding: 12px 16px; border-radius: 14px;
+  background: var(--surface-2); border: 1px solid var(--line);
+  font-size: 13.5px; line-height: 1.55; color: var(--ink-2);
+}
+.doc-step b { font-size: 12px; font-weight: 700; color: var(--accent-ink); font-family: var(--mono); }
+.doc-foot {
+  margin-top: 14px; font-size: 12px; color: var(--ink-3); font-family: var(--mono);
+}
 .bcard.dark { background: var(--dark); border-color: rgba(255, 255, 255, 0.08); color: #f4f4f5; }
 .bcard.dark::before {
   background: radial-gradient(360px circle at var(--mx, -200px) var(--my, -200px), rgba(239, 91, 37, 0.18), transparent 60%);
@@ -1325,7 +1340,7 @@ footer {
 .bento.in .bcard:nth-child(3), .track.in .tcard:nth-child(3) { transition-delay: 120ms; }
 .bento.in .bcard:nth-child(4), .track.in .tcard:nth-child(4) { transition-delay: 180ms; }
 .bento.in .bcard:nth-child(5), .track.in .tcard:nth-child(5) { transition-delay: 240ms; }
-.track.in .tcard:nth-child(6) { transition-delay: 300ms; }
+.bento.in .bcard:nth-child(6), .track.in .tcard:nth-child(6) { transition-delay: 300ms; }
 .bento.in .bcard:hover, .track.in .tcard:hover { transition-delay: 0ms; transform: translateY(-4px) scale(1.008); }
 
 /* Gentle floating motion on Alipay QR frame & stage ambient border */
@@ -1367,7 +1382,8 @@ footer {
 }
 
 @media (max-width: 960px) {
-  .bcard.span-2 { grid-column: span 1; }
+  .bcard.span-2, .bcard.span-3 { grid-column: span 1; }
+  .doc-split { grid-template-columns: 1fr; gap: 22px; }
   .bento, .track, .dl-slab { grid-template-columns: 1fr; }
   .stage-shell { grid-template-columns: 1fr; }
   .stage-side { display: none; }
@@ -1940,6 +1956,23 @@ footer {
         <div class="bcard-ico">W</div>
         <h3>Lark 云文档知识库</h3>
         <p>直接复用已登录的 lark-cli 枚举知识空间，粘贴链接自动识别类型，自由排序并按角色授权读取。</p>
+      </div>
+    </div>
+
+    <div class="bcard span-3 spot">
+      <div class="doc-split">
+        <div>
+          <div class="bcard-ico">◧</div>
+          <div class="why-idx" style="margin-bottom:6px;">DOC SCRATCH · 智能省 TOKEN</div>
+          <h3>在线文档临时落盘区 · 该直出直出，该切片切片</h3>
+          <p>读取飞书文档、电子表格或多维表时，先按篇幅与密度自动分流：需要通读的中短文档 <strong>1 轮直出</strong>（不拆页多烧往返 Token）；超长文档与宽表先<strong>脱敏落盘到仓外只读临时区</strong>，只把大纲、预览或本地 FTS5 命中的相关行送进模型上下文。</p>
+          <div class="doc-foot">实测 9,015 字文档冷拉取预览省 75.4% · 后续本地 FTS5 检索 1.9 ms / 0 远端 API 调用</div>
+        </div>
+        <div class="doc-steps">
+          <div class="doc-step"><b>中短正文</b><span>≤ 12,000 字 / 估算 ≤ 9,000 token / 非密集表：<strong>1 轮完整直出</strong>，省去翻页开销</span></div>
+          <div class="doc-step"><b>超长与大表</b><span>自动转 Markdown / CSV / JSONL 落盘，传关键词返回<strong>命中片段与 1-based 行号</strong></span></div>
+          <div class="doc-step"><b>安全与回收</b><span>落盘前逐格脱敏、只读隔离（不进代码仓）；<strong>权限撤销即删</strong>，默认 30 分钟 TTL 自动清理</span></div>
+        </div>
       </div>
     </div>
   </div>
