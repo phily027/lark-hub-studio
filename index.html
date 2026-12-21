@@ -130,7 +130,7 @@ button { font-family: inherit; }
   background: radial-gradient(760px 420px at 50% 42%, rgba(250, 250, 250, 0.88), rgba(250, 250, 250, 0.24) 72%, rgba(250, 250, 250, 0.96) 100%),
               linear-gradient(180deg, transparent 58%, var(--bg) 100%);
 }
-.hero { position: relative; z-index: 2; text-align: center; max-width: 860px; margin: 0 auto; }
+.hero { position: relative; z-index: 2; text-align: center; }
 .eyebrow {
   display: inline-flex; align-items: center; gap: 10px;
   padding: 5px 15px 5px 8px; border-radius: 999px;
@@ -143,7 +143,7 @@ button { font-family: inherit; }
   font-size: 11.5px; font-weight: 700; font-family: var(--mono);
 }
 .hero h1 {
-  margin: 0 0 22px;
+  margin: 0 auto 22px; max-width: 980px;
   font-size: clamp(40px, 6vw, 72px);
   font-weight: 800; line-height: 1.07; letter-spacing: -0.045em;
   color: var(--ink);
@@ -189,7 +189,7 @@ button { font-family: inherit; }
 .stage-tab:hover { color: var(--ink); }
 .stage-tab.active { background: var(--ink); color: #fff; }
 
-.stage-rig { perspective: 1600px; max-width: 1060px; margin: 0 auto; }
+.stage-rig { perspective: 1600px; width: 100%; margin: 0 auto; }
 .stage {
   position: relative;
   background: var(--surface); border: 1px solid var(--line-strong);
@@ -2129,7 +2129,7 @@ footer {
         <button class="dl-tab" type="button" data-c="mac">macOS 终端一键安装</button>
       </div>
       <div class="code-bar mono">
-        <code id="dl-code">92AC875C6102B3C8DFD78453F707F2C8962514C4D7A53F67062122EE94261B73</code>
+        <code id="dl-code">B9C1536CCD43DBDB1D924879499C6C303C809E0C1EBFAD3BA6272BFA9111D213</code>
         <button class="copy-pill" id="btn-copy-code" type="button">复制</button>
       </div>
     </div>
@@ -2186,8 +2186,8 @@ footer {
 
 <script>
 (() => {
-  const SHA = '92AC875C6102B3C8DFD78453F707F2C8962514C4D7A53F67062122EE94261B73';
-  const MAC_SHA = '6B65667FADCA20CD11FACF144506BBDBD833CC9E723191107A8413DA2A18B6ED';
+  const SHA = 'B9C1536CCD43DBDB1D924879499C6C303C809E0C1EBFAD3BA6272BFA9111D213';
+  const MAC_SHA = 'DB7931B402BA8A7D99D3886DE7267CC6ED1A1426DF1256084C6DBC8E00F50E71';
   const DL_URL = 'https://github.com/phily027/lark-hub-studio/releases/download/v1.2.1/LarkHubStudio-Setup-1.2.1.exe';
   const MAC_DL_URL = 'https://github.com/phily027/lark-hub-studio/releases/download/v1.2.1/LarkHubStudio-macOS-1.2.1.dmg';
   const PS_CMD = 'Get-FileHash .\\LarkHubStudio-Setup-1.2.1.exe -Algorithm SHA256';
