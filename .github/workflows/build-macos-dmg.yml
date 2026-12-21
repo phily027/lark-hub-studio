@@ -314,13 +314,14 @@ jobs:
           if [[ -d "${HOME}/.nvm/versions/node" ]]; then
             NVM_ALIAS=""
             [[ -f "${HOME}/.nvm/alias/default" ]] && NVM_ALIAS="$(tr -d '[:space:]' < "${HOME}/.nvm/alias/default" | sed 's/^v//' | cut -d. -f1)"
+            NVM_MATCH=""
             if [[ "${NVM_ALIAS}" =~ ^[0-9]+$ ]]; then
-              NVM_BIN="$(find "${HOME}/.nvm/versions/node" -maxdepth 2 -type d -name "v${NVM_ALIAS}.*" 2>/dev/null | sort -V | tail -n 1)/bin"
+              NVM_MATCH="$(find "${HOME}/.nvm/versions/node" -maxdepth 2 -type d -name "v${NVM_ALIAS}.*" 2>/dev/null | sort | tail -n 1 || true)"
             fi
-            if [[ -z "${NVM_BIN}" || ! -d "${NVM_BIN}" ]]; then
-              NVM_BIN="$(find "${HOME}/.nvm/versions/node" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | sort -V | tail -n 1)/bin"
+            if [[ -z "${NVM_MATCH}" ]]; then
+              NVM_MATCH="$(find "${HOME}/.nvm/versions/node" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | sort | tail -n 1 || true)"
             fi
-            [[ ! -d "${NVM_BIN}" ]] && NVM_BIN=""
+            [[ -n "${NVM_MATCH}" && -d "${NVM_MATCH}/bin" ]] && NVM_BIN="${NVM_MATCH}/bin"
           fi
           export PATH="${HOME}/.local/bin:${NVM_BIN:+${NVM_BIN}:}/opt/homebrew/bin:/opt/homebrew/opt/postgresql@16/bin:/opt/homebrew/opt/node@22/bin:/usr/local/bin:/usr/local/opt/postgresql@16/bin:/usr/local/opt/node@22/bin:/usr/bin:/bin:/usr/sbin:/sbin:${PATH}"
           export AGY_CLI_DISABLE_AUTO_UPDATE="true"
