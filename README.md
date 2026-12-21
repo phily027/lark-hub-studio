@@ -8,14 +8,14 @@
 
 独立于业务代码仓外的双平台本地 AI 研发控制面 · 免公网长连接 · 扫码即用
 
-[![Release](https://img.shields.io/badge/release-v1.5.2-ea580c?style=flat-square)](https://github.com/phily027/lark-hub-studio/releases/tag/v1.5.2)
+[![Release](https://img.shields.io/badge/release-v1.5.3-ea580c?style=flat-square)](https://github.com/phily027/lark-hub-studio/releases/tag/v1.5.3)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20%7C%20macOS%2013%2B-0f172a?style=flat-square)](https://phily027.github.io/lark-hub-studio/)
 [![Ledger](https://img.shields.io/badge/ledger-PostgreSQL%2016%20%2B%20SQLite%20FTS5-14b8a6?style=flat-square)](#架构全景)
 [![Security](https://img.shields.io/badge/secret%20scan-0%20LEAKS-16a34a?style=flat-square)](#核心能力)
 
 <br />
 
-[**🌐 官方网站**](https://phily027.github.io/lark-hub-studio/) &nbsp;·&nbsp; [**📦 下载 v1.5.2**](https://github.com/phily027/lark-hub-studio/releases/tag/v1.5.2) &nbsp;·&nbsp; [**⚡ 快速上手**](docs/QUICKSTART.md) &nbsp;·&nbsp; [**🤝 团队协同与知识库**](docs/TEAM-COLLAB.md) &nbsp;·&nbsp; [**💬 支持与交流**](#支持与交流)
+[**🌐 官方网站**](https://phily027.github.io/lark-hub-studio/) &nbsp;·&nbsp; [**📦 下载 v1.5.3**](https://github.com/phily027/lark-hub-studio/releases/tag/v1.5.3) &nbsp;·&nbsp; [**⚡ 快速上手**](docs/QUICKSTART.md) &nbsp;·&nbsp; [**🤝 团队协同与知识库**](docs/TEAM-COLLAB.md) &nbsp;·&nbsp; [**💬 支持与交流**](#支持与交流)
 
 </div>
 
@@ -45,7 +45,7 @@
 | **双 Bot 物理隔离** | 指挥流与日报推送串线、误发群聊 | 读写指挥 Bot 与只读日报 Bot 分离；官方长连接免公网穿透；出站走白名单与哈希审批门禁 |
 | **强一致账本** | 崩溃重启后重复改代码、重复发消息 | PostgreSQL 16 主账本 + 5 独立常驻进程；单主租约与审计日志，严格区分「未执行」与「结果未知」 |
 | **多引擎容灾与质量门禁** | 额度撞限停摆、模型幻觉与“黑话回复” | AGY / Codex Fast / CodeBuddy 自动降级；S/M/L 分级 + 异构对抗二审；**说人话硬门槛**与**只读任务流看板** |
-| **在线文档智能读取** | 长文档 / 大表塞爆上下文、重复拉 API | 内部脱敏只读缓存 + 版本校验（权限撤销即删）；中短正文 1 轮直出，超长文档与宽表自动切大纲、FTS5 检索或 CSV/JSONL 分页 |
+| **在线文档闪挂技术** | 长文档 / 大表塞爆上下文、重复拉 API | 内部脱敏只读临时挂载 + 版本校验（权限撤销即删）；中短正文 1 轮直出省 ~46%，超长文档与宽表走 FTS5 / CSV / JSONL 切片省 70%～94%（追问 ~2 ms / 0 远端重拉） |
 | **团队协同与知识库** | 人肉传话、规则散落群聊找不到 | 只读通气群 + Lark Base 共享黑板 + 云端 Wiki 增量同步到本地 FTS5，跨仓冲突自动预警 |
 | **零明文跨平台分发** | 环境依赖地狱、手工建 Bot 门槛高 | Windows 内置 Python 3.12 + DPAPI；macOS 原生桌面窗口 + Keychain；扫码自动创建双 Bot；发版强制 `0 LEAKS` 扫描 |
 
@@ -55,20 +55,20 @@
 
 ## 架构全景
 
-![Lark Hub Studio v1.5.2 五层控制面架构全景](assets/architecture.svg)
+![Lark Hub Studio v1.5.3 五层控制面架构全景](assets/architecture.svg)
 
 <br />
 
 ---
 
-## 下载与校验（v1.5.2）
+## 下载与校验（v1.5.3）
 
 | 平台 | 安装包 | 大小 | SHA-256 |
 | :--- | :--- | :---: | :--- |
-| **Windows 10/11 (x64)** | [`LarkHubStudio-Setup-1.5.2.exe`](https://github.com/phily027/lark-hub-studio/releases/download/v1.5.2/LarkHubStudio-Setup-1.5.2.exe) | 18.72 MB | `B8E5A123700AD221029EB1D96E89686746E5D6B7DE35FEBB8CADA6DCB37E7C06` |
-| **macOS 13+ (DMG)** | [`LarkHubStudio-macOS-1.5.2.dmg`](https://github.com/phily027/lark-hub-studio/releases/download/v1.5.2/LarkHubStudio-macOS-1.5.2.dmg) | 3.87 MB | `D369AEBDC9A4B103AC501AFC286A7F8DCF332644A4402AD2BA2725883B2137DB` |
-| **macOS 离线包** | [`LarkHubStudio-macOS-1.5.2.tar.gz`](https://github.com/phily027/lark-hub-studio/releases/download/v1.5.2/LarkHubStudio-macOS-1.5.2.tar.gz) | 968 KB | `62061F14458FB7AEE608546F0F2DBCE45A6C3E12CB13767A5F3A2E705A968025` |
-| **macOS 一键脚本** | [`install-macos.sh`](https://github.com/phily027/lark-hub-studio/releases/download/v1.5.2/install-macos.sh) | 9.5 KB | `C35D5E1E324B81AB24506B8A6792C9C58C12EDD63A3C43ECE0D6B5714B7E1F22` |
+| **Windows 10/11 (x64)** | [`LarkHubStudio-Setup-1.5.3.exe`](https://github.com/phily027/lark-hub-studio/releases/download/v1.5.3/LarkHubStudio-Setup-1.5.3.exe) | 18.72 MB | `5EC0E7EB55CAFB1700D2CACBFF3E4CE50B700AB89CA4DB2323719B0D9FE00345` |
+| **macOS 13+ (DMG)** | [`LarkHubStudio-macOS-1.5.3.dmg`](https://github.com/phily027/lark-hub-studio/releases/download/v1.5.3/LarkHubStudio-macOS-1.5.3.dmg) | 3.87 MB | `EB36CAB1CD77867ECFAD4A26585A43B9B02FEC969913595864EA1B3DB6AE06EE` |
+| **macOS 离线包** | [`LarkHubStudio-macOS-1.5.3.tar.gz`](https://github.com/phily027/lark-hub-studio/releases/download/v1.5.3/LarkHubStudio-macOS-1.5.3.tar.gz) | 969 KB | `6DCDF29906095B25EDD2B7A6BD6F1124B8E6E340666F2D2395BE0696D51654F5` |
+| **macOS 一键脚本** | [`install-macos.sh`](https://github.com/phily027/lark-hub-studio/releases/download/v1.5.3/install-macos.sh) | 9.5 KB | `02DBC61FDEC97CDDD5B59F5CFD98C99B7880907472EE2BA6DB28893C7672907C` |
 
 > 每次发版均通过 GitHub Actions **`macos-latest`（Apple Silicon）** 真实 Homebrew PostgreSQL 16 全链路建表迁移与 POSIX 运行时校验。
 
@@ -80,14 +80,14 @@
 
 ### Windows
 
-1. 下载并双击安装 `LarkHubStudio-Setup-1.5.2.exe`（已内置 Python 3.12 与 PostgreSQL 驱动）。
+1. 下载并双击安装 `LarkHubStudio-Setup-1.5.3.exe`（已内置 Python 3.12 与 PostgreSQL 驱动）。
 2. 启动后跟着 **6 步可视化向导**扫码创建双 Bot、配置工作区根目录并启动 5 个后台服务。
 3. 在手机飞书 / Lark 收到测试卡片，即可开始派活。
 
 ### macOS（推荐一键安装，自动跳过隔离提示）
 
 ```bash
-curl -fsSL https://github.com/phily027/lark-hub-studio/releases/download/v1.5.2/install-macos.sh | bash
+curl -fsSL https://github.com/phily027/lark-hub-studio/releases/download/v1.5.3/install-macos.sh | bash
 ```
 
 若使用 `.dmg` 安装，请先拖进 `Applications`；首次打开遇 Gatekeeper 提示时执行：
@@ -120,9 +120,9 @@ xattr -dr com.apple.quarantine /Applications/LarkHubStudio.app && open /Applicat
 
 ## 最近更新
 
-- **v1.5.2** — 在线文档升级为**多因子直出闸门**（字符 / 估算 token / 行数 / 单行长度 / 表格密度）并与 FTS5 索引解耦：中篇文档 1 轮直出不费额外往返，追问仍走毫秒级本地检索。
-- **v1.5.1** — 内建**在线文档脱敏临时落盘与渐进式披露**，打通 `/docx/`、`/wiki/`、`/sheets/`（CSV）、`/base/`（JSONL），支持轻量版本校验、权限撤销即删与 TTL 自动清理。
-- **v1.5.0** — 新增**说人话硬门槛**（数字/单位/日期事实守卫）与 Studio **只读 5 列任务流看板**。
+- **v1.5.3** — 修复 6 轮**闪挂技术**实验抓出的 3 个稳定性问题（画板标签误脱敏、并发建目录竞态、GC 并发误报），全量实测通过（中短文档省 ~46%，长文档 / 宽表 / 多维表省 70%～94%）。
+- **v1.5.2** — 闪挂升级为**多因子直出闸门**（字符 / 估算 token / 行数 / 单行长度 / 表格密度）并与 FTS5 索引解耦。
+- **v1.5.1** — 内建**闪挂技术（在线文档临时落盘与渐进式披露）**，支持 `/docx/`、`/wiki/`、`/sheets/`、`/base/`。
 
 <details>
 <summary>查看更早版本摘要（v1.1 – v1.4）</summary>
