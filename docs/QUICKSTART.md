@@ -1,4 +1,4 @@
-# Lark Hub Studio 快速上手指南（v1.2.1）
+# Lark Hub Studio 快速上手指南（v1.2.2）
 
 这份文档帮你从下载安装包到收到第一条飞书 / Lark 交互卡片，全程约 **3–5 分钟**。
 
@@ -11,13 +11,13 @@
 
 ## 一、Windows 10/11 安装（零依赖开箱即用）
 
-1. 下载最新安装包：[`LarkHubStudio-Setup-1.2.1.exe`](https://github.com/phily027/lark-hub-studio/releases/download/v1.2.1/LarkHubStudio-Setup-1.2.1.exe)
+1. 下载最新安装包：[`LarkHubStudio-Setup-1.2.2.exe`](https://github.com/phily027/lark-hub-studio/releases/download/v1.2.2/LarkHubStudio-Setup-1.2.2.exe)
    - 安装包已内置官方 `python-3.12.10-embed-amd64` 与 `psycopg2-binary 2.9.13`，使用纯 `ctypes` DPAPI 加密，不依赖本机 Python 版本，也不调用 `wscript.exe` / VBScript。
 2. 双击安装（普通用户权限即可），完成后双击桌面 **Lark Hub Studio** 快捷方式启动。
 3. 可选校验 SHA-256：
    ```powershell
-   Get-FileHash .\LarkHubStudio-Setup-1.2.1.exe -Algorithm SHA256
-   # 预期：B9C1536CCD43DBDB1D924879499C6C303C809E0C1EBFAD3BA6272BFA9111D213
+   Get-FileHash .\LarkHubStudio-Setup-1.2.2.exe -Algorithm SHA256
+   # 预期：6F9FC58C9B89AEA0B5D3A3D697FF08242CEA18086CC39CC2FB916074854FAC52
    ```
 
 ---
@@ -26,7 +26,7 @@
 
 ### 方式 A：原生 `.dmg` 镜像（推荐）
 
-1. 下载 [`LarkHubStudio-macOS-1.2.1.dmg`](https://github.com/phily027/lark-hub-studio/releases/download/v1.2.1/LarkHubStudio-macOS-1.2.1.dmg)。
+1. 下载 [`LarkHubStudio-macOS-1.2.2.dmg`](https://github.com/phily027/lark-hub-studio/releases/download/v1.2.2/LarkHubStudio-macOS-1.2.2.dmg)。
 2. 双击打开 DMG，**先把 `LarkHubStudio` 拖进右侧 `Applications` 文件夹**（请勿直接在 DMG 镜像窗口内双击运行）。
 3. 首次打开若遇到 macOS Gatekeeper 提示「**Apple 无法验证“LarkHubStudio”是否包含可能危害 Mac 安全或泄露隐私的恶意软件**」（因开源版未购买 Apple Developer ID 公证证书），任选其一放行即可：
    - **一行终端命令（最快）**：
@@ -38,7 +38,7 @@
 ### 方式 B：终端一键安装（自动跳过隔离属性）
 
 ```bash
-curl -fsSL https://github.com/phily027/lark-hub-studio/releases/download/v1.2.1/install-macos.sh | bash
+curl -fsSL https://github.com/phily027/lark-hub-studio/releases/download/v1.2.2/install-macos.sh | bash
 ```
 
 > macOS 环境自动兼容 `nvm`（优先于 Homebrew 以避免旧版 `lark-cli` shim）、Homebrew 与 keg-only `postgresql@16` / `node@22` 路径。
@@ -77,10 +77,10 @@ curl -fsSL https://github.com/phily027/lark-hub-studio/releases/download/v1.2.1/
 不会。Windows 原地覆盖安装、macOS 替换 `/Applications/LarkHubStudio.app` 均保留 `~/LarkAgentHub/runtime/` 与 PostgreSQL 16 数据。
 
 **Q：macOS 控制台打开提示未鉴权 / 数据空白怎么办？**  
-请升级到 **`v1.2.1`** 及以上版本（已修复 `launch_macos.py` URL `#token=` 片段传参问题）。
+请升级到 **`v1.2.2`** 及以上版本（已修复 `launch_macos.py` URL `#token=` 片段传参问题）。
 
 **Q：为什么 macOS 隔离 `HOME` 下 `agy` / `lark-cli` 提示未登录？**  
-`v1.2.1` 已自动软链真实用户的 `~/Library/Keychains`、`~/.lark-cli`、`~/.mcp-auth` 与 `CLOUDSDK_CONFIG`，重启对应服务即可恢复。
+`v1.2.2` 已自动软链真实用户的 `~/Library/Keychains`、`~/.lark-cli`、`~/.mcp-auth` 与 `CLOUDSDK_CONFIG`，重启对应服务即可恢复。
 
 **Q：怎么安全升级 CLI？**  
 在 Studio「CLI 管理」点击升级，或依赖每日 04:00 定时任务；检测到正在执行的任务会自动 `deferred_busy` 跳过，绝不强杀在途 Worker。

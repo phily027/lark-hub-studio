@@ -6,12 +6,12 @@
 
 **生产级多模型 AI 研发控制面（Control Plane）· 飞书 / Lark 桌面安装器与控制中枢**
 
-[![Release](https://img.shields.io/badge/release-v1.2.1-ea580c?style=flat-square)](https://github.com/phily027/lark-hub-studio/releases/tag/v1.2.1)
+[![Release](https://img.shields.io/badge/release-v1.2.2-ea580c?style=flat-square)](https://github.com/phily027/lark-hub-studio/releases/tag/v1.2.2)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20%7C%20macOS%2013%2B-0f172a?style=flat-square)](https://phily027.github.io/lark-hub-studio/)
 [![Ledger](https://img.shields.io/badge/ledger-PostgreSQL%2016%20%2B%20SQLite%20FTS5-14b8a6?style=flat-square)](#架构全景图)
 [![Security](https://img.shields.io/badge/secret%20scan-0%20LEAKS-16a34a?style=flat-square)](#五大工程护城河)
 
-[**🌐 官方网站**](https://phily027.github.io/lark-hub-studio/) · [**📦 下载 v1.2.1**](https://github.com/phily027/lark-hub-studio/releases/tag/v1.2.1) · [**⚡ 快速上手指南**](docs/QUICKSTART.md) · [**💬 支持与交流**](#支持与交流)
+[**🌐 官方网站**](https://phily027.github.io/lark-hub-studio/) · [**📦 下载 v1.2.2**](https://github.com/phily027/lark-hub-studio/releases/tag/v1.2.2) · [**⚡ 快速上手指南**](docs/QUICKSTART.md) · [**💬 支持与交流**](#支持与交流)
 
 </div>
 
@@ -27,7 +27,7 @@
 
 ## 架构全景图
 
-![Lark Hub Studio v1.2.1 五层控制面架构全景](assets/architecture.svg)
+![Lark Hub Studio v1.2.2 五层控制面架构全景](assets/architecture.svg)
 
 ---
 
@@ -43,14 +43,14 @@
 
 ---
 
-## 下载与校验（v1.2.1）
+## 下载与校验（v1.2.2）
 
 | 平台 | 文件 | 大小 | SHA-256 |
 | :--- | :--- | :---: | :--- |
-| **Windows 10/11 (x64)** | [`LarkHubStudio-Setup-1.2.1.exe`](https://github.com/phily027/lark-hub-studio/releases/download/v1.2.1/LarkHubStudio-Setup-1.2.1.exe) | 18.71 MB | `B9C1536CCD43DBDB1D924879499C6C303C809E0C1EBFAD3BA6272BFA9111D213` |
-| **macOS 13+ (DMG)** | [`LarkHubStudio-macOS-1.2.1.dmg`](https://github.com/phily027/lark-hub-studio/releases/download/v1.2.1/LarkHubStudio-macOS-1.2.1.dmg) | 3.23 MB | `DB7931B402BA8A7D99D3886DE7267CC6ED1A1426DF1256084C6DBC8E00F50E71` |
-| **macOS 离线包** | [`LarkHubStudio-macOS-1.2.1.tar.gz`](https://github.com/phily027/lark-hub-studio/releases/download/v1.2.1/LarkHubStudio-macOS-1.2.1.tar.gz) | 883 KB | `684DF8A7D86BF048441CE2308A2AEF35DC22960052648F1BE39F71BDC376C73E` |
-| **macOS 一键脚本** | [`install-macos.sh`](https://github.com/phily027/lark-hub-studio/releases/download/v1.2.1/install-macos.sh) | 5.6 KB | `109021A15DE98DE277F31C6972B7D238049ECCC059CC971BBA058B89803D4BE9` |
+| **Windows 10/11 (x64)** | [`LarkHubStudio-Setup-1.2.2.exe`](https://github.com/phily027/lark-hub-studio/releases/download/v1.2.2/LarkHubStudio-Setup-1.2.2.exe) | 18.71 MB | `6F9FC58C9B89AEA0B5D3A3D697FF08242CEA18086CC39CC2FB916074854FAC52` |
+| **macOS 13+ (DMG)** | [`LarkHubStudio-macOS-1.2.2.dmg`](https://github.com/phily027/lark-hub-studio/releases/download/v1.2.2/LarkHubStudio-macOS-1.2.2.dmg) | 3.23 MB | `0BC4A121AEBD5E2B653D542F19AC02038E73AD411CEA1F1BCF3D33407169FCBB` |
+| **macOS 离线包** | [`LarkHubStudio-macOS-1.2.2.tar.gz`](https://github.com/phily027/lark-hub-studio/releases/download/v1.2.2/LarkHubStudio-macOS-1.2.2.tar.gz) | 883 KB | `25736E0F1A87637E7E5350E04EF043207376AF067712D6B28B651B48852D75A0` |
+| **macOS 一键脚本** | [`install-macos.sh`](https://github.com/phily027/lark-hub-studio/releases/download/v1.2.2/install-macos.sh) | 5.6 KB | `64B4740FDFCA01B10271C32EDE55641877B0F1F7E882335695704B6DC970BA11` |
 
 > **Apple Silicon CI 实测通过**：每次发版均通过 GitHub Actions `macos-latest` 真实 Homebrew PostgreSQL 16 全链路建表迁移与 POSIX 运行时校验。
 
@@ -59,11 +59,11 @@
 ## 3 分钟快速上手
 
 ### Windows
-下载 `LarkHubStudio-Setup-1.2.1.exe` 双击安装启动 → 跟着 **6 步向导** 扫码创建双 Bot → 启动 5 个 SCM 服务 → 收到第一张测试卡片。
+下载 `LarkHubStudio-Setup-1.2.2.exe` 双击安装启动 → 跟着 **6 步向导** 扫码创建双 Bot → 启动 5 个 SCM 服务 → 收到第一张测试卡片。
 
 ### macOS（一行命令安装，自动跳过隔离弹窗）
 ```bash
-curl -fsSL https://github.com/phily027/lark-hub-studio/releases/download/v1.2.1/install-macos.sh | bash
+curl -fsSL https://github.com/phily027/lark-hub-studio/releases/download/v1.2.2/install-macos.sh | bash
 ```
 若使用 `.dmg` 安装，请**先拖进 `Applications`**，首次打开若遇 Gatekeeper 提示，执行：
 ```bash
@@ -78,18 +78,19 @@ xattr -dr com.apple.quarantine /Applications/LarkHubStudio.app && open /Applicat
 
 ![八维场景能力对比（市面上常见 6 套飞书 / Lark AI 方案）](assets/comparison-8dim.png)
 
-> 注：上图为基于公开资料与 `v1.2.1` 代码核实的定性架构评分（非第三方跑分）。
+> 注：上图为基于公开资料与 `v1.2.2` 代码核实的定性架构评分（非第三方跑分）。
 
 - **BotMux**（`deepcoldy/botmux`）：极轻、Web 终端 PTY 实时交互最强，适合单机遥控多种小众 CLI。
 - **Persona**（`nwverse/persona`）：三机分工 Super Agent OS，群聊/妙记信息收口、多端入口与官方 OTA 生态最强。
 - **OpenClaw**（`@openclaw/feishu`）：通用本地数字员工网关，插件生态与飞书办公文档联动丰富。
 - **cc-connect**（`chenhg5/cc-connect`）：主打多 IM 平台轻量桥接（Slack / Discord / Telegram / 钉钉 / 飞书）。
-- **Lark Hub Studio v1.2.1**：专注**重度研发交付与团队私有化**——强一致 PG16 账本、双 Bot 安全隔离、多引擎容灾 fencing、对抗二审与跨平台开箱安装包。
+- **Lark Hub Studio v1.2.2**：专注**重度研发交付与团队私有化**——强一致 PG16 账本、双 Bot 安全隔离、多引擎容灾 fencing、对抗二审与跨平台开箱安装包。
 
 ---
 
 ## 版本演进亮点
 
+- **v1.2.2**：macOS 启动器与 `install-macos.sh` 自动安装轻量 `pywebview`（复用系统 WKWebView，无 Chromium 膨胀），打开即**真正的独立原生桌面窗口**（失败平滑降级浏览器并写 `launcher.log`）。
 - **v1.2.1**：合入真实 macOS 全量 Bug 修复（`#token=` 鉴权、POSIX 自建 Bot 内存态换 Token、`lark-cli 1.0.92` 回退校验、`reader_profile` / `command_chat_ids` 修复、隔离 `HOME` 软链保登录、`backup.py` 去 `.exe` 化、`nvm` 优先级、卡片 `###` 转加粗、`digest_chat_id`、`quota_policy` 同步修复）。
 - **v1.2.0**：接入官方飞书 / Lark **RFC 8628 扫码自动创建双 Bot**。
 - **v1.1.2–v1.1.5**：Windows 内置 Python 3.12 + `psycopg2-binary` + 纯 `ctypes` DPAPI；可视化工作区目录管理；动态版本号与快捷方式自动迁移。
