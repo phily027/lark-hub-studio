@@ -192,6 +192,111 @@ jobs:
               assert r.returncode == 0, r.stderr
               print("PASS diff_tier.py")
 
+          # 4b. Full POSIX Flash Mount (`hub.doc_scratch` + `scripts.disk_gc`) runtime verification on Apple Silicon!
+          from concurrent.futures import ThreadPoolExecutor, as_completed
+          from datetime import datetime, timezone
+          import stat, sqlite3
+          from hub import doc_scratch
+          from hub.lark import LarkError
+          from scripts import disk_gc
+
+          with tempfile.TemporaryDirectory() as td:
+              # Test with Chinese + spaces in root path to catch URI / encoding bugs on macOS!
+              mac_root = pathlib.Path(td) / "闪挂 测试 目录"
+              mac_root.mkdir(parents=True)
+
+              long_lines = ["# macOS 闪挂实测"] + [f"段落 {i}：验证 POSIX 0o400 只读、fcntl 锁、中文空格路径 URI 与 FTS5。" for i in range(1, 240)]
+              long_lines.append("## 针点\nMAC_NEEDLE_OK 需要精确召回行号。")
+              long_lines.append("<whiteboard token=\"AbCd1234EfGh\" type=\"diagram\"></whiteboard>")
+              long_lines.append("api_key=sk-1234567890abcdefghijklmnop")
+              long_md = "\n".join(long_lines)
+
+              class _MacFakeCLI:
+                  def __init__(self, handler):
+                      self.handler = handler
+                      self.calls = 0
+                  def call(self, prof, args, timeout=60, read_only=False, **kw):
+                      self.calls += 1
+                      return self.handler(prof, list(args), timeout=timeout, read_only=read_only)
+
+              mcli = _MacFakeCLI(lambda p, a, **k: {"ok": True, "data": {"document": {"revision_id": 7, "content": long_md}}})
+              # 1) Cold spill + inline gate + secret redaction + whiteboard preservation
+              r1 = doc_scratch.read_document(mcli, "macp", {"url": "https://x.larksuite.com/docx/macDoc1"}, root=mac_root)
+              assert r1["disclosure"] == "inline_small_doc" and r1["disclosure_reason"] == "inline_ok", r1
+              assert "AbCd1234EfGh" in r1["content"], "whiteboard tag lost on macOS"
+              assert "sk-1234567890abcdefghijklmnop" not in r1["content"], "secret leaked on macOS"
+
+              # Verify actual POSIX permissions: dir 0o700, files 0o400
+              scratch = mac_root / "runtime" / "doc-scratch"
+              entry = next(p for p in scratch.iterdir() if p.is_dir())
+              assert stat.S_IMODE(entry.stat().st_mode) == 0o700, oct(entry.stat().st_mode)
+              for f in entry.iterdir():
+                  assert stat.S_IMODE(f.stat().st_mode) == 0o400, (f.name, oct(f.stat().st_mode))
+
+              # 2) Query 0o400 FTS5 index via file:// URI with Chinese + space path and 0 remote calls
+              mcli.calls = 0
+              rq = doc_scratch.read_document(mcli, "macp", {"url": "https://x.larksuite.com/docx/macDoc1", "query": "MAC_NEEDLE_OK"}, root=mac_root)
+              assert mcli.calls == 0 and rq["cached"] is True and rq["hit_count"] == 1 and rq["hits"][0]["hit_lines"], rq
+
+              # 3) >12k chars fold + byte-exact pagination + CSV/JSONL structured redaction + revocation wipe
+              big_md = "\n".join(f"第 {i} 行：" + "内容" * 20 for i in range(360))
+              bcli = _MacFakeCLI(lambda p, a, **k: {"ok": True, "data": {"document": {"content": big_md}}})
+              rb = doc_scratch.read_document(bcli, "macp", {"url": "macBig1"}, root=mac_root)
+              assert rb["disclosure"] == "outline_preview", rb
+              off, chunks = 0, []
+              while True:
+                  sl = doc_scratch.read_document(bcli, "macp", {"url": "macBig1", "mode": "read", "offset": off, "limit": 5000}, root=mac_root)
+                  chunks.append(sl["content"])
+                  if not sl["has_more"]:
+                      break
+                  off = sl["next_offset"]
+              assert "".join(chunks) == big_md, "macOS pagination mismatch"
+
+              # 4) Real POSIX symlink escape MUST be rejected before mkdir/chmod
+              sym_root = pathlib.Path(td) / "mac_sym_test"
+              sym_target = pathlib.Path(td) / "outside_dir"
+              sym_target.mkdir()
+              (sym_root / "runtime").mkdir(parents=True)
+              os.symlink(str(sym_target), str(sym_root / "runtime" / "doc-scratch"))
+              try:
+                  doc_scratch.read_document(bcli, "macp", {"url": "macSym1"}, root=sym_root)
+                  raise AssertionError("symlink escape was not blocked on macOS!")
+              except ValueError:
+                  pass
+
+              # 5) 8-thread concurrency + fcntl.flock + concurrent disk_gc removing 0o400 files cleanly
+              st_errs = []
+              clock_t = time.time()
+              c_cli = _MacFakeCLI(lambda p, a, **k: {"ok": True, "data": {"document": {"content": big_md}}})
+              def _mac_worker(wid):
+                  try:
+                      for i in range(15):
+                          d = f"macConc{i % 3}"
+                          if i % 4 == 0:
+                              doc_scratch.read_document(c_cli, "macp", {"url": d}, root=mac_root, now_fn=lambda: clock_t)
+                          elif i % 4 == 1:
+                              res = doc_scratch.read_document(c_cli, "macp", {"url": d, "query": "第 10"}, root=mac_root, now_fn=lambda: clock_t)
+                              assert res["ok"] is True
+                          elif i % 4 == 2:
+                              doc_scratch.read_document(c_cli, "macp", {"url": d, "refresh": True}, root=mac_root, now_fn=lambda: clock_t)
+                          else:
+                              dt = datetime.fromtimestamp(clock_t + (4000 if wid % 2 == 0 else 5), tz=timezone.utc)
+                              rep = disk_gc.run_gc(mac_root, apply=True, now=dt, write_health=False)
+                              assert rep["errors"] == [], rep["errors"]
+                  except Exception as exc:
+                      st_errs.append(f"w{wid}: {type(exc).__name__}: {exc}")
+
+              with ThreadPoolExecutor(max_workers=8) as ex:
+                  for f in as_completed([ex.submit(_mac_worker, i) for i in range(8)]):
+                      f.result()
+              assert not st_errs, st_errs
+
+              # 6) Verify disk_gc deletes all expired 0o400 entries with 0 errors
+              rep_end = disk_gc.run_gc(mac_root, apply=True, now=datetime.fromtimestamp(clock_t + 5000, tz=timezone.utc), write_health=False)
+              assert rep_end["errors"] == [], rep_end
+              assert not [p for p in scratch.iterdir() if p.is_dir()], "leftover doc-scratch dirs after GC"
+              print("PASS POSIX Flash Mount (0o700/0o400, Chinese+space SQLite URI, fcntl concurrency, symlink block, disk_gc)!")
+
           # 5. Live Lark Hub Studio loopback HTTP server + End-to-End macOS Fresh Wizard Deploy (passwordless Homebrew PG16)
           import server, wizard
           with tempfile.TemporaryDirectory() as td:

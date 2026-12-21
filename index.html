@@ -938,20 +938,68 @@ section.blk { padding: 132px 0 0; }
 .bcard:hover::before { opacity: 1; }
 .bcard:hover { transform: translateY(-3px); border-color: var(--line-strong); box-shadow: 0 22px 48px -20px rgba(13, 13, 15, 0.14); }
 .bcard.span-2 { grid-column: span 2; }
-.bcard.span-3 { grid-column: 1 / -1; }
-.doc-split {
-  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 32px; align-items: center;
+
+/* Standalone Flash Mount Spotlight Section */
+.fm-stats {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px;
+  margin-bottom: 24px;
 }
-.doc-steps { display: flex; flex-direction: column; gap: 10px; }
-.doc-step {
-  display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: baseline;
-  padding: 12px 16px; border-radius: 14px;
-  background: var(--surface-2); border: 1px solid var(--line);
-  font-size: 13.5px; line-height: 1.55; color: var(--ink-2);
+.fm-stat {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 22px;
+  padding: 28px 30px; box-shadow: var(--shadow-sm);
 }
-.doc-step b { font-size: 12px; font-weight: 700; color: var(--accent-ink); font-family: var(--mono); }
-.doc-foot {
-  margin-top: 14px; font-size: 12px; color: var(--ink-3); font-family: var(--mono);
+.fm-num {
+  font-family: var(--mono); font-size: clamp(34px, 4vw, 46px); font-weight: 800;
+  letter-spacing: -0.04em; line-height: 1.05; color: var(--accent-ink);
+}
+.fm-num.dark { color: var(--ink); }
+.fm-lbl { margin-top: 10px; font-size: 14px; line-height: 1.6; color: var(--ink-2); }
+.fm-compare {
+  display: grid; grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr); gap: 20px;
+}
+.fm-panel {
+  border-radius: 24px; padding: 34px 36px; border: 1px solid var(--line);
+  background: var(--surface-2); display: flex; flex-direction: column; gap: 16px;
+}
+.fm-panel.pro {
+  background: var(--dark); color: #f4f4f6; border-color: rgba(255, 255, 255, 0.08);
+  position: relative; overflow: hidden;
+}
+.fm-panel.pro::before {
+  content: ""; position: absolute; right: -80px; top: -80px; width: 280px; height: 280px;
+  background: radial-gradient(circle, rgba(239, 91, 37, 0.24), transparent 68%);
+  pointer-events: none;
+}
+.fm-badge {
+  display: inline-flex; width: fit-content; align-items: center; gap: 6px;
+  padding: 4px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+  font-family: var(--mono); letter-spacing: 0.04em;
+  background: rgba(13, 13, 15, 0.06); color: var(--ink-2);
+}
+.fm-panel.pro .fm-badge { background: rgba(239, 91, 37, 0.18); color: #ff9c75; }
+.fm-panel h3 { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -0.025em; }
+.fm-panel p { margin: 0; font-size: 14.5px; line-height: 1.72; color: var(--ink-2); }
+.fm-panel.pro p { color: #b4b4be; }
+.fm-list { display: flex; flex-direction: column; gap: 12px; margin-top: 4px; position: relative; z-index: 1; }
+.fm-item {
+  display: grid; grid-template-columns: 32px 1fr; gap: 12px; align-items: start;
+  padding: 13px 16px; border-radius: 14px; font-size: 13.5px; line-height: 1.6;
+  background: rgba(13, 13, 15, 0.04); color: var(--ink-2);
+}
+.fm-item b {
+  font-family: var(--mono); font-size: 12px; color: var(--ink-3);
+  font-weight: 700; padding-top: 2px;
+}
+.fm-panel.pro .fm-item {
+  background: rgba(255, 255, 255, 0.055); border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #e4e4e7;
+}
+.fm-panel.pro .fm-item b { color: #ff9c75; }
+.fm-foot {
+  margin-top: 18px; display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 12px; padding: 14px 20px; border-radius: 14px;
+  background: var(--surface); border: 1px solid var(--line);
+  font-size: 12.5px; color: var(--ink-3); font-family: var(--mono);
 }
 .bcard.dark { background: var(--dark); border-color: rgba(255, 255, 255, 0.08); color: #f4f4f5; }
 .bcard.dark::before {
@@ -1382,8 +1430,8 @@ footer {
 }
 
 @media (max-width: 960px) {
-  .bcard.span-2, .bcard.span-3 { grid-column: span 1; }
-  .doc-split { grid-template-columns: 1fr; gap: 22px; }
+  .bcard.span-2 { grid-column: span 1; }
+  .fm-stats, .fm-compare { grid-template-columns: 1fr; }
   .bento, .track, .dl-slab { grid-template-columns: 1fr; }
   .stage-shell { grid-template-columns: 1fr; }
   .stage-side { display: none; }
@@ -1422,7 +1470,7 @@ footer {
     <nav class="nav-links">
       <a href="#preview">交互预览</a>
       <a href="#reel">实战场景</a>
-      <a href="#features">核心优势</a>
+      <a href="#flash-mount">闪挂技术</a>
       <a href="#architecture">五层架构</a>
       <a href="#wizard">6 步向导</a>
       <a href="#support">支持与交流</a>
@@ -1958,23 +2006,59 @@ footer {
         <p>直接复用已登录的 lark-cli 枚举知识空间，粘贴链接自动识别类型，自由排序并按角色授权读取。</p>
       </div>
     </div>
+  </div>
+</section>
 
-    <div class="bcard span-3 spot">
-      <div class="doc-split">
-        <div>
-          <div class="bcard-ico">◧</div>
-          <div class="why-idx" style="margin-bottom:6px;">FLASH MOUNT · 闪挂技术 · 省 TOKEN</div>
-          <h3>闪挂技术 · 在线文档临时挂载，该直出直出，该切片切片</h3>
-          <p>读取飞书文档、电子表格或多维表时，先按篇幅与密度自动分流：需要通读的中短文档 <strong>1 轮直出</strong>（不拆页多烧往返 Token）；超长文档与宽表先<strong>闪挂到仓外只读临时区</strong>并脱敏建索引，只把大纲、预览或本地 FTS5 命中的相关行送进模型上下文。</p>
-          <div class="doc-foot">6 轮实测全过 · 中短文档直出省 ~46% · 长文档/宽表精准查省 70%～94% · 追问 ~2 ms / 0 远端重拉</div>
-        </div>
-        <div class="doc-steps">
-          <div class="doc-step"><b>中短正文</b><span>≤ 12,000 字 / 估算 ≤ 9,000 token / 非密集表：<strong>1 轮完整直出</strong>，省去翻页开销</span></div>
-          <div class="doc-step"><b>超长与大表</b><span>自动转 Markdown / CSV / JSONL 落盘，传关键词返回<strong>命中片段与 1-based 行号</strong></span></div>
-          <div class="doc-step"><b>安全与回收</b><span>落盘前逐格脱敏、只读隔离（不进代码仓）；<strong>权限撤销即删</strong>，默认 30 分钟 TTL 自动清理</span></div>
-        </div>
+<!-- Standalone Flash Mount Spotlight -->
+<section class="wrap blk" id="flash-mount">
+  <div class="sec-head reveal">
+    <div class="sec-kicker">FLASH MOUNT · 闪挂技术</div>
+    <h2>在线文档临时闪挂，省 Token 也不丢细节</h2>
+    <p>读取飞书文档、电子表格与多维表时按篇幅和密度自动分流：需要通读的中短文档 <strong>1 轮直出</strong>；超长文档与宽表先<strong>脱敏挂载到仓外只读临时区</strong>，只把大纲、预览或命中的相关行送进模型上下文。</p>
+  </div>
+
+  <div class="fm-stats reveal">
+    <div class="fm-stat">
+      <div class="fm-num">~46%</div>
+      <div class="fm-lbl">中短文档（~9k 字）<strong>1 轮完整直出</strong>，对比拆页通读省下近一半累计往返 Token</div>
+    </div>
+    <div class="fm-stat">
+      <div class="fm-num">70%–94%</div>
+      <div class="fm-lbl">长文档、宽电子表格与多维表精准查行 / 查段实测节省比例</div>
+    </div>
+    <div class="fm-stat">
+      <div class="fm-num dark">~2 ms</div>
+      <div class="fm-lbl">同文档后续追问直走本地 <strong>SQLite FTS5</strong>，<strong>0 次远端 API 重拉</strong></div>
+    </div>
+  </div>
+
+  <div class="fm-compare reveal">
+    <div class="fm-panel">
+      <span class="fm-badge">BEFORE · 传统读取</span>
+      <h3>整篇直塞上下文，既贵又容易脏</h3>
+      <p>每次读文档或追问都把原文完整拉回并灌进对话窗口：</p>
+      <div class="fm-list">
+        <div class="fm-item"><b>01</b><span>几十页 PRD 或上千行表格瞬间吃光上下文配额，真正要看的往往只有几行。</span></div>
+        <div class="fm-item"><b>02</b><span>连续追问反复拉取远端 API，既慢又容易撞限流。</span></div>
+        <div class="fm-item"><b>03</b><span>原始 JSON 堆在本地无脱敏、无过期清理，还容易误进代码仓。</span></div>
       </div>
     </div>
+
+    <div class="fm-panel pro">
+      <span class="fm-badge">AFTER · 闪挂技术三步闭环</span>
+      <h3>该直出直出，该切片切片，用完即回收</h3>
+      <p>统一经 <code>lark_document</code> 内部调度，不暴露宿主机缓存路径，多引擎行为一致：</p>
+      <div class="fm-list">
+        <div class="fm-item"><b>01</b><span><strong>多因子智能分流</strong>：≤ 12,000 字、估算 ≤ 9,000 token、≤ 350 行且非密集表格 → 1 轮直出正文，同时提前建好 FTS5 索引供追问秒查。</span></div>
+        <div class="fm-item"><b>02</b><span><strong>脱敏闪挂 + 精准切片</strong>：超长文档转 Markdown、电子表格导裸 CSV、多维表导规范 JSONL；逐格脱敏不破列格式，检索返命中段落与 1-based 行号。</span></div>
+        <div class="fm-item"><b>03</b><span><strong>诚实标记 + 安全回收</strong>：真实统计未展开画板 / 评论（绝不编造）；Wiki / 表格轻量校验版本，<strong>权限撤销即删缓存</strong>，默认 30 分钟 TTL 自动清理。</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fm-foot reveal">
+    <span>支持范围：/docx/ · /wiki/ · /sheets/ (CSV) · /base/ (JSONL) · 画板标签无损保留</span>
+    <span>实测口径：Windows 6 轮实验全绿（macOS 运行时实测持续补齐）</span>
   </div>
 </section>
 
@@ -3034,6 +3118,7 @@ footer {
     { label: '跳转到 交互预览 · 6 步向导', k: 'TAB', run: () => { switchPane('wiz'); location.hash = '#preview'; } },
     { label: '跳转到 交互预览 · Lark 知识库编排', k: 'TAB', run: () => { switchPane('kb'); location.hash = '#preview'; } },
     { label: '跳转到 实战场景 · 一天工作节奏', k: 'DAY', run: () => { location.hash = '#reel'; } },
+    { label: '跳转到 闪挂技术（在线文档临时挂载）', k: 'NEW', run: () => { location.hash = '#flash-mount'; } },
     { label: '跳转到 五层工程架构蓝图', k: 'GO', run: () => { location.hash = '#architecture'; } },
     { label: '跳转到 核心架构', k: 'GO', run: () => { location.hash = '#features'; } },
     { label: '跳转到 支付宝打赏支持', k: 'GO', run: () => { location.hash = '#support'; } },
