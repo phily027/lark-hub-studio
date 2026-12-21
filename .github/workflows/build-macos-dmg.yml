@@ -205,7 +205,7 @@ jobs:
               mac_root = pathlib.Path(td) / "闪挂 测试 目录"
               mac_root.mkdir(parents=True)
 
-              long_lines = ["# macOS 闪挂实测"] + [f"段落 {i}：验证 POSIX 0o400 只读、fcntl 锁、中文空格路径 URI 与 FTS5。" for i in range(1, 240)]
+              long_lines = ["# macOS 闪挂实测"] + [f"段落 {i}：验证 POSIX 0o400 只读、fcntl 锁、中文空格路径 URI 与 FTS5。" for i in range(1, 180)]
               long_lines.append("## 针点\nMAC_NEEDLE_OK 需要精确召回行号。")
               long_lines.append("<whiteboard token=\"AbCd1234EfGh\" type=\"diagram\"></whiteboard>")
               long_lines.append("api_key=sk-1234567890abcdefghijklmnop")
@@ -291,7 +291,20 @@ jobs:
                       f.result()
               assert not st_errs, st_errs
 
-              # 6) Verify disk_gc deletes all expired 0o400 entries with 0 errors
+              # 6) Verify real lark-cli 1.0.101 CSV flag (--include-row-prefix=false) & empty-grid trim on macOS
+              seen_argv = []
+              def _sh_handler(p, a, **k):
+                  seen_argv.append(a)
+                  if a[:2] == ["sheets", "+workbook-info"]:
+                      return {"ok": True, "data": {"revision": 1, "sheets": [{"sheet_id": "d91d22", "sheet_name": "Sheet1", "row_count": 200, "column_count": 20}]}}
+                  return {"ok": True, "data": {"annotated_csv": " id,title,note,,,,,,,,,,,,,,,,,\n 1,Alpha,MAC_CSV_OK,,,,,,,,,,,,,,,,,\n ,,,,,,,,,,,,,,,,,,,\n ,,,,,,,,,,,,,,,,,,,", "actual_range": "A1:T4", "warning_message": "①定位行号：[row=N] 前缀", "has_more": False}}
+              scli = _MacFakeCLI(_sh_handler)
+              rs = doc_scratch.read_document(scli, "macp", {"url": "https://x.larksuite.com/sheets/macSht1", "mode": "read"}, root=mac_root)
+              assert "--include-row-prefix=false" in seen_argv[1], seen_argv[1]
+              assert rs["selected_table"]["headers"] == ["id", "title", "note"] and rs["total_lines"] == 2 and ",,,," not in rs["content"], rs
+              assert "[row=N]" not in rs["unexpanded_elements"]["summary"], rs
+
+              # 7) Verify disk_gc deletes all expired 0o400 entries with 0 errors
               rep_end = disk_gc.run_gc(mac_root, apply=True, now=datetime.fromtimestamp(clock_t + 5000, tz=timezone.utc), write_health=False)
               assert rep_end["errors"] == [], rep_end
               assert not [p for p in scratch.iterdir() if p.is_dir()], "leftover doc-scratch dirs after GC"
