@@ -48,11 +48,13 @@ jobs:
           echo "Extracted bundle at: ${SRC_DIR}"
           ls -la "${SRC_DIR}"
 
-      - name: Install psycopg2-binary & verify every hub/* module imports cleanly on macOS
+      - name: Install psycopg2-binary & pywebview, verify every hub/* module imports cleanly on macOS
         run: |
-          python3 -m pip install --quiet psycopg2-binary
+          python3 -m pip install --quiet psycopg2-binary pywebview
           python3 -X utf8 - <<'PY'
           import importlib, os, pathlib, sys
+          import webview
+          print("PASS: pywebview imported cleanly on macOS:", getattr(webview, "__version__", "installed"))
           src = pathlib.Path(os.environ["SRC_DIR"]).resolve()
           hub_core = src / "hub-core"
           sys.path.insert(0, str(hub_core))
@@ -342,6 +344,10 @@ jobs:
 
           if ! "${VENV_DIR}/bin/python" -c "import psycopg2" 2>/dev/null; then
             "${VENV_DIR}/bin/pip" install --quiet psycopg2-binary >>"${LOG_FILE}" 2>&1 || true
+          fi
+
+          if ! "${VENV_DIR}/bin/python" -c "import webview" 2>/dev/null; then
+            "${VENV_DIR}/bin/pip" install --quiet pywebview >>"${LOG_FILE}" 2>&1 || true
           fi
 
           if [[ $# -eq 0 && ! -f "${HUB_ROOT}/runtime/secrets/database.json" ]]; then
