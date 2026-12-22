@@ -310,6 +310,33 @@ jobs:
               assert not [p for p in scratch.iterdir() if p.is_dir()], "leftover doc-scratch dirs after GC"
               print("PASS POSIX Flash Mount (0o700/0o400, Chinese+space SQLite URI, fcntl concurrency, symlink block, disk_gc)!")
 
+          # 4c. Verify v1.5.5 spawn_worker(publish=...) POSIX pipe gate + Runner hot-reload watcher
+          from hub.runner import _RunnerOptionsWatcher
+          with tempfile.TemporaryDirectory() as td:
+              troot = pathlib.Path(td)
+              marker = troot / "child-ran"
+              pub_calls = []
+              def _pub(pid):
+                  pub_calls.append(pid)
+                  assert not marker.exists(), "child executed before publish() committed!"
+              pw = windows_worker.spawn_worker(
+                  {"allowed_worker_roots": [str(troot)], "worker": {}, "root": str(troot)},
+                  ["/bin/sh", "-c", "echo GATE_OK; echo ran > child-ran"],
+                  troot,
+                  purpose="native",
+                  contain=True,
+                  publish=_pub,
+              )
+              pout, perr = pw.communicate(timeout=10)
+              assert pw.returncode == 0 and pout.strip() == "GATE_OK" and marker.exists() and len(pub_calls) == 1, (pw.returncode, pout, perr, pub_calls)
+
+              cfg_p = troot / "config.json"
+              cfg_p.write_text(json.dumps({"runner": {"claude_workers": 4, "readonly_workers": 1, "max_workers": 6}}), encoding="utf-8")
+              rw = _RunnerOptionsWatcher(cfg_p, {"claude_workers": 4, "readonly_workers": 1, "max_workers": 6})
+              cfg_p.write_text(json.dumps({"runner": {"claude_workers": 7, "readonly_workers": 1, "max_workers": 9}}), encoding="utf-8")
+              assert rw.refresh() and rw.options["claude_workers"] == 7
+              print("PASS POSIX spawn_worker(publish=...) gate + _RunnerOptionsWatcher hot-reload!")
+
           # 5. Live Lark Hub Studio loopback HTTP server + End-to-End macOS Fresh Wizard Deploy (passwordless Homebrew PG16)
           import server, wizard
           with tempfile.TemporaryDirectory() as td:
