@@ -430,7 +430,18 @@ jobs:
                       assert resp.status == 200, f"{path} -> {resp.status}"
                       body = json.loads(resp.read().decode("utf-8"))
                       assert isinstance(body, dict)
-              print(f"PASS Lark Hub Studio live loopback server on port {port}!")
+            # Ensure we have urllib.error imported when verifying 400 response
+              import urllib.error
+              try:
+                  req_bad = urllib.request.Request(
+                      f"http://127.0.0.1:{port}/api/worker/detail?id=bad;id",
+                      headers={"X-Hub-Studio-Token": state.token},
+                  )
+                  urllib.request.urlopen(req_bad, timeout=10)
+                  raise AssertionError("expected 400 for invalid worker id")
+              except urllib.error.HTTPError as he:
+                  assert he.code == 400, f"expected 400, got {he.code}"
+              print(f"PASS Lark Hub Studio live loopback server + worker/detail validation on port {port}!")
           finally:
               srv.shutdown()
           PY
@@ -484,22 +495,34 @@ jobs:
           cat > "${APP_BUNDLE}/Contents/MacOS/LarkHubStudio" <<'LAUNCHER'
           #!/usr/bin/env bash
           set -euo pipefail
+
+          # Pure-Bash nvm resolver (never triggers /usr/bin/python3 Xcode CLT dialog)
           NVM_BIN=""
-          if [[ -d "${HOME}/.nvm/versions/node" ]] && command -v python3 >/dev/null 2>&1; then
-            NVM_BIN="$(python3 -c '
-          import pathlib, re
-          base = pathlib.Path.home() / ".nvm/versions/node"
-          alias_f = pathlib.Path.home() / ".nvm/alias/default"
-          major = alias_f.read_text(encoding="utf-8").strip().lstrip("v").split(".", 1)[0] if alias_f.is_file() else ""
-          cands = sorted([p for p in base.iterdir() if p.is_dir() and (p / "bin").is_dir()], key=lambda p: tuple(int(x) for x in re.findall(r"\d+", p.name)), reverse=True)
-          hit = next((p for p in cands if major.isdigit() and p.name.lstrip("v").split(".", 1)[0] == major), cands[0] if cands else None)
-          print(hit / "bin" if hit else "")
-          ' 2>/dev/null || true)"
+          if [[ -d "${HOME}/.nvm/versions/node" ]]; then
+            ALIAS=""
+            [[ -f "${HOME}/.nvm/alias/default" ]] && ALIAS="$(tr -d '[:space:]' < "${HOME}/.nvm/alias/default" | sed 's/^v//' | cut -d. -f1)"
+            BEST_KEY=""
+            for dir in "${HOME}/.nvm/versions/node"/v*; do
+              [[ -d "${dir}/bin" ]] || continue
+              name="${dir##*/}"
+              if [[ "${name}" =~ ^v([0-9]+)\.([0-9]+)\.([0-9]+)$ ]]; then
+                maj="${BASH_REMATCH[1]}"; min="${BASH_REMATCH[2]}"; pat="${BASH_REMATCH[3]}"
+                if [[ "${ALIAS}" =~ ^[0-9]+$ && "${maj}" != "${ALIAS}" ]]; then
+                  continue
+                fi
+                printf -v pad "%05d.%05d.%05d" "${maj}" "${min}" "${pat}"
+                if [[ -z "${BEST_KEY}" || "${pad}" > "${BEST_KEY}" ]]; then
+                  BEST_KEY="${pad}"
+                  NVM_BIN="${dir}/bin"
+                fi
+              fi
+            done
           fi
           export PATH="${HOME}/.local/bin:${NVM_BIN:+${NVM_BIN}:}/opt/homebrew/bin:/opt/homebrew/opt/postgresql@16/bin:/opt/homebrew/opt/node@22/bin:/usr/local/bin:/usr/local/opt/postgresql@16/bin:/usr/local/opt/node@22/bin:/usr/bin:/bin:/usr/sbin:/sbin:${PATH}"
           export AGY_CLI_DISABLE_AUTO_UPDATE="true"
           export LARKSUITE_CLI_NO_UPDATE_NOTIFIER="1"
           export LARKSUITE_CLI_NO_SKILLS_NOTIFIER="1"
+          export HOMEBREW_NO_AUTO_UPDATE="1"
 
           APP_DIR="$(cd "$(dirname "$0")/../Resources/app" && pwd)"
           APP_SUPPORT="${HOME}/Library/Application Support/LarkHubStudio"
@@ -509,12 +532,15 @@ jobs:
           LOG_FILE="${APP_SUPPORT}/logs/launcher.log"
 
           PY_BIN=""
-          for cand in /opt/homebrew/bin/python3.12 /opt/homebrew/bin/python3.13 /opt/homebrew/bin/python3.11 /opt/homebrew/bin/python3 /usr/local/bin/python3.12 /usr/local/bin/python3.13 /usr/local/bin/python3.11 /usr/local/bin/python3 python3.12 python3.13 python3.11 python3; do
-            if command -v "$cand" >/dev/null 2>&1; then
-              if "$cand" -c 'import sys; raise SystemExit(0 if sys.version_info >= (3, 11) else 1)' 2>/dev/null; then
-                PY_BIN="$(command -v "$cand")"
-                break
-              fi
+          for cand in /opt/homebrew/bin/python3.12 /opt/homebrew/bin/python3.13 /opt/homebrew/bin/python3.11 /usr/local/bin/python3.12 /usr/local/bin/python3.13 /usr/local/bin/python3.11 python3.12 python3.13 python3.11 python3; do
+            resolved="$(command -v "$cand" 2>/dev/null || true)"
+            [[ -n "$resolved" ]] || continue
+            if [[ "$resolved" == "/usr/bin/python3" ]] && ! xcode-select -p >/dev/null 2>&1; then
+              continue
+            fi
+            if "$resolved" -c 'import sys; raise SystemExit(0 if sys.version_info >= (3, 11) else 1)' 2>/dev/null; then
+              PY_BIN="$resolved"
+              break
             fi
           done
 
@@ -540,18 +566,26 @@ jobs:
             "${VENV_DIR}/bin/pip" install --quiet --prefer-binary pywebview >>"${LOG_FILE}" 2>&1 || true
           fi
 
-          if [[ $# -eq 0 && ! -f "${HUB_ROOT}/runtime/secrets/database.json" ]]; then
+          ARGS=()
+          for arg in "$@"; do
+            [[ "$arg" == -psn_* ]] && continue
+            ARGS+=("$arg")
+          done
+
+          if [[ ${#ARGS[@]} -eq 0 && ! -f "${HUB_ROOT}/runtime/secrets/database.json" ]]; then
             exec "${VENV_DIR}/bin/python" -X utf8 "${APP_DIR}/macos/launch_macos.py" --wizard
           fi
 
-          exec "${VENV_DIR}/bin/python" -X utf8 "${APP_DIR}/macos/launch_macos.py" "$@"
+          exec "${VENV_DIR}/bin/python" -X utf8 "${APP_DIR}/macos/launch_macos.py" "${ARGS[@]}"
           LAUNCHER
           chmod +x "${APP_BUNDLE}/Contents/MacOS/LarkHubStudio"
           chmod +x "${APP_BUNDLE}/Contents/Resources/app/macos/install-macos.sh"
           chmod +x "${APP_BUNDLE}/Contents/Resources/app/Install Lark Hub Studio.command"
 
-          # Ad-hoc sign bundle so Apple Silicon Gatekeeper handles local execution cleanly
+          # Clear extended attributes & ad-hoc sign bundle cleanly for Apple Silicon
+          xattr -cr "${APP_BUNDLE}" 2>/dev/null || true
           codesign --force --deep --sign - "${APP_BUNDLE}"
+          codesign --verify --deep --strict "${APP_BUNDLE}"
 
           # Add standard macOS drag-to-Applications symlink + docs + fallback terminal installer
           ln -s /Applications "${DMG_STAGE}/Applications"
