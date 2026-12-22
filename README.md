@@ -8,14 +8,14 @@
 
 独立于业务代码仓外的双平台本地 AI 研发控制面 · 免公网长连接 · 扫码即用
 
-[![Release](https://img.shields.io/badge/release-v1.5.7-ea580c?style=flat-square)](https://github.com/phily027/lark-hub-studio/releases/tag/v1.5.7)
+[![Release](https://img.shields.io/badge/release-v1.5.8-ea580c?style=flat-square)](https://github.com/phily027/lark-hub-studio/releases/tag/v1.5.8)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20%7C%20macOS%2013%2B-0f172a?style=flat-square)](https://phily027.github.io/lark-hub-studio/)
 [![Ledger](https://img.shields.io/badge/ledger-PostgreSQL%2016%20%2B%20SQLite%20FTS5-14b8a6?style=flat-square)](#架构全景)
 [![Security](https://img.shields.io/badge/secret%20scan-0%20LEAKS-16a34a?style=flat-square)](#核心能力)
 
 <br />
 
-[**🌐 官方网站**](https://phily027.github.io/lark-hub-studio/) &nbsp;·&nbsp; [**📦 下载 v1.5.7**](https://github.com/phily027/lark-hub-studio/releases/tag/v1.5.7) &nbsp;·&nbsp; [**⚡ 快速上手**](docs/QUICKSTART.md) &nbsp;·&nbsp; [**🤝 团队协同与知识库**](docs/TEAM-COLLAB.md) &nbsp;·&nbsp; [**💬 支持与交流**](#支持与交流)
+[**🌐 官方网站**](https://phily027.github.io/lark-hub-studio/) &nbsp;·&nbsp; [**📦 下载 v1.5.8**](https://github.com/phily027/lark-hub-studio/releases/tag/v1.5.8) &nbsp;·&nbsp; [**⚡ 快速上手**](docs/QUICKSTART.md) &nbsp;·&nbsp; [**🤝 团队协同与知识库**](docs/TEAM-COLLAB.md) &nbsp;·&nbsp; [**💬 支持与交流**](#支持与交流)
 
 </div>
 
@@ -55,20 +55,20 @@
 
 ## 架构全景
 
-![Lark Hub Studio v1.5.7 五层控制面架构全景](assets/architecture.svg)
+![Lark Hub Studio v1.5.8 五层控制面架构全景](assets/architecture.svg)
 
 <br />
 
 ---
 
-## 下载与校验（v1.5.7）
+## 下载与校验（v1.5.8）
 
 | 平台 | 安装包 | 大小 | SHA-256 |
 | :--- | :--- | :---: | :--- |
-| **Windows 10/11 (x64)** | [`LarkHubStudio-Setup-1.5.7.exe`](https://github.com/phily027/lark-hub-studio/releases/download/v1.5.7/LarkHubStudio-Setup-1.5.7.exe) | 18.74 MB | `580A6E7B60AD54472951DC48567CC667F461FA687F2D1F6D0195031B2A6B2A4F` |
-| **macOS 13+ (DMG)** | [`LarkHubStudio-macOS-1.5.7.dmg`](https://github.com/phily027/lark-hub-studio/releases/download/v1.5.7/LarkHubStudio-macOS-1.5.7.dmg) | 3.57 MB | `9F30ED28676104F8243A529A1717ED25B4C985B723D6967514ABA15ACB4DECFF` |
-| **macOS 离线包** | [`LarkHubStudio-macOS-1.5.7.tar.gz`](https://github.com/phily027/lark-hub-studio/releases/download/v1.5.7/LarkHubStudio-macOS-1.5.7.tar.gz) | 996 KB | `7F3913D47BB589AE3C166335BE79E56A8588B696A5135A64176C2B2876F1ED38` |
-| **macOS 一键脚本** | [`install-macos.sh`](https://github.com/phily027/lark-hub-studio/releases/download/v1.5.7/install-macos.sh) | 9.5 KB | `072AE3567C4C94D117E2890A50BCC1BCDC95DE58EE7390CA7A06D85BD0C5FFAD` |
+| **Windows 10/11 (x64)** | [`LarkHubStudio-Setup-1.5.8.exe`](https://github.com/phily027/lark-hub-studio/releases/download/v1.5.8/LarkHubStudio-Setup-1.5.8.exe) | 18.74 MB | `04A5BC34EC00D48ABF7E515881B65F6C6F93F2FF10FC90E5A0096C16215AA461` |
+| **macOS 13+ (DMG)** | [`LarkHubStudio-macOS-1.5.8.dmg`](https://github.com/phily027/lark-hub-studio/releases/download/v1.5.8/LarkHubStudio-macOS-1.5.8.dmg) | 3.57 MB | `CB4D6AC8FCF8972AF6D3E800524A8F9BB4E74F77D52D59126F09DA63D9A9887C` |
+| **macOS 离线包** | [`LarkHubStudio-macOS-1.5.8.tar.gz`](https://github.com/phily027/lark-hub-studio/releases/download/v1.5.8/LarkHubStudio-macOS-1.5.8.tar.gz) | 997 KB | `A1D22D8A8F50436AB2F99B346F4A018FB682D2AB852151DBA078C954EB4547E9` |
+| **macOS 一键脚本** | [`install-macos.sh`](https://github.com/phily027/lark-hub-studio/releases/download/v1.5.8/install-macos.sh) | 9.5 KB | `0416C9423790CD3291851C6425C9C9AF519C1CB996D0DACBCCEA2DB1F0D8DB04` |
 
 > 每次发版均通过 GitHub Actions **`macos-latest`（Apple Silicon）** 真实 Homebrew PostgreSQL 16 全链路建表迁移、POSIX 闪挂实测（`0o700`/`0o400`、中文空格路径 SQLite URI、`fcntl` 并发、symlink 逃逸拦截、`disk_gc`）与 `.dmg` 校验。
 
@@ -80,14 +80,14 @@
 
 ### Windows
 
-1. 下载并双击安装 `LarkHubStudio-Setup-1.5.7.exe`（已内置 Python 3.12 与 PostgreSQL 驱动）。
+1. 下载并双击安装 `LarkHubStudio-Setup-1.5.8.exe`（已内置 Python 3.12 与 PostgreSQL 驱动）。
 2. 启动后跟着 **6 步可视化向导**扫码创建双 Bot、配置工作区根目录并启动 5 个后台服务。
 3. 在手机飞书 / Lark 收到测试卡片，即可开始派活。
 
 ### macOS（推荐一键安装，自动跳过隔离提示）
 
 ```bash
-curl -fsSL https://github.com/phily027/lark-hub-studio/releases/download/v1.5.7/install-macos.sh | bash
+curl -fsSL https://github.com/phily027/lark-hub-studio/releases/download/v1.5.8/install-macos.sh | bash
 ```
 
 若使用 `.dmg` 安装，请先拖进 `Applications`；首次打开遇 Gatekeeper 提示时执行：
@@ -120,6 +120,7 @@ xattr -dr com.apple.quarantine /Applications/LarkHubStudio.app && open /Applicat
 
 ## 最近更新
 
+- **v1.5.8** — Worker 独立页新增**状态筛选栏**（全部 / 运行中 / 排队中 / 已完成 / 失败/中断，含累计完成/失败汇总），清洗表格进展摘要中的原始 Markdown 符号并优化列宽不折行。
 - **v1.5.7** — 新增**手动应用内自更新**（平时零联网、不打扰；仅在点击「检测更新」时查询官方 Release，可选「立即下载并更新 / 暂不更新」，强制校验 SHA-256 后原地覆盖安装并自动重启）。
 - **v1.5.6** — 新增 4 项**默认关闭**的加固通用能力：启动清扫遗留 POSIX 进程组、指令 `ack_reaction_emoji` 表情回执开关、脱敏定时 Worker 进度汇报卡片与设置面板（跨平台免重启生效）、飞书交互审批卡片（单次使用/绑定负责人/过期锁控）。
 - **v1.5.5** — 修复便携版 `spawn_worker(publish=...)` 启动报错（Windows 在 `ResumeThread` 前落盘、POSIX 复用 `probe_process` 门禁），新增 Runner 配额 SHA-256 热更新、Worker 进展摘要与排队「优先处理」按钮，并修复 `<head>` `try:` 语法错误、抽屉状态串台与 `0 秒` 输出年龄显示 Bug。
