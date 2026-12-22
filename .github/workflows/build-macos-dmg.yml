@@ -350,6 +350,15 @@ jobs:
               assert progress_report.tick(None, acfg) == []
               print("PASS v1.5.6 opt-in approvals/progress_report (default OFF, POSIX flock, redaction)!")
 
+          # 4e. Verify v1.5.7 manual self-updater imports cleanly & verifies macOS bundle metadata
+          import updater
+          assert updater._detect_macos_target_app(pathlib.Path("/Applications/LarkHubStudio.app/Contents/Resources/app")) in (pathlib.Path("/Applications/LarkHubStudio.app"), pathlib.Path.home() / "Applications" / "LarkHubStudio.app")
+          with tempfile.TemporaryDirectory() as td:
+              up = updater.StudioUpdater("${{ steps.vars.outputs.ver }}", pathlib.Path(td), src)
+              assert up.get_status()["phase"] == "idle"
+              assert updater.parse_semver("v${{ steps.vars.outputs.ver }}") is not None
+              print("PASS v1.5.7 manual self-updater (idle default, semver, allowlist)!")
+
           # 5. Live Lark Hub Studio loopback HTTP server + End-to-End macOS Fresh Wizard Deploy (passwordless Homebrew PG16)
           import server, wizard
           with tempfile.TemporaryDirectory() as td:
