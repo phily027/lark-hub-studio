@@ -7,13 +7,22 @@ on:
         description: "Release tag (e.g. v1.1.0)"
         required: true
         type: string
+      runner:
+        description: "GitHub macOS runner pool"
+        required: false
+        default: "macos-15"
+        type: choice
+        options:
+          - macos-15
+          - macos-latest
+          - macos-15-intel
 
 permissions:
   contents: write
 
 jobs:
   verify-and-build-dmg:
-    runs-on: macos-latest
+    runs-on: ${{ inputs.runner || 'macos-15' }}
     timeout-minutes: 25
     env:
       GH_TOKEN: ${{ github.token }}
