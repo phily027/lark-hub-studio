@@ -1,4 +1,4 @@
-# Lark Hub Studio 快速上手指南（v1.5.6）
+# Lark Hub Studio 快速上手指南（v1.5.7）
 
 这份文档帮你从下载安装包到收到第一条飞书 / Lark 交互卡片，全程约 **3–5 分钟**。
 
@@ -11,13 +11,13 @@
 
 ## 一、Windows 10/11 安装（零依赖开箱即用）
 
-1. 下载最新安装包：[`LarkHubStudio-Setup-1.5.6.exe`](https://github.com/phily027/lark-hub-studio/releases/download/v1.5.6/LarkHubStudio-Setup-1.5.6.exe)
+1. 下载最新安装包：[`LarkHubStudio-Setup-1.5.7.exe`](https://github.com/phily027/lark-hub-studio/releases/download/v1.5.7/LarkHubStudio-Setup-1.5.7.exe)
    - 安装包已内置官方 `python-3.12.10-embed-amd64` 与 `psycopg2-binary 2.9.13`，使用纯 `ctypes` DPAPI 加密，不依赖本机 Python 版本，也不调用 `wscript.exe` / VBScript。
 2. 双击安装（普通用户权限即可），完成后双击桌面 **Lark Hub Studio** 快捷方式启动。
 3. 可选校验 SHA-256：
    ```powershell
-   Get-FileHash .\LarkHubStudio-Setup-1.5.6.exe -Algorithm SHA256
-   # 预期：BB4BC6450B5BC144A9E77D15967764FC2BAE97DBFDF0034D8AFC0E204760AA8C
+   Get-FileHash .\LarkHubStudio-Setup-1.5.7.exe -Algorithm SHA256
+   # 预期：580A6E7B60AD54472951DC48567CC667F461FA687F2D1F6D0195031B2A6B2A4F
    ```
 
 ---
@@ -26,7 +26,7 @@
 
 ### 方式 A：原生 `.dmg` 镜像（推荐）
 
-1. 下载 [`LarkHubStudio-macOS-1.5.6.dmg`](https://github.com/phily027/lark-hub-studio/releases/download/v1.5.6/LarkHubStudio-macOS-1.5.6.dmg)。
+1. 下载 [`LarkHubStudio-macOS-1.5.7.dmg`](https://github.com/phily027/lark-hub-studio/releases/download/v1.5.7/LarkHubStudio-macOS-1.5.7.dmg)。
 2. 双击打开 DMG，**先把 `LarkHubStudio` 拖进右侧 `Applications` 文件夹**（请勿直接在 DMG 镜像窗口内双击运行）。
 3. 首次打开若遇到 macOS Gatekeeper 提示「**Apple 无法验证“LarkHubStudio”是否包含可能危害 Mac 安全或泄露隐私的恶意软件**」（因开源版未购买 Apple Developer ID 公证证书），任选其一放行即可：
    - **一行终端命令（最快）**：
@@ -38,7 +38,7 @@
 ### 方式 B：终端一键安装（自动跳过隔离属性）
 
 ```bash
-curl -fsSL https://github.com/phily027/lark-hub-studio/releases/download/v1.5.6/install-macos.sh | bash
+curl -fsSL https://github.com/phily027/lark-hub-studio/releases/download/v1.5.7/install-macos.sh | bash
 ```
 
 > macOS 环境自动兼容 `nvm`（优先于 Homebrew 以避免旧版 `lark-cli` shim）、Homebrew 与 keg-only `postgresql@16` / `node@22` 路径。
