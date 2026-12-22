@@ -337,6 +337,19 @@ jobs:
               assert rw.refresh() and rw.options["claude_workers"] == 7
               print("PASS POSIX spawn_worker(publish=...) gate + _RunnerOptionsWatcher hot-reload!")
 
+          # 4d. Verify v1.5.6 opt-in modules default OFF + POSIX flock lock + redaction
+          from hub import approvals, progress_report, hub_mcp
+          assert "approval_request" in hub_mcp.SPECS and "approval_status" in hub_mcp.SPECS
+          with tempfile.TemporaryDirectory() as td:
+              acfg = {"root": td, "lark": {"command_profile": "cmd", "owner_ids": {"cmd": "ou_1"}, "profile_app_ids": {"cmd": "cli_1"}}}
+              assert approvals.create_request(acfg, None, title="t", kind="k", target="x", impact="i", summary="s")["error"] == "approval_disabled"
+              assert approvals.handle_card_action(acfg, None, {"type": "card.action.trigger"})["error"] == "approval_disabled"
+              with approvals._Lock(acfg):
+                  pass
+              assert "[REDACTED]" in progress_report._clean("api_key=sk-1234567890abcdefghij", 80)
+              assert progress_report.tick(None, acfg) == []
+              print("PASS v1.5.6 opt-in approvals/progress_report (default OFF, POSIX flock, redaction)!")
+
           # 5. Live Lark Hub Studio loopback HTTP server + End-to-End macOS Fresh Wizard Deploy (passwordless Homebrew PG16)
           import server, wizard
           with tempfile.TemporaryDirectory() as td:
