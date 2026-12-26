@@ -217,7 +217,7 @@ full.addEventListener('close',restorePreview);
 full.addEventListener('cancel',e=>{e.preventDefault();full.close();restorePreview()});
 $$('[data-demo]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.demo)));
 const modalTitles={verify:'校验安装包',architecture:'本机工作架构',coffee:'支持作者',help:'支持与交流',quick:'快捷跳转'};
-const shortcuts=[['产品预览','preview'],['工作流程','reel'],['核心能力','features'],['文档检索','flash-mount'],['系统架构','architecture'],['快速上手','wizard'],['常见问题','faq'],['下载桌面版','download'],['支持与交流','support']];
+const shortcuts=[['产品预览','preview'],['工作流程','reel'],['按钮卡片','decisions'],['核心能力','features'],['文档检索','flash-mount'],['系统架构','architecture'],['快速上手','wizard'],['常见问题','faq'],['下载桌面版','download'],['支持与交流','support']];
 function quickLinks(q=''){
   return shortcuts.filter(([label])=>label.includes(q.trim())).map(([label,id])=>
     `<a href="#${id}">${label}${icon('ArrowRight')}</a>`).join('')||'<p>没有匹配的栏目</p>';
@@ -245,7 +245,7 @@ $('#shortcut').addEventListener('click',()=>showModal('quick'));
 if(/Mac|iPhone|iPad/.test(navigator.platform))$('#shortcut kbd').textContent='⌘ K';
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&burger.getAttribute('aria-expanded')==='true'){menu(false);burger.focus()}
-  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!full.open){
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!full.open&&!$('#tour').open){
     e.preventDefault();
     if(popup.open)popup.close();else showModal('quick');
   }

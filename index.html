@@ -14,7 +14,9 @@
   <meta property="og:image" content="https://phily027.github.io/lark-hub-studio/assets/studio-preview.png">
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="showcase.css">
   <script defer src="studio.js"></script>
+  <script defer src="showcase.js"></script>
 </head>
 <body>
 <a class="skip" href="#content">跳到主要内容</a>
@@ -45,13 +47,16 @@
       </div>
     </div>
     <div class="intro wrap">
-      <a class="version" href="https://github.com/phily027/lark-hub-studio/releases/tag/v1.7.0" target="_blank" rel="noopener"><b>v1.7.0</b> 新增研发周报与自动验收 <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ChevronRight"/></svg></a>
+      <a class="version" href="#decisions"><b>v2.0.1 预览</b> 试试飞书按钮卡片 <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ChevronRight"/></svg></a>
       <h1 id="headline">把 <em>AI 研发团队</em><wbr>装进飞书</h1>
       <p>在飞书或 Lark 发一条消息，电脑上的 AI 助手分工开发、测试和审查。<br class="desktop">从任务进度到验收结果，都能在对话里查看。</p>
-      <div class="downloads">
+      <div class="downloads" aria-label="稳定版 v1.7.0 下载">
         <a class="btn orange" data-download="windows" href="https://github.com/phily027/lark-hub-studio/releases/download/v1.7.0/LarkHubStudio-Setup-1.7.0.exe"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Win"/></svg> 下载 Windows 版</a>
         <a class="btn white" data-download="mac" href="https://github.com/phily027/lark-hub-studio/releases/download/v1.7.0/LarkHubStudio-macOS-1.7.0.dmg"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Mac"/></svg> 下载 macOS 版</a>
       </div>
+      <button type="button" id="start-tour" class="watch-tour" aria-haspopup="dialog">
+        <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#CirclePlay"/></svg>观看产品演示<span>00:20</span>
+      </button>
     </div>
 
     <section id="preview" class="preview" aria-label="交互式产品预览">
@@ -80,7 +85,7 @@
         </div>
       </div>
     </section>
-    <div class="demo-note"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#CircleHelp"/></svg> 点击菜单切换视图，演示使用示例数据</div>
+    <div class="demo-note"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#CircleHelp"/></svg> 当前下载为 v1.7.0 稳定版，演示使用示例数据</div>
   </section>
 
   <section class="flow wrap section" id="reel">
@@ -105,6 +110,24 @@
       </div>
     </div>
   </section>
+
+  <section id="decisions" class="wrap decision-showcase" aria-labelledby="decision-heading">
+  <div class="decision-copy">
+    <div class="overline">v2.0.1 · 功能预览</div>
+    <h2 id="decision-heading">需要你拍板时，<br>点一下就好。</h2>
+    <p>在飞书里直接选方案、同意或要求修改。决定会写回原卡片，主脑接着处理，桌面端也能看到相同的结果。</p>
+    <div class="sample-switch" role="group" aria-label="选择卡片演示">
+      <button type="button" aria-pressed="true" data-example="choice">方案选择</button>
+      <button type="button" aria-pressed="false" data-example="review">变更确认</button>
+    </div>
+    <small>点击示例中的按钮试一试，操作仅在本页生效。</small>
+  </div>
+  <div class="card-spot">
+    <div class="spot-top"><img src="assets/lark.svg" width="24" height="20" alt="">飞书 · 指挥机器人 <span>交互示例</span></div>
+    <div id="card-slot"></div>
+    <div class="spot-end"><div id="caption" role="status"></div><button id="reset-card" class="text-btn" type="button" aria-label="重置卡片示例"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#RotateCcw"/></svg>重新体验</button></div>
+  </div>
+</section>
 
   <section class="feature-zone" id="features">
     <div class="wrap section">
@@ -179,7 +202,7 @@
     <div class="download-box">
       <div class="overline">稳定版 · v1.7.0</div>
       <h2><span>让 AI 团队</span>在你的电脑上开工</h2>
-      <div class="downloads">
+      <div class="downloads" aria-label="稳定版 v1.7.0 下载">
         <div><a class="btn orange" data-download="windows" href="https://github.com/phily027/lark-hub-studio/releases/download/v1.7.0/LarkHubStudio-Setup-1.7.0.exe"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Win"/></svg> 下载 Windows 版</a><small>Windows 10 / 11 · x64 · 18.93 MB</small></div>
         <div><a class="btn white" data-download="mac" href="https://github.com/phily027/lark-hub-studio/releases/download/v1.7.0/LarkHubStudio-macOS-1.7.0.dmg"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Mac"/></svg> 下载 macOS 版</a><small>macOS 13+ · Apple Silicon / Intel · 4.25 MB</small></div>
       </div>
@@ -197,6 +220,28 @@
   </div>
   <div class="footer-end"><span>© 2026 phily · Lark Hub Studio</span><span>独立开发的桌面工具，相关品牌归各自所有者。</span><button id="shortcut" class="text-btn">快捷跳转 <kbd>Ctrl K</kbd></button></div>
 </footer>
+
+<dialog class="tour" id="tour" aria-label="产品聚焦演示">
+  <div class="tour-inner">
+    <div class="tour-head">
+      <img src="assets/icon.png" alt="" width="24" height="24">Lark Hub Studio<span>v2.0.1 · 交互预览</span>
+      <button class="icon-btn" id="tour-close" type="button" aria-label="结束演示" autofocus><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#X"/></svg></button>
+    </div>
+    <div class="cinema">
+      <div id="film"></div>
+    </div>
+    <div class="tour-summary">
+      <div id="frame-number"></div>
+      <div aria-live="polite"><h2 id="scene-title"></h2><p id="scene-copy"></p></div>
+    </div>
+    <div class="tour-controls">
+      <button type="button" id="pause-tour" class="icon-btn" aria-label="暂停演示"></button>
+      <div id="sequence" aria-label="演示场景"></div>
+      <button type="button" id="tour-back" class="icon-btn" aria-label="上一幕"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ChevronLeft"/></svg></button>
+      <button type="button" id="tour-next" class="icon-btn" aria-label="下一幕"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ChevronRight"/></svg></button>
+    </div>
+  </div>
+</dialog>
 
 <dialog class="popup" id="popup" aria-labelledby="pop-title">
   <div class="pop-heading"><h2 id="pop-title"></h2><button type="button" class="icon-btn" aria-label="关闭" data-close><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#X"/></svg></button></div>
