@@ -216,8 +216,68 @@ function restorePreview(){
 full.addEventListener('close',restorePreview);
 full.addEventListener('cancel',e=>{e.preventDefault();full.close();restorePreview()});
 $$('[data-demo]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.demo)));
+// Copy directly from the preview while the click still has clipboard access.
+const install = $('#ai-install');
+const installTitle = $('#install-title'), installIntro = $('#install-intro');
+const promptLabel = $('#prompt-label'), promptStatus = $('#prompt-status');
+const heroCopy = $('#copy-install'), promptCopy = $('#copy-prompt');
+const languages = $$('[data-language]', install);
+const promptLabels = {
+  'zh-CN': {
+    title: installTitle.textContent, intro: installIntro.textContent,
+    preview: promptLabel.textContent, copy: promptCopy.textContent.trim(),
+    done: '已复制，粘贴给 AI', manual: '请手动复制下方已选中的提示词。'
+  },
+  en: {
+    title: 'Install with AI',
+    intro: 'Paste the prompt into an AI assistant on your PC. It can guide you through setup and verification. You handle sign-in, approvals and restarts.',
+    preview: 'Preview', copy: 'Copy install prompt',
+    done: 'Copied. Paste into your AI assistant.', manual: 'Copy the selected prompt below manually.'
+  }
+};
+function setPromptLanguage(lang) {
+  const labels = promptLabels[lang];
+  install.lang = lang;
+  languages.forEach(button => {
+    const selected = button.dataset.language === lang;
+    button.setAttribute('aria-pressed', String(selected));
+    here('prompt-' + button.dataset.language).hidden = !selected;
+  });
+  installTitle.textContent = labels.title;
+  installIntro.textContent = labels.intro;
+  promptLabel.textContent = labels.preview;
+  promptCopy.innerHTML = icon('Copy') + labels.copy;
+  promptStatus.textContent = '';
+}
+languages.forEach(button => button.addEventListener('click', () => setPromptLanguage(button.dataset.language)));
+async function copyPrompt(hero) {
+  if (hero) setPromptLanguage('zh-CN');
+  const labels = promptLabels[install.lang];
+  const field = here('prompt-' + install.lang);
+  try {
+    await navigator.clipboard.writeText(field.value);
+    if (hero) {
+      heroCopy.innerHTML = icon('Check') + labels.done;
+      clearTimeout(heroCopy.timer);
+      heroCopy.timer = setTimeout(() => heroCopy.innerHTML = icon('Copy') + labels.copy, 3200);
+    } else if (!field.hidden) {
+      promptStatus.textContent = labels.done;
+    }
+  } catch {
+    if (field.hidden) return;
+    if (hero) heroCopy.innerHTML = icon('Copy') + labels.copy;
+    promptStatus.textContent = labels.manual;
+    field.focus({preventScroll:true});
+    field.select();
+    field.scrollTop = 0;
+    field.scrollIntoView({block:'center',behavior:'instant'});
+  }
+}
+heroCopy.addEventListener('click', () => copyPrompt(true));
+promptCopy.addEventListener('click', () => copyPrompt(false));
+
 const modalTitles={verify:'校验安装包',architecture:'本机工作架构',coffee:'支持作者',help:'支持与交流',quick:'快捷跳转'};
-const shortcuts=[['产品预览','preview'],['工作流程','reel'],['按钮卡片','decisions'],['核心能力','features'],['文档检索','flash-mount'],['系统架构','architecture'],['快速上手','wizard'],['常见问题','faq'],['下载桌面版','download'],['支持与交流','support']];
+const shortcuts=[['产品预览','preview'],['工作流程','reel'],['按钮卡片','decisions'],['核心能力','features'],['文档检索','flash-mount'],['系统架构','architecture'],['快速上手','wizard'],['AI 安装提示词','ai-install'],['常见问题','faq'],['下载桌面版','download'],['支持与交流','support']];
 function quickLinks(q=''){
   return shortcuts.filter(([label])=>label.includes(q.trim())).map(([label,id])=>
     `<a href="#${id}">${label}${icon('ArrowRight')}</a>`).join('')||'<p>没有匹配的栏目</p>';

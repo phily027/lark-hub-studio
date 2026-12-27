@@ -1,6 +1,8 @@
 /* The motion layer is opt-in; all product interactions work with it disabled. */
 .watch-tour,.sample-switch,.spot-top,.spot-end,.option-row,.card-confirm,.tour-head,.tour-summary,.tour-controls,#sequence,.clip-label,.clip-answer,.crew>div,.receipt-list>div{display:flex;align-items:center}
-.watch-tour{margin:20px auto 0;gap:7px;font-size:14px;color:#393633;font-weight:600;border-radius:9px;padding:3px 8px 4px}
+.intro-tools{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:15px;flex-wrap:wrap}
+.watch-tour{min-height:38px;gap:7px;font-size:14px;color:#393633;font-weight:600;border-radius:9px;padding:3px 8px 4px}
+.watch-tour.copy-install .ico{font-size:18px}
 .watch-tour .ico{font-size:21px;color:#e45418;stroke-width:1.8}
 .watch-tour span{font-size:11px;letter-spacing:.035em;font-weight:500;color:#766055;border-left:1px solid #855b432b;padding-left:9px;line-height:1.25}
 .watch-tour:hover,.watch-tour:hover span{color:#c84509}
@@ -115,8 +117,12 @@
  .brief-text{font-size:14px;margin:18px 15px 18px auto;padding:12px}
  .clip-label{padding:14px 16px}
  .clip-answer{font-size:13px;padding:0 14px 18px}
- .watch-tour{font-size:13px;margin-top:15px}
+ .intro-tools{gap:4px;margin-top:12px}
+ .watch-tour{font-size:13px;padding-inline:5px}
  .intro+.preview{margin-top:29px}
+}
+@media(max-width:370px){
+ .watch-tour span{display:none}
 }
 @media(max-height:600px) and (orientation:landscape){
  .tour{width:96vw}
@@ -153,8 +159,9 @@
  .with-motion h1 em{animation:unfold .76s .12s cubic-bezier(.22,.65,.25,1) backwards}
  .with-motion .intro p{animation-delay:.13s}
  .with-motion .intro .downloads{animation-delay:.19s}
- .with-motion .intro .watch-tour{animation-delay:.24s}
- .with-motion .intro:not(:focus-within){opacity:var(--intro-alpha,1);translate:0 var(--lift,0)}
+ .with-motion .intro .intro-tools{animation-delay:.24s}
+ .with-motion .intro{translate:0 var(--lift,0)}
+ .with-motion .intro:not(:focus-within){opacity:var(--intro-alpha,1)}
  .with-motion .tile{animation:glide 6.8s ease-in-out infinite}
  .with-motion .tile.lark{animation-delay:-2.3s}
  .with-motion .tile.agy{animation-delay:-1.9s}
