@@ -6,13 +6,13 @@
 
 **在飞书里派任务，在电脑上跟进开发、测试和验收。**
 
-[官网与交互演示](https://phily027.github.io/lark-hub-studio/) · [Windows 2.0.1](https://github.com/phily027/lark-hub-studio/releases/download/v2.0.1/LarkHubStudio-Setup-2.0.1.exe) · [macOS 1.7.0](https://github.com/phily027/lark-hub-studio/releases/download/v1.7.0/LarkHubStudio-macOS-1.7.0.dmg) · [安装指南](docs/QUICKSTART.md)
+[官网与交互演示](https://phily027.github.io/lark-hub-studio/) · [Windows 2.0.2](https://github.com/phily027/lark-hub-studio/releases/download/v2.0.2/LarkHubStudio-Setup-2.0.2.exe) · [macOS 1.7.0](https://github.com/phily027/lark-hub-studio/releases/download/v1.7.0/LarkHubStudio-macOS-1.7.0.dmg) · [安装指南](docs/QUICKSTART.md)
 
 </div>
 
-![Windows 2.0.1 工作台，画面使用示例数据](assets/windows-201.png)
+![Windows 2.0.2 多模型账号池](assets/windows-202.png)
 
-*Windows 2.0.1 工作台。图中任务和用量为示例数据。*
+*Windows 2.0.2 工作台，截图取自隔离测试环境。*
 
 ## 从一条指令开始
 
@@ -30,18 +30,18 @@
 
 | 系统 | 安装文件 | 版本 |
 | --- | --- | --- |
-| Windows 10 / 11 x64 | [完整桌面安装包 · 31.31 MB](https://github.com/phily027/lark-hub-studio/releases/download/v2.0.1/LarkHubStudio-Setup-2.0.1.exe) | [v2.0.1](https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.1) |
+| Windows 10 / 11 x64 | [完整桌面安装包 · 41.36 MB](https://github.com/phily027/lark-hub-studio/releases/download/v2.0.2/LarkHubStudio-Setup-2.0.2.exe) | [v2.0.2](https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.2) |
 | macOS 13+ | [DMG · 4.25 MB](https://github.com/phily027/lark-hub-studio/releases/download/v1.7.0/LarkHubStudio-macOS-1.7.0.dmg) | [v1.7.0](https://github.com/phily027/lark-hub-studio/releases/tag/v1.7.0) |
 
-Windows 文件的 SHA-256 为 `04384bd71b9e0aaaf8212295b1bd9fd98500fa20c2e92691daa11bd360409ca6`。macOS 文件的 SHA-256 为 `a797f530f196df738b2679bdabd1e4dd2dfda4f8ec77f2dfce5052f563597ca7`。
+Windows 文件的 SHA-256 为 `05cd52c1ef85947dda74585f03fa7041278db88e49792db46f45072af982a0d0`。macOS 文件的 SHA-256 为 `a797f530f196df738b2679bdabd1e4dd2dfda4f8ec77f2dfce5052f563597ca7`。
 
 ## Windows 初次使用
 
-1. 安装后打开工作台。管理员确认后，向导会联网安装独立组件，包括 PostgreSQL 16、Python、Node.js、Git、PowerShell 7 和所需的命令行工具。
-2. 用同一飞书或 Lark 账号完成指挥与交付机器人的授权，分别登录 Codex 和 Claude。检查连接会使用少量模型额度。
+1. 打开桌面程序并按提示确认 Windows 权限。向导会准备 WSL 2、Ubuntu、Persona、WebView2 和本机数据库及工具。需要重启时，保存工作后再继续。
+2. 用同一飞书或 Lark 账号完成指挥与交付机器人的授权，登录主脑和需要的执行器。默认使用 AGY 和 Codex，主脑、隔离执行器与节点各自授权。检查连接会使用少量模型额度。
 3. 检查项目范围，确认后启用服务。先派一条只读任务，核对工作台和飞书中的回复。
 
-首次部署无需 WSL。已在使用 Persona 融合环境的电脑保留原入口。新机上的 Windows 工作台覆盖日常操作，Persona 宿主专属扩展仍需要原有环境。详见[新机安装与升级](docs/QUICKSTART.md)。
+首次使用需要 Windows x64、硬件虚拟化、管理员确认和网络连接。建议预留 20 GB。全新安装和既有融合环境使用同一个界面。已有旧版独立部署的电脑请保留原入口，详见[新机安装与升级](docs/QUICKSTART.md)。
 
 ## 数据与协作
 
@@ -49,7 +49,8 @@ Windows 文件的 SHA-256 为 `04384bd71b9e0aaaf8212295b1bd9fd98500fa20c2e92691d
 
 ## 版本与支持
 
-- [Windows 2.0.1 说明与校验文件](https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.1)
+- [Windows 2.0.2 说明与校验文件](https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.2)
+- [2.0.1 旧工作区与原版说明](https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.1)
 - [1.7.0 保留版及两种系统的历史安装包](https://github.com/phily027/lark-hub-studio/releases/tag/v1.7.0)
 - [使用建议、部署协助与支持作者](https://phily027.github.io/lark-hub-studio/#support)
 
