@@ -1,89 +1,56 @@
-# Lark Hub Studio 快速上手指南（v1.7.0）
+# 首次安装 Lark Hub Studio
 
-这份文档帮你从下载安装包到收到第一条飞书 / Lark 交互卡片，全程约 **3–5 分钟**。
+[Windows 2.0.1 下载](https://github.com/phily027/lark-hub-studio/releases/download/v2.0.1/LarkHubStudio-Setup-2.0.1.exe) · [macOS 1.7.0 下载](https://github.com/phily027/lark-hub-studio/releases/download/v1.7.0/LarkHubStudio-macOS-1.7.0.dmg) · [保留版与历史记录](https://github.com/phily027/lark-hub-studio/releases/tag/v1.7.0)
 
-> **前置准备**
-> - 一台常驻的 **Windows 10/11 (x64)** 或 **macOS 13+ (Apple Silicon / Intel)** 电脑
-> - 至少一个已登录的 AI CLI 账号（如 `agy`、`codex`、`claude` 或 `codebuddy`）
-> - 手机飞书 / Lark（向导支持 **RFC 8628 扫码自动创建双 Bot**，无需手工复制 App ID / Secret）
+## Windows 新电脑
 
----
+### 开始前
 
-## 一、Windows 10/11 安装（零依赖开箱即用）
+- 使用联网的 Windows 10 或 11 x64，完成 Windows 更新。若缺少 .NET Framework 4.8，安装器会提示你安装微软组件。后台组件的安装需要管理员确认。
+- 准备一个能创建或授权应用的飞书或 Lark 账号。组织若限制应用权限，请先联系管理员。
+- 准备 **Codex 和 Claude** 两个可用的模型账号。向导会分别进行简短的连接验证，可能产生少量用量。
+- 无需预先安装 WSL 或另建数据库。安装器会检查系统盘是否有至少 4 GB 可用空间。建议预留 6 GB 以上，项目文件另计。首次配置需要能连接软件源、模型服务和飞书开放平台。
 
-1. 下载最新安装包：[`LarkHubStudio-Setup-1.7.0.exe`](https://github.com/phily027/lark-hub-studio/releases/download/v1.7.0/LarkHubStudio-Setup-1.7.0.exe)
-   - 安装包已内置官方 `python-3.12.10-embed-amd64` 与 `psycopg2-binary 2.9.13`，使用纯 `ctypes` DPAPI 加密，不依赖本机 Python 版本，也不调用 `wscript.exe` / VBScript。
-2. 双击安装（普通用户权限即可），完成后双击桌面 **Lark Hub Studio** 快捷方式启动。
-3. 可选校验 SHA-256：
-   ```powershell
-   Get-FileHash .\LarkHubStudio-Setup-1.7.0.exe -Algorithm SHA256
-   # 预期：03D087D2DE81982B1DA47B7D05C6F38848DFF7B03AA5C3D2459ED4FDAA03AAF1
-   ```
+### 从安装到第一条指令
 
----
+1. 运行 **LarkHubStudio-Setup-2.0.1.exe**，完成桌面安装并打开 Lark Hub Studio。点击「开始或继续部署」，确认后台部署请求后，向导将下载和校验独立运行组件。桌面安装文件约 31.31 MB，不包含后续全部下载。
+2. 在本机浏览器选择 Lark 或飞书，检查项目路径，点 **准备环境**。向导会创建本机工作区、初始化 PostgreSQL 16 和注册后台组件。
+3. 按提示让同一位使用者授权两个不同的机器人。**指挥机器人** 接收你的任务，**交付机器人** 负责简报和交付通知。扫码或组织审批须由有权操作的人完成。
+4. 分别通过 Codex 与 Claude 官方页面登录。需要回填时，只在本次向导中填写对应授权结果。请勿转发本机安装链接、验证码或授权页面截图。
+5. 运行连接检查。核对机器人身份、模型可用性、允许访问的项目及授权范围后，再确认启用。启用会向本人发送连接说明。进入工作台后，可查看总览、任务、队列和收件箱。
+6. 在飞书私聊指挥机器人，发送「只读查看项目目录，列出三个主要模块，不修改任何文件」。打开工作台的任务页，找到这条任务，再查看队列中的工作包和飞书回复。
 
-## 二、macOS 13+ 安装（Apple Silicon / Intel）
+![Windows 新机向导第一步](../assets/setup-201.png)
 
-### 方式 A：原生 `.dmg` 镜像（推荐）
+### 如何判断已经能用了
 
-1. 下载 [`LarkHubStudio-macOS-1.7.0.dmg`](https://github.com/phily027/lark-hub-studio/releases/download/v1.7.0/LarkHubStudio-macOS-1.7.0.dmg)。
-2. 双击打开 DMG，**先把 `LarkHubStudio` 拖进右侧 `Applications` 文件夹**（请勿直接在 DMG 镜像窗口内双击运行）。
-3. 首次打开若遇到 macOS Gatekeeper 提示「**Apple 无法验证“LarkHubStudio”是否包含可能危害 Mac 安全或泄露隐私的恶意软件**」（因开源版未购买 Apple Developer ID 公证证书），任选其一放行即可：
-   - **一行终端命令（最快）**：
-     ```bash
-     xattr -dr com.apple.quarantine /Applications/LarkHubStudio.app && open /Applications/LarkHubStudio.app
-     ```
-   - **系统设置放行（macOS 15+）**：先双击弹框点「完成」→ 打开 **系统设置 → 隐私与安全性** → 滑到底部点 **「仍要打开」** → 输入登录密码确认。
+| 看到的状态 | 可以做什么 |
+| --- | --- |
+| 已安装桌面程序 | 打开向导，准备其余组件 |
+| 进入机器人授权页 | 本机环境已就绪，继续配置本人账号 |
+| 通过连接验证 | 检查工作范围，决定是否启用 |
+| 已启用并收到第一条回复 | 可以派发实际工作，查看任务进度和回执 |
 
-### 方式 B：终端一键安装（自动跳过隔离属性）
+应用重开后从同一个桌面入口继续。新机工作台的本机会话有效期为 12 小时。超时请从桌面重新打开，后台任务会继续执行。不要收藏带授权信息的地址。后台服务运行时，保持电脑联网且不休眠。
 
-```bash
-curl -fsSL https://github.com/phily027/lark-hub-studio/releases/download/v1.7.0/install-macos.sh | bash
-```
+## 已有 Windows 工作区
 
-> macOS 环境自动兼容 `nvm`（优先于 Homebrew 以避免旧版 `lark-cli` shim）、Homebrew 与 keg-only `postgresql@16` / `node@22` 路径。
+更新前先备份数据，关闭桌面窗口。不要删除服务或数据库。现有 Persona 融合环境继续使用原入口，依赖原有的 WebView2 和 WSL 环境。全新电脑使用内置的 Windows 工作台，安装器不会额外安装整套 Persona 宿主。
 
----
+如果检测到以前版本的本机部署，先用原管理入口核对任务和服务状态。看到多个实例、目录不一致或已有部署冲突时，请停止新建，保留原目录。重新运行桌面安装包可以修复程序文件，无法替代工作区备份。
 
-## 三、跟着 6 步向导完成初始化
+## 常见问题
 
-打开 **Hub Studio → 部署向导**，按顺序点完即可：
+**下载中断怎么办？** 恢复联网后从桌面程序继续。已完成并通过校验的依赖会复用。若提示文件校验失败，请重新从正式发布页下载并核对文件。
 
-| 步骤 | 做什么 | 关键说明 |
-| :--- | :--- | :--- |
-| **Step 1 · 环境体检** | 检测 / 一键补齐 PostgreSQL 16、Git、Node、Python 等 | 已达标项自动绿勾跳过；macOS 上 `gh` 优先走官方 SHA-256 预编译包直装 |
-| **Step 2 · 6 大 CLI 探测** | 探测 `agy`、`codex`、`claude`、`codebuddy`、`lark-cli`、`agent-browser` | 支持一键安装与版本检查；运行中自动跳过更新（`deferred_busy`） |
-| **Step 3 · 扫码建双 Bot** | 点击 **「扫码自动创建指挥 Bot」** 与 **「扫码自动创建日报 Bot」** | 遵循官方 RFC 8628 设备授权协议；凭据自动 DPAPI / Keychain 加密落盘 |
-| **Step 4 · 可选外部凭据 & 知识库** | 按需接入云效、Metabase、GCP Logs 或飞书云文档知识空间 | 也可跳过，后续在设置里随时补配 |
-| **Step 5 · 初始化 Hub & 迁移** | 填写代码仓库根目录（`allowed_worker_roots`），一键执行 PG16 建表迁移 | 若检测到已配置好的 Hub，默认进入**只读接管模式**，绝不覆盖现有数据 |
-| **Step 6 · 启动服务 & 发测试卡** | 注册并启动 5 个后台服务，发送第一张测试卡片验收 | Windows 注册 SCM 服务（仅提权一次 UAC）；macOS 注册用户级 LaunchAgents（无需 sudo） |
+**点完按钮没收到消息怎么办？** 先查看原卡和工作台的决定记录，核对原卡是否更新、主脑是否处理、回信是否到达。旧版本卡片或已处理的按钮不能再次改变决定。任务进度以任务页为准。
 
----
+**任务数和队列数为什么不同？** 一项任务可以拆成多个工作包，也可能在等你确认。任务页按任务计数，队列展示各个工作包。
 
-## 四、首次使用必做检查
+**为什么模型已登录仍无法完成验证？** 登录只确认身份，实际请求还要有可用额度和网络连接。按向导提示恢复后重试，不用重建机器人。
 
-1. **配置代码仓库白名单**：在 Studio **「设置 → 项目工作区与代码仓库目录」** 添加你允许 AI 访问的项目根目录（支持多仓）。
-2. **确认双 Bot 分工**：
-   - **指挥 Bot**（读写）：负责平时私聊/群 `@` 派活、中途插话、审批与 P0/P1 应用内加急。
-   - **日报 Bot**（只读）：负责定时早晚报与正式报告推送。
-   - 若日报 Bot 是独立应用且需要避开跨应用私聊限制（错误码 `99992361`），可在 `runtime/config.json` 的 `lark` 段配置专属私有群 `digest_chat_id`（`oc_xxx`）。
-3. **运行自检（Doctor）**：在向导第 6 步点「体检」，确认数据库连通、模型配置零漂移、5 个后台服务心跳鲜活（`<60s`）。
+**安装包如何核对？** 当前 Windows 安装包未附代码签名。请从本项目的正式发布页下载，按组织策略安装。在安装包目录运行 `Get-FileHash .\LarkHubStudio-Setup-2.0.1.exe -Algorithm SHA256`，结果应为 `04384bd71b9e0aaaf8212295b1bd9fd98500fa20c2e92691daa11bd360409ca6`。也可从[正式发布页](https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.1)核对。
 
----
+## macOS
 
-## 五、常见问题（FAQ）
-
-**Q：升级新版本会丢配置或任务吗？**  
-不会。Windows 原地覆盖安装、macOS 替换 `/Applications/LarkHubStudio.app` 均保留 `~/LarkAgentHub/runtime/` 与 PostgreSQL 16 数据。
-
-**Q：macOS 控制台打开提示未鉴权 / 数据空白怎么办？**  
-请升级到 **`v1.2.3`** 及以上版本（已修复 `launch_macos.py` URL `#token=` 片段传参问题）。
-
-**Q：为什么 macOS 隔离 `HOME` 下 `agy` / `lark-cli` 提示未登录？**  
-`v1.2.3` 已自动软链真实用户的 `~/Library/Keychains`、`~/.lark-cli`、`~/.mcp-auth` 与 `CLOUDSDK_CONFIG`，重启对应服务即可恢复。
-
-**Q：怎么安全升级 CLI？**  
-在 Studio「CLI 管理」点击升级，或依赖每日 04:00 定时任务；检测到正在执行的任务会自动 `deferred_busy` 跳过，绝不强杀在途 Worker。
-
-**Q：安装或接入团队内部系统遇到困难怎么办？**  
-核心代码永久开源免费，常规问题欢迎发邮件交流；时间紧也可以联系提供付费远程支持：`Anemophily@foxmail.com`。
+macOS 13 及以上仍使用 [v1.7.0 的 DMG](https://github.com/phily027/lark-hub-studio/releases/download/v1.7.0/LarkHubStudio-macOS-1.7.0.dmg)。将应用拖入「应用程序」后启动，按该版本的向导选择工具和项目。可查阅 [v1.7.0 原版指南](https://github.com/phily027/lark-hub-studio/blob/v1.7.0/docs/QUICKSTART.md)。如果系统或组织策略阻止安装，请先核对来源及管理策略。

@@ -47,12 +47,12 @@
       </div>
     </div>
     <div class="intro wrap">
-      <a class="version" href="#decisions"><b>v2.0.1 预览</b> 试试飞书按钮卡片 <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ChevronRight"/></svg></a>
+      <a class="version" href="#decisions"><b>Windows v2.0.1</b> 试试飞书按钮卡片 <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ChevronRight"/></svg></a>
       <h1 id="headline">把 <em>AI 研发团队</em><wbr>装进飞书</h1>
       <p>在飞书或 Lark 发一条消息，电脑上的 AI 助手分工开发、测试和审查。<br class="desktop">从任务进度到验收结果，都能在对话里查看。</p>
-      <div class="downloads" aria-label="稳定版 v1.7.0 下载">
-        <a class="btn orange" data-download="windows" href="https://github.com/phily027/lark-hub-studio/releases/download/v1.7.0/LarkHubStudio-Setup-1.7.0.exe"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Win"/></svg> 下载 Windows 版</a>
-        <a class="btn white" data-download="mac" href="https://github.com/phily027/lark-hub-studio/releases/download/v1.7.0/LarkHubStudio-macOS-1.7.0.dmg"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Mac"/></svg> 下载 macOS 版</a>
+      <div class="downloads" aria-label="Windows 2.0.1 与 macOS 1.7.0 下载">
+        <a class="btn orange" data-download="windows" href="https://github.com/phily027/lark-hub-studio/releases/download/v2.0.1/LarkHubStudio-Setup-2.0.1.exe"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Win"/></svg> 下载 Windows 版</a>
+        <a class="btn white" data-download="mac" href="https://github.com/phily027/lark-hub-studio/releases/download/v1.7.0/LarkHubStudio-macOS-1.7.0.dmg"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Mac"/></svg> macOS v1.7.0</a>
       </div>
       <button type="button" id="start-tour" class="watch-tour" aria-haspopup="dialog">
         <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#CirclePlay"/></svg>观看产品演示<span>00:20</span>
@@ -85,7 +85,7 @@
         </div>
       </div>
     </section>
-    <div class="demo-note"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#CircleHelp"/></svg> 当前下载为 v1.7.0 稳定版，演示使用示例数据</div>
+    <div class="demo-note"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#CircleHelp"/></svg> 演示使用示例数据，工作台按已接入的模型和服务显示</div>
   </section>
 
   <section class="flow wrap section" id="reel">
@@ -113,9 +113,9 @@
 
   <section id="decisions" class="wrap decision-showcase" aria-labelledby="decision-heading">
   <div class="decision-copy">
-    <div class="overline">v2.0.1 · 功能预览</div>
+    <div class="overline">Windows v2.0.1 · 决策卡</div>
     <h2 id="decision-heading">需要你拍板时，<br>点一下就好。</h2>
-    <p>在飞书里直接选方案、同意或要求修改。决定会写回原卡片，主脑接着处理，桌面端也能看到相同的结果。</p>
+    <p>选方案、同意、要求修改或拒绝，直接点飞书卡片。原卡会标明你的选择，工作台还能查看主脑是否已处理和回信。</p>
     <div class="sample-switch" role="group" aria-label="选择卡片演示">
       <button type="button" aria-pressed="true" data-example="choice">方案选择</button>
       <button type="button" aria-pressed="false" data-example="review">变更确认</button>
@@ -174,13 +174,13 @@
 
   <section class="wrap section start" id="wizard">
     <div class="section-head">
-      <div class="overline">快速上手</div>
-      <h2>从安装到第一条指令</h2>
+      <div class="overline">Windows · 首次使用</div>
+      <h2>从安装到第一条指令</h2><p>Windows 10 / 11 x64 · 系统盘可用空间至少 4 GB · 首次部署需联网和管理员确认，无需预装 WSL。</p>
     </div>
     <div class="steps">
-      <article><div><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Laptop"/></svg></div><h3>安装桌面应用</h3><p>运行部署向导，检查本机环境，安装需要的工具并登录模型账号。</p></article>
-      <article><div><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#QrCode"/></svg></div><h3>扫码连接飞书</h3><p>按向导创建指挥和日报机器人，分别负责接收任务与推送简报。</p></article>
-      <article><div><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#MessageCircle"/></svg></div><h3>发送第一条消息</h3><p>选择允许访问的项目，完成服务体检。先让指挥机器人总结项目结构。</p></article>
+      <article><div><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Laptop"/></svg></div><h3>安装桌面应用</h3><p>安装后打开工作台。确认系统提示，向导会下载并检查 Python、Git、Node.js 和 PostgreSQL 等组件。</p></article>
+      <article><div><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#QrCode"/></svg></div><h3>扫码连接飞书</h3><p>用同一账号授权指挥和交付两个机器人，再分别登录 Codex 与 Claude。</p></article>
+      <article><div><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#MessageCircle"/></svg></div><h3>发送第一条消息</h3><p>核对权限并启用服务。在飞书私聊指挥机器人，试试「只读总结这个项目的目录结构」。</p></article>
     </div>
     <div class="links">
       <a href="https://github.com/phily027/lark-hub-studio/blob/main/docs/QUICKSTART.md" class="btn white" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#BookOpen"/></svg> 查看安装指南 <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ArrowUpRight"/></svg></a>
@@ -189,10 +189,11 @@
     <div class="faq" id="faq">
       <h2>常见问题</h2>
       <div>
-        <details><summary>我需要准备哪些账号？ <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ChevronDown"/></svg></summary><p>准备一个飞书或 Lark 账号，以及至少一个可正常使用的 AI 命令行工具账号。机器人需要相应的应用创建和授权权限，部分组织还需管理员审批。模型订阅和用量由对应服务商管理。</p></details>
+        <details><summary>我需要准备哪些账号？ <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ChevronDown"/></svg></summary><p>Windows 2.0.1 的新机向导需要飞书或 Lark 账号，以及能完成实际请求的 Codex 和 Claude 账号。组织可能需要管理员批准应用权限。验证会使用少量模型额度。</p></details>
+        <details><summary>已有工作区和全新电脑分别怎么安装？ <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ChevronDown"/></svg></summary><p>全新 Windows 电脑使用本机部署向导，安装依赖后在浏览器继续配置。已有融合环境会保留原来的 Persona 入口。已有旧版工作区请先备份，再从原管理入口检查状态，避免重复部署。</p></details>
         <details><summary>需要云服务器或公网 IP 吗？ <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ChevronDown"/></svg></summary><p>不需要单独的云服务器。Hub 从本机连接飞书和模型服务，需要网络连接。离开电脑后想继续接收任务，请保持电脑开机、联网且不休眠。</p></details>
         <details><summary>项目代码和会话数据存在哪里？ <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ChevronDown"/></svg></summary><p>项目工作目录、任务账本和检索索引保存在本机。调用模型、飞书和已接入的外部服务时，会按任务需要传输相关内容。请按项目权限选择工作目录和可访问的知识库。</p></details>
-        <details><summary>怎样和同事共享知识库？ <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ChevronDown"/></svg></summary><p>团队共用已有的 Wiki 空间和多维表格，成员各自完成授权并接入同一空间。分享空间 ID 不会自动授予访问权限。<a href="https://github.com/phily027/lark-hub-studio/blob/main/docs/TEAM-COLLAB.md" target="_blank" rel="noopener">查看团队协同指南</a></p></details>
+        <details><summary>怎样和同事共享知识库？ <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ChevronDown"/></svg></summary><p>成员各自完成授权，选择有权访问的同一个 Wiki 空间。分享空间 ID 不会自动授予访问权限。<a href="https://github.com/phily027/lark-hub-studio/blob/main/docs/TEAM-COLLAB.md" target="_blank" rel="noopener">查看团队协同指南</a></p></details>
         <details><summary>如何确认下载的文件完整？ <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ChevronDown"/></svg></summary><p>在下载区打开「校验安装包」，复制对应系统的 SHA-256 值，和本机计算结果逐字比较。如果结果不一致，请停止安装，从版本发布页重新下载。</p></details>
       </div>
     </div>
@@ -200,13 +201,13 @@
 
   <section class="wrap" id="download">
     <div class="download-box">
-      <div class="overline">稳定版 · v1.7.0</div>
+      <div class="overline">桌面应用</div>
       <h2><span>让 AI 团队</span>在你的电脑上开工</h2>
-      <div class="downloads" aria-label="稳定版 v1.7.0 下载">
-        <div><a class="btn orange" data-download="windows" href="https://github.com/phily027/lark-hub-studio/releases/download/v1.7.0/LarkHubStudio-Setup-1.7.0.exe"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Win"/></svg> 下载 Windows 版</a><small>Windows 10 / 11 · x64 · 18.93 MB</small></div>
-        <div><a class="btn white" data-download="mac" href="https://github.com/phily027/lark-hub-studio/releases/download/v1.7.0/LarkHubStudio-macOS-1.7.0.dmg"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Mac"/></svg> 下载 macOS 版</a><small>macOS 13+ · Apple Silicon / Intel · 4.25 MB</small></div>
+      <div class="downloads" aria-label="Windows 2.0.1 与 macOS 1.7.0 下载">
+        <div><a class="btn orange" data-download="windows" href="https://github.com/phily027/lark-hub-studio/releases/download/v2.0.1/LarkHubStudio-Setup-2.0.1.exe"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Win"/></svg> 下载 Windows 版</a><small>v2.0.1 · Windows x64 · 31.31 MB</small></div>
+        <div><a class="btn white" data-download="mac" href="https://github.com/phily027/lark-hub-studio/releases/download/v1.7.0/LarkHubStudio-macOS-1.7.0.dmg"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Mac"/></svg> 下载 macOS 版</a><small>v1.7.0 · macOS 13+ · 4.25 MB</small></div>
       </div>
-      <div class="links"><button class="text-btn" data-modal="verify"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ShieldCheck"/></svg> 校验安装包</button><a class="text-btn" href="https://github.com/phily027/lark-hub-studio/releases/tag/v1.7.0" target="_blank" rel="noopener">其他下载与更新日志 <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ArrowUpRight"/></svg></a></div>
+      <div class="links"><button class="text-btn" data-modal="verify"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ShieldCheck"/></svg> 校验安装包</button><a class="text-btn" href="#wizard">安装前准备</a><a class="text-btn" href="https://github.com/phily027/lark-hub-studio/releases/tag/v1.7.0" rel="noopener" target="_blank">保留版 v1.7.0</a><a class="text-btn" href="https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.1" target="_blank" rel="noopener">更新日志 <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ArrowUpRight"/></svg></a></div>
     </div>
   </section>
 </main>
@@ -214,7 +215,7 @@
 <footer class="wrap" id="support">
   <div class="footer-main">
     <div><a class="brand" href="#content"><img src="assets/icon.png" alt="" width="29" height="29">Lark Hub Studio</a><p>运行在你电脑上的 AI 研发工作台</p></div>
-    <div><h3>产品</h3><a href="#preview">交互预览</a><a href="#download">下载桌面版</a><a href="https://github.com/phily027/lark-hub-studio/releases/tag/v1.7.0" target="_blank" rel="noopener">版本记录 <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ArrowUpRight"/></svg></a></div>
+    <div><h3>产品</h3><a href="#preview">交互预览</a><a href="#download">下载桌面版</a><a href="https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.1" target="_blank" rel="noopener">版本记录 <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ArrowUpRight"/></svg></a></div>
     <div><h3>文档</h3><a href="https://github.com/phily027/lark-hub-studio/blob/main/docs/QUICKSTART.md" target="_blank" rel="noopener">快速上手 <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ArrowUpRight"/></svg></a><a href="https://github.com/phily027/lark-hub-studio/blob/main/docs/TEAM-COLLAB.md" target="_blank" rel="noopener">团队协同 <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ArrowUpRight"/></svg></a><button data-modal="architecture">系统架构</button></div>
     <div><h3>支持与交流</h3><a href="mailto:Anemophily@foxmail.com">Anemophily@foxmail.com</a><button data-modal="help">部署协助</button><button data-modal="coffee"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Coffee"/></svg> 请作者喝杯咖啡</button></div>
   </div>
@@ -250,11 +251,11 @@
 <dialog class="full-preview" id="full" aria-label="放大后的产品预览"></dialog>
 <template id="verify">
   <p>在安装包所在目录打开终端，输入对应命令。核对输出的 SHA-256 是否和下面的值一致。</p>
-  <section><h3><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Win"/></svg> Windows · EXE</h3>
-    <code>Get-FileHash .\LarkHubStudio-Setup-1.7.0.exe -Algorithm SHA256</code>
-    <div class="digest"><code>03d087d2de81982b1da47b7d05c6f38848dff7b03aa5c3d2459ed4fdaa03aaf1</code><button data-copy><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Copy"/></svg> 复制</button></div>
+  <section><h3><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Win"/></svg> Windows v2.0.1 · EXE</h3>
+    <code>Get-FileHash .\LarkHubStudio-Setup-2.0.1.exe -Algorithm SHA256</code>
+    <div class="digest"><code>04384bd71b9e0aaaf8212295b1bd9fd98500fa20c2e92691daa11bd360409ca6</code><button data-copy><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Copy"/></svg> 复制</button></div>
   </section>
-  <section><h3><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Mac"/></svg> macOS · DMG</h3>
+  <section><h3><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Mac"/></svg> macOS v1.7.0 · DMG</h3>
     <code>shasum -a 256 LarkHubStudio-macOS-1.7.0.dmg</code>
     <div class="digest"><code>a797f530f196df738b2679bdabd1e4dd2dfda4f8ec77f2dfce5052f563597ca7</code><button data-copy><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Copy"/></svg> 复制</button></div>
   </section>
