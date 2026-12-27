@@ -6,7 +6,7 @@
 
 **在飞书里派任务，在电脑上跟进开发、测试和验收。**
 
-[官网与交互演示](https://phily027.github.io/lark-hub-studio/) · [复制 AI 安装提示词](https://phily027.github.io/lark-hub-studio/#ai-install) · [Windows 2.0.3](https://github.com/phily027/lark-hub-studio/releases/download/v2.0.3/LarkHubStudio-Setup-2.0.3.exe) · [macOS 1.7.0](https://github.com/phily027/lark-hub-studio/releases/download/v1.7.0/LarkHubStudio-macOS-1.7.0.dmg) · [安装指南](docs/QUICKSTART.md)
+[官网与交互演示](https://phily027.github.io/lark-hub-studio/) · [复制 AI 安装提示词](https://phily027.github.io/lark-hub-studio/#ai-install) · [Windows 2.0.3](https://github.com/phily027/lark-hub-studio/releases/download/v2.0.3/LarkHubStudio-Setup-2.0.3.exe) · [安装指南](docs/QUICKSTART.md)
 
 </div>
 
@@ -106,17 +106,15 @@ the error code and a suggested next action.
 - 常规 AGY 额度查询按需每小时刷新，后台读取不主动打开终端。真实的额度拒绝会及时处理。
 - 主脑与 Worker 按需检索项目知识。本机经验、共享权限与已接入的 Lark 空间由本人管理。
 
-## 下载
+## Windows 下载
 
-| 系统 | 安装文件 | 版本 |
-| --- | --- | --- |
-| Windows 10 / 11 x64 | [新机安装包 · 41.40 MB](https://github.com/phily027/lark-hub-studio/releases/download/v2.0.3/LarkHubStudio-Setup-2.0.3.exe) | [v2.0.3](https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.3) |
-| macOS 13+ | [DMG · 4.25 MB](https://github.com/phily027/lark-hub-studio/releases/download/v1.7.0/LarkHubStudio-macOS-1.7.0.dmg) | [v1.7.0](https://github.com/phily027/lark-hub-studio/releases/tag/v1.7.0) |
+[下载 Windows 10 / 11 x64 新机安装包 · 41.40 MB](https://github.com/phily027/lark-hub-studio/releases/download/v2.0.3/LarkHubStudio-Setup-2.0.3.exe) · [v2.0.3 发布说明](https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.3)
 
 Windows 安装包未附 Authenticode 代码签名。安装前请核对 [SHA256SUMS-Windows.txt](https://github.com/phily027/lark-hub-studio/releases/download/v2.0.3/SHA256SUMS-Windows.txt) 中对应文件的完整 SHA-256。
 
-- Windows 2.0.3 · `e3ad67900ddd8527e7ad6b25a6499e065d225d66c714031c201f7f143c459c39`
-- macOS 1.7.0 · `a797f530f196df738b2679bdabd1e4dd2dfda4f8ec77f2dfce5052f563597ca7`。
+Windows 2.0.3 SHA-256
+
+`e3ad67900ddd8527e7ad6b25a6499e065d225d66c714031c201f7f143c459c39`
 
 ## Windows 初次使用
 

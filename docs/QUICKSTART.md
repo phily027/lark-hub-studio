@@ -1,6 +1,6 @@
 # Lark Hub Studio · Windows 2.0.3
 
-[下载安装包](https://github.com/phily027/lark-hub-studio/releases/download/v2.0.3/LarkHubStudio-Setup-2.0.3.exe) · [发布记录与校验值](https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.3) · [macOS 1.7.0](https://github.com/phily027/lark-hub-studio/releases/tag/v1.7.0)
+[下载安装包](https://github.com/phily027/lark-hub-studio/releases/download/v2.0.3/LarkHubStudio-Setup-2.0.3.exe) · [发布记录与校验值](https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.3)
 
 [复制 AI 安装提示词](https://phily027.github.io/lark-hub-studio/#ai-install) · [English quick start](#english-quick-start)
 
@@ -71,7 +71,3 @@ Windows 2.0.3 安装包的 SHA-256 为 `e3ad67900ddd8527e7ad6b25a6499e065d225d66
 3. Run the installer and open Lark Hub Studio. Follow the prompts for WSL 2, Ubuntu, Persona and local tools. Approve system changes and restart the PC yourself if asked. Reopen Studio to continue.
 4. Use your own Feishu or Lark account to connect both bots. Sign in to the planner and required workers, check project access and enable the service. Ask the command bot to summarize a project directory without making changes. Confirm both the dashboard record and the reply.
 5. Keep credentials, login URLs and private settings out of chat. If setup fails, share only the affected step, a redacted error code and the operating system and app versions.
-
-## macOS
-
-macOS 13 及以上继续使用 [1.7.0 原版指南](https://github.com/phily027/lark-hub-studio/blob/v1.7.0/docs/QUICKSTART.md) 和 [DMG](https://github.com/phily027/lark-hub-studio/releases/download/v1.7.0/LarkHubStudio-macOS-1.7.0.dmg)。

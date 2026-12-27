@@ -65,8 +65,9 @@ h1{font-size:clamp(50px,5.12vw,80px);line-height:1.23;font-weight:700;letter-spa
 h1 em{font-style:normal;color:#f46020;display:inline-block;margin-right:.045em;background:linear-gradient(103deg,#ed490d,#fe7026 73%,#f75a17);background-clip:text;-webkit-text-fill-color:transparent}
 .intro p{font-size:clamp(16px,1.3vw,19px);line-height:1.85;color:#565860;letter-spacing:.01em;margin:auto;max-width:700px;text-wrap:balance}
 .downloads{justify-content:center;gap:16px;margin-top:31px}
-.downloads .btn{min-width:190px}
+.downloads .btn{min-width:220px}
 .downloads .ico{width:20px;height:20px}
+.downloads .copy-install .ico{color:#c84509}
 .preview{width:min(1100px,84.5%);margin:clamp(52px,4.35vw,78px) auto 0;position:relative;border-radius:21px;box-shadow:0 2px 4px #301c1309,0 30px 68px -22px #3b281d47,0 0 0 7px #ffffff9e,0 0 0 8px #e9c2a851}
 .preview::before{content:"";position:absolute;inset:-8px;border:1px solid #fff9;border-radius:28px;pointer-events:none}
 .demo-note{position:relative;color:#73757d;font-size:13px;margin:34px auto 0;text-align:center}
@@ -81,10 +82,7 @@ h1 em{font-style:normal;color:#f46020;display:inline-block;margin-right:.045em;b
 .window-id span{color:#b6b8c2;font-weight:400;padding:2px 7px;background:#ffffff10;border-radius:5px;font-size:11px}
 .window-bar .icon-btn{color:#b3b5bf;font-size:15px}
 .window-bar .icon-btn:hover{color:#fff;background:#ffffff12}
-.lights{display:flex;gap:8px}
-.lights i{width:11.5px;aspect-ratio:1;border-radius:50%;background:#ff6058}
-.lights i:nth-child(2){background:#ffbd45}
-.lights i:last-child{background:#2cc842}
+.window-bar .preview-os{color:#b9bbc5;font-size:15px}
 .window-body{display:grid;grid-template-columns:18.5% minmax(0,1fr);height:535px}
 .rail{background:#121316;border-right:1px solid var(--border);display:flex;flex-direction:column;gap:23px;padding:23px 14px 18px}
 .rail-brand{gap:10px;font-weight:650;letter-spacing:-.4px;font-size:17px;margin-left:10px}
@@ -384,7 +382,7 @@ dialog::backdrop{background:#14151876;backdrop-filter:blur(6px)}
   .footer-main>div:first-child{grid-column:1/-1;margin-bottom:15px}
   .tile.claude{left:5%;top:68px}.tile.openai{right:5%;top:68px}.tile.agy{left:8%;top:268px}.tile.lark{right:8%;top:268px}
   .btn{padding-inline:18px}
-  .downloads .btn{min-width:178px}
+  .downloads .btn{min-width:210px}
   .steps article{padding:0 3%}
   .desktop{display:none}
   h1{font-size:6.7vw}
@@ -416,8 +414,6 @@ dialog::backdrop{background:#14151876;backdrop-filter:blur(6px)}
   .article summary .ico:last-child{margin-left:auto}
   .window-bar{height:40px}
   .window-id{font-size:12px;gap:6px}
-  .lights{gap:5px}
-  .lights i{width:9px}
   .model-list,.setup-tiles{grid-template-columns:1fr}
   .person{min-height:60px;gap:12px}
   .model-list p{margin-bottom:12px}
@@ -448,12 +444,13 @@ dialog::backdrop{background:#14151876;backdrop-filter:blur(6px)}
   .footer-main{grid-template-columns:1fr 1fr}
   .footer-main>div:last-child{grid-column:1/-1}
   .download-box{border-radius:20px;padding:44px 10px}
-  .download-box .downloads{display:grid}
+  .download-box .downloads{display:grid;gap:18px}
+  .download-box .downloads .btn{width:100%}
   .download-box h2{max-width:12em;margin:auto}.download-box h2 span{display:block}
   .footer-main>div{gap:8px}
   footer{padding-top:60px}
   .intro p{max-width:89%;font-size:15px}
-  .hero .downloads{margin-top:25px;gap:11px}
+  .hero .downloads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:430px;margin:25px auto 0;gap:11px}
   .hero .downloads .btn{font-size:14px;min-width:0;height:49px;border-radius:12px;gap:8px}
   .hero .downloads .ico{width:17px;height:17px}
   .tile.agy,.tile.lark{display:none}
@@ -481,7 +478,7 @@ dialog::backdrop{background:#14151876;backdrop-filter:blur(6px)}
   h1{font-size:clamp(36px,10.1vw,49px);margin:20px auto 16px;line-height:1.28}
   h1 em{margin-right:0}
   .intro p{max-width:98%;line-height:1.8;font-size:15px}
-  .hero .downloads .btn{padding:0 14px}
+  .hero .downloads .btn{padding:0 4px;font-size:clamp(12px,3.7vw,14px);gap:6px}
   .hero .downloads{gap:9px}
   .ribbon{top:126px;height:475px;background-size:112% 100%;opacity:.78}
   .preview{margin-top:43px}
@@ -521,7 +518,7 @@ dialog::backdrop{background:#14151876;backdrop-filter:blur(6px)}
 }
 @media(max-width:370px){
   .site-head .github{display:none}
-  .hero .downloads .btn{font-size:13px;padding-inline:10px;gap:5px}
+  .hero .downloads .btn{gap:4px}
   .intro p{font-size:14px}
   .tile{width:28px}
   .tile.claude{left:3%}.tile.openai{right:3%}

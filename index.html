@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Lark Hub Studio · 把 AI 研发团队装进飞书</title>
-  <meta name="description" content="在飞书或 Lark 派发研发任务，用电脑上的 AI 工具协作开发、测试和审查。了解任务看板、团队知识库与双机器人工作流，下载 Windows 或 macOS 版。">
+  <meta name="description" content="在飞书或 Lark 派发研发任务，用电脑上的 AI 工具协作开发、测试和审查。了解任务看板、团队知识库与双机器人工作流，下载 Windows x64 版或复制 AI 安装提示词。">
   <meta name="theme-color" content="#fffaf6">
   <link rel="canonical" href="https://phily027.github.io/lark-hub-studio/">
   <meta property="og:title" content="Lark Hub Studio · 把 AI 研发团队装进飞书">
-  <meta property="og:description" content="飞书里派任务，电脑上协作执行。支持 Windows 和 macOS。">
+  <meta property="og:description" content="飞书里派任务，电脑上协作执行。下载 Windows x64 版，使用 AI 助手完成安装。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://phily027.github.io/lark-hub-studio/">
   <meta property="og:image" content="https://phily027.github.io/lark-hub-studio/assets/studio-preview.png">
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="stylesheet" href="studio.css">
   <link rel="stylesheet" href="showcase.css">
-  <noscript><style>#copy-install,#copy-prompt,.prompt-languages{display:none}</style></noscript>
+  <noscript><style>.copy-install,#copy-prompt,.prompt-languages{display:none}</style></noscript>
   <script defer src="studio.js"></script>
   <script defer src="showcase.js"></script>
 </head>
@@ -51,24 +51,20 @@
       <a class="version" href="#decisions"><b>Windows v2.0.3</b> 试试飞书按钮卡片 <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ChevronRight"/></svg></a>
       <h1 id="headline">把 <em>AI 研发团队</em><wbr>装进飞书</h1>
       <p>在飞书或 Lark 发一条消息，电脑上的 AI 助手分工开发、测试和审查。<br class="desktop">从任务进度到验收结果，都能在对话里查看。</p>
-      <div class="downloads" aria-label="Windows 2.0.3 与 macOS 1.7.0 下载">
+      <div class="downloads" aria-label="Windows 2.0.3 下载与 AI 安装">
         <a class="btn orange" data-download="windows" href="https://github.com/phily027/lark-hub-studio/releases/download/v2.0.3/LarkHubStudio-Setup-2.0.3.exe"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Win"/></svg> 下载 Windows 版</a>
-        <a class="btn white" data-download="mac" href="https://github.com/phily027/lark-hub-studio/releases/download/v1.7.0/LarkHubStudio-macOS-1.7.0.dmg"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Mac"/></svg> macOS v1.7.0</a>
+        <button id="copy-install" class="btn white copy-install" type="button" aria-live="polite" title="复制 Windows x64 安装提示词"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Copy"/></svg>复制 AI 安装提示词</button>
+        <noscript><a class="btn white" href="#ai-install"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Copy"/></svg>查看 AI 安装提示词</a></noscript>
       </div>
-      <div class="intro-tools">
-        <button type="button" class="watch-tour copy-install" id="copy-install" aria-live="polite" title="复制 Windows x64 安装提示词">
-          <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Copy"/></svg>复制 AI 安装提示词
-        </button>
-        <button type="button" id="start-tour" class="watch-tour" aria-haspopup="dialog">
-          <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#CirclePlay"/></svg>观看产品演示<span>00:20</span>
-        </button>
-      </div>
+      <button type="button" id="start-tour" class="watch-tour" aria-haspopup="dialog">
+        <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#CirclePlay"/></svg>观看产品演示<span>00:20</span>
+      </button>
     </div>
 
     <section id="preview" class="preview" aria-label="交互式产品预览">
       <div class="frame">
         <div class="window-bar">
-          <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+          <svg class="ico preview-os" aria-hidden="true"><use href="assets/icons.svg#Win"/></svg>
           <div class="window-id">Lark Hub Studio <span>交互演示</span></div>
           <button class="icon-btn" type="button" id="expand" aria-label="放大预览" title="放大预览"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Maximize2"/></svg></button>
         </div>
@@ -273,7 +269,7 @@ the error code and a suggested next action.</textarea>
         <details><summary>需要云服务器或公网 IP 吗？ <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ChevronDown"/></svg></summary><p>不需要单独的云服务器。Hub 从本机连接飞书和模型服务，需要网络连接。离开电脑后想继续接收任务，请保持电脑开机、联网且不休眠。</p></details>
         <details><summary>项目代码和会话数据存在哪里？ <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ChevronDown"/></svg></summary><p>项目工作目录、任务账本和检索索引保存在本机。调用模型、飞书和已接入的外部服务时，会按任务需要传输相关内容。请按项目权限选择工作目录和可访问的知识库。</p></details>
         <details><summary>怎样和同事共享知识库？ <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ChevronDown"/></svg></summary><p>成员各自完成授权，选择有权访问的同一个 Wiki 空间。分享空间 ID 不会自动授予访问权限。<a href="https://github.com/phily027/lark-hub-studio/blob/main/docs/TEAM-COLLAB.md" target="_blank" rel="noopener">查看团队协同指南</a></p></details>
-        <details><summary>如何确认下载的文件完整？ <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ChevronDown"/></svg></summary><p>Windows 安装包未附代码签名。在下载区打开「校验安装包」，复制对应系统的 SHA-256 值，和本机计算结果逐字比较。如果结果不一致，请停止安装，从版本发布页重新下载。</p></details>
+        <details><summary>如何确认下载的文件完整？ <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ChevronDown"/></svg></summary><p>Windows 安装包未附代码签名。在下载区打开「校验安装包」，复制 Windows 安装包的 SHA-256 值，和本机计算结果逐字比较。如果结果不一致，请停止安装，从版本发布页重新下载。</p></details>
       </div>
     </div>
   </section>
@@ -282,11 +278,11 @@ the error code and a suggested next action.</textarea>
     <div class="download-box">
       <div class="overline">桌面应用</div>
       <h2><span>让 AI 团队</span>在你的电脑上开工</h2>
-      <div class="downloads" aria-label="Windows 2.0.3 与 macOS 1.7.0 下载">
+      <div class="downloads" aria-label="Windows 2.0.3 下载与 AI 安装">
         <div><a class="btn orange" data-download="windows" href="https://github.com/phily027/lark-hub-studio/releases/download/v2.0.3/LarkHubStudio-Setup-2.0.3.exe"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Win"/></svg> 下载 Windows 版</a><small>v2.0.3 · Windows x64 · 41.40 MB</small></div>
-        <div><a class="btn white" data-download="mac" href="https://github.com/phily027/lark-hub-studio/releases/download/v1.7.0/LarkHubStudio-macOS-1.7.0.dmg"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Mac"/></svg> 下载 macOS 版</a><small>v1.7.0 · macOS 13+ · 4.25 MB</small></div>
+        <div><button class="btn white copy-install" type="button" aria-live="polite" title="复制 Windows x64 安装提示词"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Copy"/></svg>复制 AI 安装提示词</button><noscript><a class="btn white" href="#ai-install"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Copy"/></svg>查看 AI 安装提示词</a></noscript><small>粘贴给电脑上的 AI 助手</small></div>
       </div>
-      <div class="links"><button class="text-btn" data-modal="verify"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ShieldCheck"/></svg> 校验安装包</button><a class="text-btn" href="#ai-install">AI 安装提示词</a><a class="text-btn" href="#wizard">安装前准备</a><a class="text-btn" href="https://github.com/phily027/lark-hub-studio/releases" rel="noopener" target="_blank">历史版本</a><a class="text-btn" href="https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.3" target="_blank" rel="noopener">更新日志 <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ArrowUpRight"/></svg></a></div>
+      <div class="links"><button class="text-btn" data-modal="verify"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ShieldCheck"/></svg> 校验安装包</button><a class="text-btn" href="#wizard">安装前准备</a><a class="text-btn" href="https://github.com/phily027/lark-hub-studio/releases" rel="noopener" target="_blank">历史版本</a><a class="text-btn" href="https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.3" target="_blank" rel="noopener">更新日志 <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ArrowUpRight"/></svg></a></div>
     </div>
   </section>
 </main>
@@ -329,15 +325,11 @@ the error code and a suggested next action.</textarea>
 </dialog>
 <dialog class="full-preview" id="full" aria-label="放大后的产品预览"></dialog>
 <template id="verify">
-  <p>在安装包所在目录打开终端，输入对应命令。请核对完整 SHA-256，不一致时停止安装。Windows 安装包未附代码签名。</p>
+  <p>在安装包所在目录打开 PowerShell，运行下方命令。请核对完整 SHA-256，不一致时停止安装。Windows 安装包未附代码签名。</p>
   <section><h3><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Win"/></svg> Windows v2.0.3 · EXE</h3>
     <code>(Get-FileHash .\LarkHubStudio-Setup-2.0.3.exe -Algorithm SHA256).Hash</code>
     <div class="digest"><code>e3ad67900ddd8527e7ad6b25a6499e065d225d66c714031c201f7f143c459c39</code><button data-copy><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Copy"/></svg> 复制</button></div>
     <a class="checksum-link" href="https://github.com/phily027/lark-hub-studio/releases/download/v2.0.3/SHA256SUMS-Windows.txt">下载 Windows SHA-256 校验文件 <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Download"/></svg></a>
-  </section>
-  <section><h3><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Mac"/></svg> macOS v1.7.0 · DMG</h3>
-    <code>shasum -a 256 LarkHubStudio-macOS-1.7.0.dmg</code>
-    <div class="digest"><code>a797f530f196df738b2679bdabd1e4dd2dfda4f8ec77f2dfce5052f563597ca7</code><button data-copy><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Copy"/></svg> 复制</button></div>
   </section>
 </template>
 <template id="help">

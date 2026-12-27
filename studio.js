@@ -220,7 +220,7 @@ $$('[data-demo]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.demo)))
 const install = $('#ai-install');
 const installTitle = $('#install-title'), installIntro = $('#install-intro');
 const promptLabel = $('#prompt-label'), promptStatus = $('#prompt-status');
-const heroCopy = $('#copy-install'), promptCopy = $('#copy-prompt');
+const promptCopy = $('#copy-prompt');
 const languages = $$('[data-language]', install);
 const promptLabels = {
   'zh-CN': {
@@ -250,22 +250,22 @@ function setPromptLanguage(lang) {
   promptStatus.textContent = '';
 }
 languages.forEach(button => button.addEventListener('click', () => setPromptLanguage(button.dataset.language)));
-async function copyPrompt(hero) {
-  if (hero) setPromptLanguage('zh-CN');
+async function copyPrompt(shortcut) {
+  if (shortcut) setPromptLanguage('zh-CN');
   const labels = promptLabels[install.lang];
   const field = here('prompt-' + install.lang);
   try {
     await navigator.clipboard.writeText(field.value);
-    if (hero) {
-      heroCopy.innerHTML = icon('Check') + labels.done;
-      clearTimeout(heroCopy.timer);
-      heroCopy.timer = setTimeout(() => heroCopy.innerHTML = icon('Copy') + labels.copy, 3200);
+    if (shortcut) {
+      shortcut.innerHTML = icon('Check') + labels.done;
+      clearTimeout(shortcut.timer);
+      shortcut.timer = setTimeout(() => shortcut.innerHTML = icon('Copy') + labels.copy, 3200);
     } else if (!field.hidden) {
       promptStatus.textContent = labels.done;
     }
   } catch {
     if (field.hidden) return;
-    if (hero) heroCopy.innerHTML = icon('Copy') + labels.copy;
+    if (shortcut) shortcut.innerHTML = icon('Copy') + labels.copy;
     promptStatus.textContent = labels.manual;
     field.focus({preventScroll:true});
     field.select();
@@ -273,8 +273,8 @@ async function copyPrompt(hero) {
     field.scrollIntoView({block:'center',behavior:'instant'});
   }
 }
-heroCopy.addEventListener('click', () => copyPrompt(true));
-promptCopy.addEventListener('click', () => copyPrompt(false));
+$$('.copy-install').forEach(button => button.addEventListener('click', () => copyPrompt(button)));
+promptCopy.addEventListener('click', () => copyPrompt());
 
 const modalTitles={verify:'校验安装包',architecture:'本机工作架构',coffee:'支持作者',help:'支持与交流',quick:'快捷跳转'};
 const shortcuts=[['产品预览','preview'],['工作流程','reel'],['按钮卡片','decisions'],['核心能力','features'],['文档检索','flash-mount'],['系统架构','architecture'],['快速上手','wizard'],['AI 安装提示词','ai-install'],['常见问题','faq'],['下载桌面版','download'],['支持与交流','support']];
@@ -302,10 +302,9 @@ function showModal(key){
 }
 $$('[data-modal]').forEach(b=>b.addEventListener('click',()=>showModal(b.dataset.modal)));
 $('#shortcut').addEventListener('click',()=>showModal('quick'));
-if(/Mac|iPhone|iPad/.test(navigator.platform))$('#shortcut kbd').textContent='⌘ K';
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&burger.getAttribute('aria-expanded')==='true'){menu(false);burger.focus()}
-  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!full.open&&!$('#tour').open){
+  if(e.ctrlKey&&e.key.toLowerCase()==='k'&&!full.open&&!$('#tour').open){
     e.preventDefault();
     if(popup.open)popup.close();else showModal('quick');
   }
