@@ -249,6 +249,12 @@ h1 em{font-style:normal;color:#f46020;display:inline-block;margin-right:.045em;b
 .prompt-languages button[aria-pressed=true]{background:white;color:#ab3a0a;box-shadow:0 1px 5px #30221219;font-weight:600}
 .install-preview textarea{width:100%;height:172px;resize:vertical;font-family:inherit;font-size:14px;line-height:1.75;color:#49484c;padding:0 8px 0 0;border:none;vertical-align:top;overflow-wrap:anywhere;scrollbar-color:#d9cec7 transparent;scrollbar-width:thin}
 .checksum-link{display:inline-block;font-size:14px;margin-top:10px;color:#b24210}
+.upgrade-info{display:flex;align-items:flex-start;gap:12px;max-width:1050px;margin:-24px auto 46px;padding:20px 24px;border-block:1px solid var(--line)}
+.upgrade-info .ico{font-size:19px;margin-top:3px;color:#c24912}
+.upgrade-info h3{font-size:16px}
+.upgrade-info p{font-size:14px;color:var(--body);line-height:1.8;margin-top:5px;text-wrap:pretty}
+.upgrade-info a{color:#b13c0c;white-space:nowrap;margin-left:4px}
+.upgrade-info a:hover{text-decoration:underline}
 .steps article{text-align:center;padding:0 7%;position:relative}
 .steps article>div{border-radius:18px;width:57px;height:57px;margin:0 auto 19px;color:var(--accent);background:#fff3eb;border:1px solid #ffe0cb;justify-content:center;font-size:26px}
 .steps article:not(:last-child):after{content:"";position:absolute;top:29px;left:68%;width:70%;border-top:1px dashed #e5c6b7}
@@ -515,6 +521,10 @@ dialog::backdrop{background:#14151876;backdrop-filter:blur(6px)}
   .text-btn{font-size:13px}
   .pop-heading{padding:16px}
   #pop-body{padding:16px}
+  #pop-body section>code{overflow-wrap:anywhere;word-break:normal}
+  .digest{flex-direction:column;align-items:stretch;gap:6px}
+  .digest button{align-self:flex-end;min-height:30px}
+  .upgrade-info{padding:16px 4px;margin:-27px auto 28px;gap:9px}
 }
 @media(max-width:370px){
   .site-head .github{display:none}

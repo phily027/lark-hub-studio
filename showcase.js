@@ -51,6 +51,49 @@
   $('#reset-card').addEventListener('click',()=>{renderChoice(which);$('[data-choice]',slot).focus({preventScroll:true})});
   renderChoice(which);
 
+  // The ten samples are independent. A lower limit changes admissions only.
+  const demo=$('#queue-demo'), limit=$('#queue-limit'), apply=$('#queue-apply');
+  const load=$('#queue-load'), next=$('#queue-next');
+  const samples=Array.from({length:10},(_,i)=>{
+    const item=document.createElement('span');
+    item.textContent=String(i+1).padStart(2,'0');
+    $('.queue-strip',demo).append(item);
+    return item;
+  });
+  let configured=4, running=4, completed=0, high=false;
+  function updateQueue(){
+    const available=high?configured-1:configured;
+    running=Math.max(running,Math.min(available,samples.length-completed));
+    const waiting=samples.length-completed-running;
+    apply.disabled=Number(limit.value)===configured;
+    next.disabled=!running;
+    load.setAttribute('aria-pressed',String(high));
+    samples.forEach((node,i)=>{
+      node.className=i<completed?'finished':i<completed+running?'active':'';
+    });
+    $('#queue-running').textContent=running;
+    $('#queue-done').textContent=completed;
+    $('#queue-waiting').textContent=waiting;
+    let message=high?'模拟持续高负载，常规上限从 '+configured+' 暂降至 '+available+'。':'当前上限为 '+available+'。';
+    if(!running)message+='全部完成，点「重置」可重新体验。';
+    else if(running>available)message+=running+' 项继续执行'+(waiting?'，再完成 '+(running-available+1)+' 项才有空位。':'。');
+    else if(!waiting)message+='剩余工作包都在执行。';
+    else message+='每完成一项，下一项就能开始。';
+    $('#queue-result').textContent=message;
+  }
+  limit.addEventListener('change',()=>{apply.disabled=Number(limit.value)===configured});
+  apply.addEventListener('click',()=>{configured=Number(limit.value);updateQueue()});
+  load.addEventListener('click',()=>{high=!high;updateQueue()});
+  next.addEventListener('click',()=>{
+    if(!running)return;
+    completed++;running--;updateQueue();
+  });
+  $('#queue-reset').addEventListener('click',()=>{
+    configured=4;running=4;completed=0;high=false;limit.value='4';updateQueue();
+  });
+  updateQueue();
+  $('.queue-example',demo).hidden=false;
+
   const story = [
     {title:'在飞书里说清目标',body:'把期望的结果和验收条件直接告诉指挥机器人。',content:()=>`
       <div class="clip-brief"><div class="clip-label">${brand('lark')} 飞书 · 指挥机器人</div>
@@ -154,7 +197,7 @@
   // and use real DOM content throughout, including the full-size view.
   const preview=here('preview'),intro=$('.intro'),ribbon=$('.ribbon');
   const clamp=x=>Math.max(0,Math.min(1,x));
-  const zones=$$('.flow .section-head,.flow-list button,.chat-scene,.decision-copy,.card-spot,.feature-zone .section-head,.feature-grid article,.tech-row,.start .section-head,.steps article,.faq,.download-box');
+  const zones=$$('.flow .section-head,.flow-list button,.chat-scene,.decision-copy,.card-spot,.feature-zone .section-head,.queue-showcase,.feature-grid article,.tech-row,.start .section-head,.steps article,.faq,.download-box');
   let pending=false;
   function compose(){
     pending=false;

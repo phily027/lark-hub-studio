@@ -213,3 +213,74 @@
 @media (prefers-reduced-motion:no-preference) and (max-height:600px) and (orientation:landscape){
  .with-motion .scene>div{animation:none}
 }
+
+/* Queue controls use sample jobs only. */
+.queue-showcase{display:grid;grid-template-columns:minmax(0,1fr) minmax(430px,1.14fr);align-items:center;gap:6%;padding:clamp(26px,4vw,56px);margin-bottom:22px;border-radius:22px;border:1px solid #f2d9c5;background:radial-gradient(ellipse at 88% 100%,#ffdfc4,transparent 58%),linear-gradient(120deg,#fffaf7,#fff1e3)}
+.queue-copy h3{font-size:clamp(24px,2.2vw,32px);line-height:1.35;letter-spacing:-.04em;text-wrap:balance}
+.queue-copy p{color:var(--body);font-size:15px;line-height:1.8;margin-top:14px;text-wrap:pretty}
+.queue-copy p span{white-space:nowrap}
+.queue-defaults,.queue-heading,.queue-heading strong,.queue-example button,.queue-controls,.queue-controls label,.queue-legend,.queue-legend span,.queue-end,.prompt-downloads{display:flex;align-items:center}
+.queue-defaults{flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-top:23px}
+.queue-defaults span{white-space:nowrap}
+.queue-defaults span:first-child{font-size:13px;color:#795847}
+.queue-defaults b{margin-left:2px;font-size:16px;color:#b93d09}
+.queue-example{font-variant-numeric:tabular-nums;font-size:14px;border:1px solid #ecd6c4;padding:clamp(20px,2.3vw,30px);border-radius:16px;background:#fff;box-shadow:0 14px 38px -23px #8d411d59}
+.queue-heading,.queue-end{justify-content:space-between;gap:9px}
+.queue-heading strong{font-size:17px;gap:8px}
+.queue-heading .ico{color:#d64c12}
+.queue-example button{gap:6px;font-weight:550;border-radius:8px;min-height:34px;justify-content:center}
+.queue-example button:disabled{cursor:default;opacity:.48}
+#queue-reset{font-size:13px;color:#686069}
+#queue-reset .ico{color:inherit}
+.queue-controls{flex-wrap:wrap;gap:9px;margin:14px 0 22px}
+.queue-controls label{gap:10px;color:#4d5057}
+.queue-controls select{cursor:pointer;border:1px solid #dad8d6;border-radius:8px;height:38px;width:70px;font:inherit;font-weight:600;background:white;color:var(--ink);padding:0 10px}
+.queue-controls button{min-height:38px;padding:0 14px}
+#queue-apply{background:var(--ink);color:white}
+#queue-apply:hover:not(:disabled){background:#37383d}
+#queue-load{margin-left:auto;box-shadow:0 0 0 1px #e1dedb inset;color:#4e4f55}
+#queue-load[aria-pressed=true]{background:#fff0dd;color:#a43707;box-shadow:0 0 0 1px #ffae78 inset}
+#queue-load .ico{font-size:17px}
+.queue-strip{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
+.queue-strip span{display:grid;place-items:center;height:38px;color:#6d717a;font-size:12px;font-weight:600;background:#f1f2f5;border-radius:7px;transition:color .2s,background-color .2s}
+.queue-strip .active{background:#ffdcc5;color:#913000}
+.queue-strip .finished{background:#d6f5e6;color:#155f48}
+.queue-legend{gap:20px;flex-wrap:wrap;font-size:13px;margin:10px 0 14px}
+.queue-legend span{gap:6px;color:#5a5962}
+.queue-legend b{color:var(--ink)}
+.queue-legend span::before{content:"";height:8px;width:8px;background:#b7bac4;border-radius:3px}
+.queue-legend span:first-child::before{background:#f36722}
+.queue-legend span:last-child::before{background:#43aa83}
+.queue-readout p{min-height:3.2em;line-height:1.6;color:#404048}
+.queue-end{border-top:1px solid var(--line);padding-top:9px;margin-top:10px}
+.queue-end span{font-size:12px;color:#71717a}
+#queue-next{color:#bf410b;white-space:nowrap}
+#queue-next:hover:not(:disabled),#queue-reset:hover{color:#903006}
+.prompt-downloads{flex-wrap:wrap;gap:6px 18px;margin-top:16px;color:#ac3e0c;font-size:14px}
+.prompt-downloads a:hover{text-decoration:underline}
+@media(max-width:960px){
+ .queue-showcase{gap:22px;grid-template-columns:1fr;padding:28px;margin-bottom:16px}
+ .queue-readout p{min-height:1.6em}
+ .queue-defaults{margin-top:15px}
+}
+@media(max-width:540px){
+ .queue-showcase{padding:19px 14px 14px;gap:17px}
+ .queue-copy{padding-inline:3px}
+ .queue-copy h3{font-size:21px}
+ .queue-copy p{font-size:14px;margin-top:9px}
+ .queue-defaults{font-size:13px;gap:4px 12px}
+ .queue-defaults span:first-child{flex-basis:100%}
+ .queue-example{padding:12px 14px 9px;border-radius:13px}
+ .queue-controls{margin:10px 0 16px}
+ .queue-controls label,.queue-controls select{flex:1}
+ .queue-controls label{white-space:nowrap}
+ #queue-load{flex-basis:100%}
+ .queue-strip{gap:4px}
+ .queue-strip span{font-size:11px;border-radius:5px;height:33px}
+ .queue-legend{gap:7px 13px;font-size:12px}
+ .queue-legend span{gap:4px}
+ .queue-readout p{font-size:13px;min-height:3.2em}
+ .queue-end span{font-size:11px}
+ #queue-next{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.queue-strip span{transition:none}}
