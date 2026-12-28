@@ -1,119 +1,99 @@
-# Lark Hub Studio · Windows 2.0.5
+# Lark Hub Studio · Windows 2.0.5 Quick Start
 
-[下载安装包](https://github.com/phily027/lark-hub-studio/releases/download/v2.0.5/LarkHubStudio-Setup-2.0.5.exe) · [发布记录与校验值](https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.5)
+[Download Installer](https://github.com/phily027/lark-hub-studio/releases/download/v2.0.5/LarkHubStudio-Setup-2.0.5.exe) · [Release Notes & Checksums](https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.5) · [Copy AI Install Prompt](https://phily027.github.io/lark-hub-studio/#ai-install)
 
-[复制 AI 安装提示词](https://phily027.github.io/lark-hub-studio/#ai-install) · [English quick start](#english-quick-start)
+**Already running Hub?** Read [Existing Installations and Recovery](#existing-installations-and-recovery) first. Intact installations of **2.0.2, 2.0.3, or 2.0.4** created by the official installer support in-place upgrades. New installs default to 4 regular slots; upgrades preserve your existing settings.
 
-**已在用 Hub？** 请先看[升级条件和恢复步骤](#已有部署与恢复)。本安装器创建且文件完整的 2.0.2、2.0.3、2.0.4 支持原地升级。新装默认 4 个常规名额，升级保留原设置。
+> **Note on UI labels:** In v2.0.5, some labels inside the desktop app appear in Chinese; matching in-app labels are noted in parentheses below where helpful.
 
-## 使用 AI 助手
+## Install with an AI Assistant
 
-在官网点击「复制 AI 安装提示词」，或复制 [README 中的完整提示词](../README.md#让-ai-帮你安装-windows-版)。粘贴到你已信任的 AI 助手中。能在本机操作的助手可以检查环境、下载并校验安装包。普通聊天助手可以逐步指导。浏览器若不允许复制，请在预览框内全选并复制。
+Click **Copy AI install prompt** on the website, or copy the full prompt from the [README](../README.md#install-windows-with-ai) and paste it into a trusted AI assistant. An agent with local tool access can check prerequisites, download the installer, and verify its SHA-256 hash; a chat-only assistant can guide you step by step. If browser clipboard access is restricted, select all text inside the preview box and copy manually.
 
-请亲自完成登录、扫码、系统授权和重启。不要把密码、验证码、授权链接、二维码、令牌或配置文件发给 AI。如果已安装过 Hub，请[先核对已有部署](#已有部署与恢复)。
+Always handle sign-in, QR scans, administrator approvals, and restarts yourself. Never share passwords, verification codes, sign-in URLs, QR codes, tokens, or private config files with an AI. If Hub is already installed on this PC, review [Existing Installations and Recovery](#existing-installations-and-recovery) first.
 
-## 开始前
+## Prerequisites
 
-使用 Windows 11 x64 或支持 WSL 2 的 Windows 10 x64（系统版本至少 19041），建议先完成 Windows 更新。需要管理员许可、硬件虚拟化和能访问微软、Ubuntu、GitHub、Python 与 npm 官方软件源的网络。建议预留 **20 GB** 以上可用空间，项目文件另计。
+- **OS:** Windows 11 x64 or Windows 10 x64 (build 19041 or later) with WSL 2 support. Completing Windows Updates beforehand is recommended.
+- **System & Network:** Administrator approval, hardware virtualization enabled in BIOS/UEFI, and network access to Microsoft, Ubuntu, GitHub, Python, and npm package sources.
+- **Disk Space:** At least **20 GB** free recommended (excluding your own project repositories).
+- **Accounts:** A Lark or Feishu account permitted to create or authorize apps. AGY and Codex are used by default; enabling Claude also requires a Claude account. Signing in and running short connection checks consumes a small amount of model quota.
 
-准备有应用创建或授权权限的飞书或 Lark 账号。默认分工使用 AGY 和 Codex，选择 Claude 时还需要相应的官方账号。登录和简短的模型验证可能消耗用量。
+## Download and Verify
 
-## 下载并校验
+Download both [LarkHubStudio-Setup-2.0.5.exe](https://github.com/phily027/lark-hub-studio/releases/download/v2.0.5/LarkHubStudio-Setup-2.0.5.exe) and [SHA256SUMS-Windows.txt](https://github.com/phily027/lark-hub-studio/releases/download/v2.0.5/SHA256SUMS-Windows.txt) from the [v2.0.5 release page](https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.5) into the same folder. The installer is ~41.41 MB and downloads additional runtime components online during setup. **The installer does not carry an Authenticode code signature.** Follow your organization's software policy and never bypass OS security controls.
 
-从 [v2.0.5 发布页](https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.5) 把 [Windows 安装包](https://github.com/phily027/lark-hub-studio/releases/download/v2.0.5/LarkHubStudio-Setup-2.0.5.exe) 和 [SHA256SUMS-Windows.txt](https://github.com/phily027/lark-hub-studio/releases/download/v2.0.5/SHA256SUMS-Windows.txt) 下载到同一文件夹。安装包约 41.41 MB，安装期间还会联网获取组件。**安装包未附 Authenticode 代码签名。** 请遵守组织安装策略，不要绕过系统防护。
-
-在下载目录打开 PowerShell，运行下面的命令。第一行显示本机计算的 SHA-256，第二行显示发布清单。
+Open PowerShell in the download folder and run:
 
 ```powershell
 (Get-FileHash .\LarkHubStudio-Setup-2.0.5.exe -Algorithm SHA256).Hash
 Get-Content .\SHA256SUMS-Windows.txt
 ```
 
-找出清单中名为 `LarkHubStudio-Setup-2.0.5.exe` 的那一行。**全部 64 个十六进制字符必须一致**，字母大小写可忽略。文件缺失、来源不明或校验不一致时请停止安装，返回本项目发布页核对。
+Locate the line for `LarkHubStudio-Setup-2.0.5.exe`. **All 64 hexadecimal characters must match** (case-insensitive). If a file is missing, the source is uncertain, or the hash differs, stop and re-download from the official release page.
 
-Windows 2.0.5 安装包的 SHA-256 为 `5c3669a468324b6314a3c516197a2a07578dde1ed4bd4a9b342cf1d332e67c7b`。
+Expected SHA-256 for Windows 2.0.5:
 
-## 第一次安装
+`5c3669a468324b6314a3c516197a2a07578dde1ed4bd4a9b342cf1d332e67c7b`
 
-1. 运行 **LarkHubStudio-Setup-2.0.5.exe**。安装器会检查 .NET Framework 和 WebView2。打开桌面程序后，按 Windows 提示确认系统组件与后台部署。
-2. 若电脑尚未安装 WSL 2，安装器会准备所需的 Windows 功能和 WSL 运行时。系统若提示重启，请保存工作后自行重启。选择登录后继续，或重新打开桌面程序。遇到固件中的虚拟化选项尚未打开时，需要设备管理员处理。
-3. 等待专用的 **LarkPersona** 环境、Persona、飞书扩展、模型工具与数据库准备好。新机使用低权限账户隔离执行环境。安装器不会导入别人电脑上的身份、私人知识库或任务。遇到同名的非受管发行版时，请保留原内容，不要删除该发行版。
-4. 在本机向导选择飞书或 Lark、主脑和执行器。确认项目范围后准备工作区。用同一位负责人的账号分别创建或授权指挥机器人与交付机器人。组织审批由相应管理员确认。
-5. 登录主脑和需要的备用模型。账户选择、扫码和回填授权结果要在官方页面与本机向导之间完成。请勿将登录链接、验证码或安装会话地址转发给他人。
-6. 检查身份、工作区、数据访问范围，再确认启用。**展开「隔离执行器与备用账号」完成所需执行器的授权及核验**。未授权的工作包会等待可用账号。已绑定的会话不会擅自更换身份。
-7. 回到融合工作台。在飞书私聊指挥机器人，发送「请只读总结项目目录，不修改文件」。核对收件箱、任务、工作包和回复。托管模型和机器人只有在本人完成授权后才能响应。
+## First-Time Installation
 
-![Windows 2.0.2 首次安装向导示例](../assets/setup-202.png)
+1. Launch **LarkHubStudio-Setup-2.0.5.exe**. The installer checks .NET Framework and WebView2. When the desktop app opens, approve Windows prompts for system features and background service setup.
+2. If WSL 2 is not yet installed, the wizard configures the required Windows features and WSL runtime. If Windows asks for a reboot, save your work, restart, and either let setup resume on sign-in or reopen Lark Hub Studio. If hardware virtualization is disabled in firmware, enable it with your device administrator.
+3. Wait while the dedicated **LarkPersona** environment, Persona, Lark extension, model CLIs, and PostgreSQL database initialize. Fresh installations isolate workers under a low-privilege account and never import identities, private knowledge bases, or tasks from another machine. If an unmanaged WSL distribution with the same name already exists, keep it intact—do not unregister or delete it.
+4. In the local setup wizard, choose Lark or Feishu, select your planner and worker engines, confirm allowed project directories, and prepare the workspace. Use the same owner account to create or authorize both the command bot and the delivery bot (organization admin approvals stay with your org admin).
+5. Sign in to the planner and any standby model providers. Complete account selection, QR scans, and authorization callbacks directly between official provider pages and the local wizard. Never forward sign-in URLs, verification codes, or local setup session links to anyone else.
+6. Verify your identity, workspace roots, and data access scope, then enable the service. **Expand the isolated worker and standby accounts section (`隔离执行器与备用账号`) to authorize and verify the workers you need.** Unauthorized jobs wait for an eligible account; existing bound sessions never switch accounts silently.
+7. Return to the unified workbench. DM the command bot in Lark with `"Summarize the project directory without changing files."` Check Inbox, Tasks, Work Packages, and the bot's reply. Bots and model providers only respond after you complete authorization yourself.
 
-*图为 2.0.2 的安装向导，实际步骤以当前版本提示为准。*
+![Windows 2.0.2 first-time setup wizard](../assets/setup-202.png)
 
-## 项目知识库与 OpenViking
+*Screenshot from the 2.0.2 setup wizard; follow the live prompts shown in 2.0.5.*
 
-在「项目知识库」中按项目集检索你有权访问的飞书或 Lark 团队文档和本机经验。团队空间的接入步骤见[协作指南](TEAM-COLLAB.md)。
+## Project Knowledge Base & OpenViking
 
-如果你的个人 Hub 已安装 OpenViking 页面并且你有访问权限，可以按以下步骤查看原文。
+In **Project Knowledge Base** (`项目知识库`), search authorized Lark/Feishu team docs and local notes scoped by project group. See the [Team Collaboration Guide](TEAM-COLLAB.md) for connecting team Wiki spaces.
 
-1. 在工作台打开「项目知识库」，点击「浏览 OpenViking」。
-2. 在页面中展开目录查找文档，或输入关键词搜索。
-3. 打开搜索结果，核对原文和所属项目。
+If your personal Hub already has the OpenViking page installed and your account has access, you can browse source documents directly:
 
-安装包不提供组织连接器或账号。若无法打开页面，请先核对个人 Hub 是否已安装该页面，以及当前账号是否获授权。Hub 的安装不会改变文档的访问权限。
+1. Open **Project Knowledge Base** (`项目知识库`) in the workbench and click **Browse OpenViking** (`浏览 OpenViking`).
+2. Browse folders to locate a document, or enter keywords to search.
+3. Open a result to inspect the original content and associated project.
 
-## 调整任务队列名额
+The installer does not bundle organization connectors or accounts. If the page cannot open, verify that the OpenViking page is installed in your personal Hub and that your account has permission. Installing Hub never changes upstream document permissions.
 
-新装的 Windows 版默认有 **4 个常规读写名额、1 个只读名额和 1 个 Lark 通信名额**。[先试试网页演示](https://phily027.github.io/lark-hub-studio/#queue-demo)，示例操作只在网页上生效。
+## Adjusting Task Queue Slots
 
-1. 打开「任务队列」，在「执行名额」一行点 **常规上限**。
-2. 在 **2–10** 之间选择一个整数，再点「应用」。点「取消」可保留原值。只读和 Lark 通信名额不受影响。
-3. 等待执行器上报新值。若提示心跳过期，页面显示的是上次上报的名额。若其他窗口已修改设置，请取消后重新选择。
+A fresh Windows 2.0.5 installation provides **4 regular read/write slots, 1 read-only slot, and 1 Lark communication slot** by default. [Try the interactive demo on the website](https://phily027.github.io/lark-hub-studio/#queue-demo) (changes stay on the page).
 
-**调低时正在跑的工作包会继续。** 例如已有 4 项执行中，把上限调到 2 后，等到只剩 1 项在跑，队列才有空位安排下一项。调高上限后，账号额度、工作目录和会话限制仍然有效。
+1. Open **Task Queue** (`任务队列`) and click **Regular Limit** (`常规上限`) on the execution slots row.
+2. Pick a whole number between **2 and 10**, then click **Apply** (`应用`). Click **Cancel** (`取消`) to keep your current value. The read-only and Lark communication lanes remain unaffected.
+3. Wait for the runner to report the updated value. If a heartbeat is stale, the UI displays the last reported value. If another window updated settings concurrently, cancel and pick again.
 
-**上限与实际名额可能不同。** 持续高负载时，Hub 可临时减少常规名额，为前台应用留出资源。负载缓解后，名额逐步恢复。设定上限保持不变。
+**Lowering the limit never interrupts running jobs.** For example, if 4 jobs are running and you lower the limit to 2, all 4 continue until only 1 remains active, at which point a slot opens for the next queued job. Raising the limit still respects account quotas, repository locks, and session boundaries.
 
-## 账号和功能
+**Configured limit vs. live capacity.** Under sustained CPU or memory load, Hub may temporarily reduce regular capacity to protect foreground apps, then gradually restore slots once load drops. Your configured limit remains unchanged.
 
-- **主脑与执行器** 分别保管登录状态。默认由 AGY 负责主脑、执行和首审，Codex 负责候补与独立复审。可在初次配置时选择其他支持的引擎。语言模型能否响应取决于账号、网络和实际额度。
-- **多模型账号池** 可以为 Linux 节点的三个 Gemini 席位分别获取授权链接。Windows 工作包使用本机隔离执行器身份。需要增补 Windows 账号时，在同一页点「打开授权向导」。
-- **消息巡检** 请先向指挥机器人说明想要跟进的会话、邮箱或文档范围。核对计划后，在定时任务中关联已有巡检。老板雷达的重点成员和团队 Wiki 由本人选择，详见[协作指南](TEAM-COLLAB.md)。
-- **Lark 通信专用名额** 绑定巡检后，在「任务队列」查看专用名额和排队数。巡检与代回复按顺序共用这个名额，同会话、目录写入、登录与额度限制仍会生效。主脑处理你给机器人的指令不占用这个名额。
-- **额度刷新** 常规 AGY 查询按身份缓存一小时。刷新工作台不会重复发起查询。新登录、服务启动和实际用量不足会单独处理。
-- **回执和队列** 在飞书点击决策卡，原卡和工作台会显示你的选择。任务页按委托统计，队列页按工作包统计。主脑回信与具体工作完成是两个不同的状态。
+## Accounts and Features
 
-## 已有部署与恢复
+- **Planner & Workers:** Keep separate sign-in state. By default, AGY handles planning, implementation, and primary review while Codex handles fallback and independent review. Other supported engines can be selected during initial setup. Availability depends on your account, network, and live quota.
+- **Multi-Model Account Pool:** Generate authorization links for up to three Gemini seats in the Linux node. Windows work packages use local isolated worker identities; click **Open Auth Wizard** (`打开授权向导`) on the same page to add Windows accounts.
+- **Message Patrol & VIP Radar:** Tell the command bot which chats, mailboxes, or docs you want monitored, confirm the plan, and link the existing patrol under Routines. VIP contacts and team Wikis are chosen by you—see the [Team Collaboration Guide](TEAM-COLLAB.md).
+- **Dedicated Lark Comms Slot:** Once patrol is bound, inspect its dedicated lane and queue count in Task Queue. Patrol and assisted replies share this lane sequentially while keeping session, directory, login, and quota guards active. Your direct instructions to the planner do not consume this slot.
+- **Quota Refresh:** Passive AGY usage checks are cached per identity for one hour—refreshing the workbench does not trigger repeated CLI queries. Fresh logins, service starts, and confirmed quota exhaustion are handled separately.
+- **Receipts & Queues:** Clicking a Lark decision card updates both the original card and the workbench. The Tasks page counts delegations while the Queue page counts work packages; planner replies and work package completion are tracked independently.
 
-**可原地升级的范围** 为本安装器创建且文件完整的 2.0.2、2.0.3 或 2.0.4。请按以下顺序操作。
+## Existing Installations and Recovery
 
-1. 使用原安装时的 Windows 账号，确认版本和安装来源，并备份工作区和重要数据。
-2. 等后台任务自然结束，从托盘退出桌面程序并关闭部署向导。**关闭浏览器后，旧版部署向导仍可能在后台运行 12 小时。** 若安装器提示向导仍在运行，请等它退出后再试。也可以先保存工作，确认没有任务在执行，再重启 Windows 后升级。不要强停工作包。
-3. [下载并校验](#下载并校验) 2.0.5 安装包，再运行安装器。版本、文件完整性或安装归属校验不通过时，请停止。
-4. 从原入口重新打开工作台，核对账号、项目和队列上限。已有部署的主配置和登录状态留在原地，原有上限不会被改为 4。遇到过期授权，请本人在官方界面重新登录。
+**Supported in-place upgrade targets:** Intact **2.0.2, 2.0.3, or 2.0.4** installations created by the official installer. Follow these steps in order:
 
-**外部受管或自定义后台** 不支持直接覆盖。若无法确认安装来源或出现冲突，请保留原入口、服务、WSL 发行版、配置和配对。不要靠卸载或删除目录强行切换。
+1. Sign in with the original Windows account used to install Hub, verify your version and installation origin, and back up your workspace and important data.
+2. Wait for background jobs to finish naturally, exit the desktop app from the system tray, and close the deployment wizard. **After closing the browser, the older deployment wizard can remain running in the background for up to 12 hours.** If the installer warns that the wizard is still active, wait for it to exit—or save your work, confirm no jobs are running, restart Windows, and retry. Never force-kill active jobs.
+3. [Download and verify](#download-and-verify) the 2.0.5 installer, then launch it. Stop immediately if version, file integrity, or installation ownership checks fail.
+4. Reopen the workbench from your original entry point and verify accounts, projects, and queue limits. Your existing configuration, logins, and slot limits remain in place (the limit will not reset to 4). Re-authorize any expired logins on the official provider page.
 
-- **旧版说明** 可查阅 [2.0.4](https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.4)、[2.0.3](https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.3)、[2.0.2](https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.2) 和 [2.0.1](https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.1)。
-- **中断恢复** 从桌面重开，或在提示页重试。程序核验已经装好的组件，使用已有工作区。维护页面会话到期时从桌面重新打开。若程序提示重复实例、归属不匹配或磁盘不足，请先排除冲突。
-- **需要帮助** 请记录 Windows 和应用版本、失败步骤、错误码以及已尝试的操作。只提供脱敏信息，不要附上原始日志、登录截图、个人路径或配置文件。
+**Externally managed or custom backends** cannot be overwritten directly. If you cannot verify the installation origin or encounter conflicts, preserve your existing entry points, services, WSL distribution, configs, and pairing—never uninstall or delete directories to force a switch.
 
-## English quick start
-
-1. Use Windows 10 (build 19041 or later) or 11 x64 with hardware virtualization, network access and administrator approval. Allow about 20 GB of free space. For upgrades, see the eligibility checks below.
-2. Select **English** in the [AI setup panel](https://phily027.github.io/lark-hub-studio/#ai-install) and copy the prompt to your assistant, or install manually. Download [the installer](https://github.com/phily027/lark-hub-studio/releases/download/v2.0.5/LarkHubStudio-Setup-2.0.5.exe) and [the checksum file](https://github.com/phily027/lark-hub-studio/releases/download/v2.0.5/SHA256SUMS-Windows.txt) from the [v2.0.5 release](https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.5). Run the PowerShell commands above in your download folder. The installer has no Authenticode signature. Proceed only if local policy permits it and the full SHA-256 matches the entry for the exact installer filename.
-3. On a new PC, run the installer and open Lark Hub Studio. Follow the prompts for WSL 2, Ubuntu, Persona and local tools. Approve system changes and restart the PC yourself if asked. Reopen Studio to continue.
-4. Use your own Feishu or Lark account to connect both bots. Sign in to the planner and required workers, check project access and enable the service. Ask the command bot to summarize a project directory without making changes. Confirm both the dashboard record and the reply.
-5. Keep credentials, login URLs and private settings out of chat. If setup fails, share only the affected step, a redacted error code and the operating system and app versions.
-
-### Upgrading an existing installation
-
-Only intact installations of **2.0.2, 2.0.3 or 2.0.4** created by the official installer support this in-place upgrade. Back up first. Wait for background tasks to finish, exit the deployment wizard and desktop app, then run the verified installer under the original Windows account.
-
-Closing the browser can leave the previous setup wizard running in the background for up to **12 hours**. If the installer reports that the wizard is still running, wait for it to exit. Alternatively, save your work, confirm that no tasks are running, restart Windows and retry the upgrade.
-
-Your existing configuration, sign-in state and slot limit stay in place. Expired authorizations still require you to sign in again. Do not overwrite externally managed or custom backends. Stop if the source is unknown, the version is unsupported or verification fails.
-
-### What changed in 2.0.5
-
-- A fresh installation provides **4 regular read/write slots**, **1 read-only slot** and **1 Lark communication slot**.
-- Open **任务队列** (Task Queue), select **常规上限** (Regular limit), pick a whole number from **2 to 10**, then choose **应用** (Apply). The two reserved slots stay separate. Lowering the limit lets running tasks finish before new ones start.
-- Under sustained load, Hub can temporarily reduce regular capacity. As load eases, slots return gradually. Check the latest worker report before comparing active capacity with your setting.
-- If your personal Hub already has the OpenViking page installed and you have access, open **项目知识库** (Project knowledge base) and select **浏览 OpenViking** (Browse OpenViking). Browse folders, search and open original documents there. The installer does not include organization connectors or accounts.
+- **Earlier Releases:** See [2.0.4](https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.4), [2.0.3](https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.3), [2.0.2](https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.2), and [2.0.1](https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.1).
+- **Resuming Interrupted Setup:** Reopen the desktop app or click retry on the status page. The installer verifies completed steps and reuses your existing workspace. If a maintenance session expires, reopen it from the desktop app. Resolve duplicate instances, ownership mismatches, or low-disk warnings before retrying.
+- **Getting Help:** Note your Windows version, app version, failing step, error code, and what you already tried. Share redacted diagnostics only—never attach raw logs, login screenshots, personal paths, or config files.

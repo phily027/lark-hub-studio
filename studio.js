@@ -12,47 +12,47 @@ const here = name => document.getElementById(name);
 
 // Everything in the preview is a local example. It never contacts Hub or Lark.
 const assignees = [
-  ['claude','Claude Code','任务规划','梳理需求和验收范围，安排开发与复审。'],
-  ['agy','Antigravity','开发执行','按工作包修改代码并运行项目测试。'],
-  ['codex','Codex','独立审查','核对代码差异和测试证据，反馈待修正的问题。']
+  ['claude','Claude Code','Planner','Clarifies requirements and acceptance criteria, then coordinates build and review.'],
+  ['agy','Antigravity','Builder','Implements work packages in your repo and runs project tests.'],
+  ['codex','Codex','Reviewer','Audits code diffs and test evidence, sending gaps back for fixes.']
 ];
-const statuses = ['进行中','待确认','已完成'];
+const statuses = ['Running','Review','Done'];
 const jobs = [
-  ['订单列表支持导出 CSV',1,0,'14:26','已完成导出接口，正在核对筛选条件和空列表行为。','CodeXml'],
-  ['修复移动端登录超时',2,0,'14:18','修复已提交，复审助手正在检查慢速网络下的重试次数。','ShieldCheck'],
-  ['整理支付回调测试用例',0,1,'14:02','测试用例已整理，等待确认退款回调的边界条件。','FileText'],
-  ['更新组件库使用文档',0,2,'13:48','已检查示例代码和文档链接，文档更新完成。','BookOpen'],
-  ['优化商品图片加载速度',1,2,'13:30','缩略图已按需加载，移动端与桌面端回归测试通过。','Zap'],
-  ['核对搜索接口兼容性',2,2,'11:20','已验证旧版客户端与新增筛选参数兼容。','GitPullRequest']
+  ['Add CSV export to orders list',1,0,'14:26','Export endpoint implemented; verifying active filters and empty-list behavior.','CodeXml'],
+  ['Fix mobile sign-in timeout',2,0,'14:18','Patch submitted; reviewer is checking retry counts on slow networks.','ShieldCheck'],
+  ['Draft payment webhook test cases',0,1,'14:02','Test suite prepared; waiting to confirm refund webhook edge cases.','FileText'],
+  ['Update UI component docs',0,2,'13:48','Verified code samples and documentation links; update complete.','BookOpen'],
+  ['Optimize product image loading',1,2,'13:30','Lazy thumbnails enabled; mobile and desktop regression suites passed.','Zap'],
+  ['Verify search API compatibility',2,2,'11:20','Confirmed legacy clients work with the new filter parameters.','GitPullRequest']
 ];
-const doneExamples=['商品库存筛选','购物车合并逻辑','移动端导航','订单状态同步','注册流程','分页组件','批量导入校验','结算接口','权限提示','按月统计','搜索历史','商品详情缓存','地址簿排序','消息角标','价格展示','主题配色','异常页文案','首页空状态'];
+const doneExamples=['Inventory filters','Cart merge logic','Mobile navigation','Order status sync','Sign-up flow','Pagination widget','Bulk import validation','Checkout API','Permission hints','Monthly analytics','Search history','Product detail cache','Address book sorting','Unread badge counts','Price formatting','Theme tokens','Error page copy','Home empty state'];
 doneExamples.forEach((title,i)=>{
   const who=i%3;
   const t=665-i*10;
-  jobs.push([title+'回归检查',who,2,String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0'),'回归记录与预期一致，已完成检查。','CircleCheck']);
+  jobs.push([title+' regression check',who,2,String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0'),'Regression checks matched expectations and passed.','CircleCheck']);
 });
 const articles = [
- ['团队开发规范','代码仓库','分支与提交','每个需求使用独立分支。开发完成后，在合并请求中附上变更摘要、测试记录和回退方案。'],
- ['订单导出字段定义','订单服务','API 文档','导出列表沿用当前筛选条件。字段包括订单编号、下单时间、状态和实付金额。空结果只保留列标题。'],
- ['移动端回归清单','移动应用','测试规范','覆盖弱网登录、会话过期与重试。记录设备、系统版本和可复现的执行步骤。'],
- ['上线检查与回退流程','发布流程','运维手册','核对变更范围与版本，确认备份可用，检查服务状态，并保留上一个可用版本的回退入口。']
+ ['Team engineering standards','Core Repo','Git & PRs','Create a dedicated branch per feature. Attach a change summary, test evidence, and rollback plan to every merge request.'],
+ ['Order export field spec','Orders Service','API Spec','Exports inherit active list filters. Columns include order ID, timestamp, status, and paid amount. Empty results keep the header row.'],
+ ['Mobile regression checklist','Mobile App','QA Guide','Cover weak-network login, expired sessions, and retries. Record device model, OS version, and reproducible steps.'],
+ ['Release & rollback runbook','Release Ops','Runbook','Confirm change scope and version, verify backups, check service health, and retain a rollback path to the last known good build.']
 ];
 const setup = [
- ['准备本机环境','安装 WSL 2、Ubuntu 和 Persona，准备 Windows 执行环境。'],
- ['连接飞书或 Lark','扫码授权指挥机器人和交付机器人。'],
- ['登录模型账号','按选择的角色在官方页面完成主脑与执行器授权。'],
- ['验证连接','测试模型请求、机器人权限和执行环境。'],
- ['确认工作范围','核对项目目录和上下文权限，再启用服务。'],
- ['进入工作台','在飞书发出第一条指令，回到工作台查看进度。']
+ ['Prepare local runtime','Install WSL 2, Ubuntu, and Persona, and configure the Windows execution runtime.'],
+ ['Connect Lark or Feishu','Scan QR codes to authorize both the command bot and delivery bot.'],
+ ['Sign in to model accounts','Complete planner and worker sign-in on official provider pages by role.'],
+ ['Verify connections','Test model calls, bot permissions, and the isolated worker runtime.'],
+ ['Confirm workspace scope','Review allowed repositories and context access before enabling the service.'],
+ ['Open your workbench','Send your first command in Lark and track execution in Studio.']
 ];
 const scenes = [
- ['收到任务，准备拆分','我会按当前筛选条件导出订单，保留中文列名。先检查现有接口和列表逻辑。',['确认范围和验收条件']],
- ['已拆分为三个工作包','开发和测试各自跟踪，最后由另一位助手复核。',['新增 CSV 导出接口','在列表页接入导出按钮','准备回归用例']],
- ['发现一处遗漏','筛选结果为空时，导出的 CSV 缺少列标题。已退回开发助手修正，补测通过后再交付。',['核对筛选结果','补测空列表行为']],
- ['订单导出功能已完成','现在可以导出筛选后的订单，中文列名和空列表均已验证。',['12 项测试通过','独立审查通过','已生成变更摘要']]
+ ['Task received—scoping work','I will export orders using active filters and localized column headers. Inspecting the existing endpoint and table logic first.',['Confirm scope and acceptance criteria']],
+ ['Split into three work packages','Implementation and QA are tracked independently, followed by peer review.',['Add CSV export endpoint','Wire export button in orders table','Prepare regression test cases']],
+ ['Caught a missing edge case','When filters match zero rows, the CSV omits the header row. Routed back to the builder for a fix and re-test.',['Verify filtered results','Add empty-list regression test']],
+ ['Order export is ready','Filtered orders export cleanly with localized headers and verified empty-state handling.',['12 tests passed','Independent review approved','Change summary generated']]
 ];
-const roles = ['接收需求','拆分任务','复审反馈','交付结果'];
-const names = {overview:'工作总览',tasks:'任务看板',models:'模型与分工',wiki:'团队知识库',activity:'运行记录',setup:'部署向导'};
+const roles = ['Intake','Dispatch','Peer Review','Delivery'];
+const names = {overview:'Overview',tasks:'Tasks',models:'Models & Roles',wiki:'Team Knowledge',activity:'Activity Log',setup:'Setup Guide'};
 const colors = ['#ff884e','#669fff','#af90ff','#49d3a2'];
 let page='overview', filter=-1, selected=-1, activeStep=0, interval=null;
 function spark(i) {
@@ -74,19 +74,19 @@ function jobRow(job){
    <span class="state state-${state}"><i></i>${statuses[state]}</span><time>${time}</time>${icon('ChevronRight')}</button>`;
 }
 function personRow([logo,title,role,desc]){
-  return `<div class="person">${brand(logo)}<div><b>${title}</b><small>${role}</small></div><span class="online" title="已连接"></span></div>`;
+  return `<div class="person">${brand(logo)}<div><b>${title}</b><small>${role}</small></div><span class="online" title="Connected"></span></div>`;
 }
 function overview(){
-  const metrics = [['今日任务',jobs.length,'Layers',-1],['进行中',jobs.filter(j=>j[2]===0).length,'Activity',0],['待确认',jobs.filter(j=>j[2]===1).length,'Clock3',1],['已完成',jobs.filter(j=>j[2]===2).length,'CircleCheck',2]];
+  const metrics = [['Today',jobs.length,'Layers',-1],['Running',jobs.filter(j=>j[2]===0).length,'Activity',0],['Review',jobs.filter(j=>j[2]===1).length,'Clock3',1],['Done',jobs.filter(j=>j[2]===2).length,'CircleCheck',2]];
   return `<div class="metrics">${metrics.map(([label,num,mark,target],i)=>
-    `<button data-filter="${target}" style="--line-color:${colors[i]}" aria-label="${label} ${num} 项，查看列表"><span>${icon(mark)}${label}</span><strong>${num}</strong>${spark(i)}</button>`).join('')}</div>
+    `<button data-filter="${target}" style="--line-color:${colors[i]}" aria-label="${label}: ${num} items, view list"><span>${icon(mark)}${label}</span><strong>${num}</strong>${spark(i)}</button>`).join('')}</div>
     <div class="dash-grid">
       <section class="mock-panel">
-        <div class="ptitle"><h3>最近任务</h3><button class="tiny" data-goto="tasks">查看全部 ${icon('ArrowRight')}</button></div>
+        <div class="ptitle"><h3>Recent tasks</h3><button class="tiny" data-goto="tasks">View all ${icon('ArrowRight')}</button></div>
         ${jobs.slice(0,4).map(jobRow).join('')}
       </section>
       <section class="mock-panel">
-        <div class="ptitle"><h3>协作成员</h3><button class="tiny" data-goto="models">分工 ${icon('ArrowRight')}</button></div>
+        <div class="ptitle"><h3>Agents</h3><button class="tiny" data-goto="models">Roles ${icon('ArrowRight')}</button></div>
         ${assignees.map(personRow).join('')}
       </section>
     </div>`;
@@ -95,37 +95,37 @@ function taskView(){
   if (selected!==-1){
     const [title,who,state,time,description]=jobs[selected];
     return `<div class="mock-panel task-open">
-      <button class="tiny" data-back>${icon('ArrowLeft')} 返回任务列表</button>
+      <button class="tiny" data-back>${icon('ArrowLeft')} Back to tasks</button>
       <h3>${title}</h3>
       <div class="detail-meta"><span class="state state-${state}"><i></i>${statuses[state]}</span>${brand(assignees[who][0])}${assignees[who][1]} · ${time}</div>
       <p>${description}</p>
-      <div class="progress-steps">${['任务接收','分工执行','独立审查','结果交付'].map((s,k)=>
+      <div class="progress-steps">${['Intake','Execution','Peer Review','Delivery'].map((s,k)=>
           `<span class="${k<([who===2?3:2,3,4][state])?'ok':''}">${icon('CircleCheck')}${s}</span>`).join('')}</div>
     </div>`;
   }
   const shown = jobs.filter(t=>filter===-1||t[2]===filter);
-  return `<div class="mock-filter">${['全部',...statuses].map((label,i)=>
+  return `<div class="mock-filter">${['All',...statuses].map((label,i)=>
     `<button data-filter="${i-1}" aria-pressed="${filter===i-1}">${label}</button>`).join('')}</div>
-    <section class="mock-panel"><div class="ptitle"><h3>今日任务 · ${shown.length} 项匹配</h3></div>${shown.map(jobRow).join('')}</section>`;
+    <section class="mock-panel"><div class="ptitle"><h3>Today's tasks · ${shown.length} matching</h3></div>${shown.map(jobRow).join('')}</section>`;
 }
 function documents(q=''){
   const items=articles.filter(a=>a.join(' ').toLowerCase().includes(q.toLowerCase().trim()));
   return items.map(([label,project,type,section])=>
-    `<details class="article"><summary>${icon('FileText')} ${label}<small>${project} · ${type}</small>${icon('ChevronDown')}</summary><p>${section}</p></details>`).join('') || '<p class="empty">没有匹配的样例，试试「订单」或「回归」。</p>';
+    `<details class="article"><summary>${icon('FileText')} ${label}<small>${project} · ${type}</small>${icon('ChevronDown')}</summary><p>${section}</p></details>`).join('') || '<p class="empty">No matching docs—try “order” or “regression”.</p>';
 }
 function otherView(){
   if(page==='models')return `<div class="model-list">${assignees.map(a=>
     `<section class="mock-panel">${personRow(a)}<p>${a[3]}</p></section>`).join('')}</div>
-    <div class="mock-info">${icon('Workflow')} 角色可按项目分配。模型和可用额度取决于本机登录的工具。</div>`;
-  if(page==='wiki')return `<label class="mock-input">${icon('Search')}<input id="demo-search" type="search" placeholder="搜索示例文档，如「订单」" aria-label="搜索示例文档"></label><section id="demo-docs" class="mock-panel">${documents()}</section>`;
-  if(page==='activity')return `<section class="mock-panel log"><div class="ptitle"><h3>订单导出 · 工作包记录</h3></div>
-    ${[['14:26','Antigravity','正在核对筛选结果'],['14:22','Codex','已准备 12 项回归用例'],['14:18','Antigravity','完成导出接口开发'],['14:12','Claude Code','拆分任务并明确验收条件'],['14:10','飞书','收到订单导出需求']].map(([t,n,v],i)=>
+    <div class="mock-info">${icon('Workflow')} Roles can be configured per project. Available models and quotas depend on your signed-in local tools.</div>`;
+  if(page==='wiki')return `<label class="mock-input">${icon('Search')}<input id="demo-search" type="search" placeholder="Search sample docs, e.g. order" aria-label="Search sample docs"></label><section id="demo-docs" class="mock-panel">${documents()}</section>`;
+  if(page==='activity')return `<section class="mock-panel log"><div class="ptitle"><h3>Order export · Work package log</h3></div>
+    ${[['14:26','Antigravity','Verifying filtered export results'],['14:22','Codex','Prepared 12 regression test cases'],['14:18','Antigravity','Completed export endpoint implementation'],['14:12','Claude Code','Split work packages and acceptance criteria'],['14:10','Lark','Received order export request']].map(([t,n,v],i)=>
     `<div><time>${t}</time>${icon(i?'CircleCheck':'Activity')}<b>${n}</b><span>${v}</span></div>`).join('')}</section>`;
   return `<div class="setup-tiles">${setup.map(([title,desc],i)=>`<article class="mock-panel"><b>0${i+1}</b><h3>${title}</h3><p>${desc}</p></article>`).join('')}</div>`;
 }
 function draw(focus=false){
   $$('.rail [data-page]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.page===page));
-  desk.innerHTML=`<div class="desk-head"><h2 tabindex="-1">${names[page]}</h2><span><i class="online"></i>本机运行正常</span></div>`+
+  desk.innerHTML=`<div class="desk-head"><h2 tabindex="-1">${names[page]}</h2><span><i class="online"></i>Local service healthy</span></div>`+
     (page==='overview'?overview():page==='tasks'?taskView():otherView());
   desk.scrollTop=0;
   if(focus) $('h2',desk).focus({preventScroll:true});
@@ -152,26 +152,26 @@ function updateStep(k){
   activeStep=k;
   $$('.flow-list button').forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
   const [title,message,items]=scenes[k];
-  $('#dialogue').innerHTML=`<div class="bubble">给订单列表加一个 CSV 导出，保留当前筛选条件和中文列名。</div>
+  $('#dialogue').innerHTML=`<div class="bubble">Add a CSV export to the orders list, preserving active filters and localized column headers.</div>
     <div class="bot-msg"><img src="assets/icon.png" alt="" width="27" height="27"><div>
       <small>Hub Studio · ${roles[k]}</small>
       <div class="reply"><h3>${icon(k===3?'CircleCheck':'MessageCircle')}${title}</h3><p>${message}</p>
       ${items.map((label,i)=>`<div class="reply-line">${icon(k===1?'CircleDot':k===2&&i===1?'Clock3':'Check')}${label}</div>`).join('')}
       </div></div></div>`;
   $('#steps').innerHTML=roles.map((_,n)=>'<i class="'+(k===n?'active':'')+'"></i>').join('');
-  $('#nextStep').innerHTML=k===3?'从头开始 '+icon('RotateCcw'):'下一步 '+icon('ArrowRight');
+  $('#nextStep').innerHTML=k===3?'Restart '+icon('RotateCcw'):'Next '+icon('ArrowRight');
 }
 function stopDemo(){
   clearInterval(interval);
   interval=null;
-  $('#play').innerHTML=icon('Play')+'自动演示';
+  $('#play').innerHTML=icon('Play')+'Auto play';
 }
 $$('.flow-list button').forEach((b,i)=>b.addEventListener('click',()=>{stopDemo();updateStep(i)}));
 $('#nextStep').addEventListener('click',()=>{stopDemo();updateStep((activeStep+1)%scenes.length)});
 $('#play').addEventListener('click',()=>{
   if(interval){stopDemo();return}
   if(activeStep===3)updateStep(0);
-  $('#play').innerHTML=icon('Pause')+'暂停演示';
+  $('#play').innerHTML=icon('Pause')+'Pause';
   interval=setInterval(()=>{updateStep(activeStep+1);if(activeStep===3)stopDemo()},3800);
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopDemo()});
@@ -181,7 +181,7 @@ const burger=$('.hamburger');
 function menu(open){
   burger.setAttribute('aria-expanded',String(open));
   burger.innerHTML=icon(open?'X':'Menu');
-  burger.setAttribute('aria-label',open?'关闭导航':'打开导航');
+  burger.setAttribute('aria-label',open?'Close navigation':'Open navigation');
   $('#navigation').classList.toggle('open',open);
 }
 burger.addEventListener('click',e=>{
@@ -195,7 +195,7 @@ matchMedia('(min-width: 961px)').addEventListener('change',()=>menu(false));
 const expand=$('#expand');
 function windowControl(large){
   expand.innerHTML=icon(large?'Minimize2':'Maximize2');
-  expand.title=large?'退出放大':'放大预览';
+  expand.title=large?'Collapse preview':'Expand preview';
   expand.setAttribute('aria-label',expand.title);
 }
 expand.addEventListener('click',()=>{
@@ -224,18 +224,18 @@ const promptLabel = $('#prompt-label'), promptStatus = $('#prompt-status');
 const promptCopy = $('#copy-prompt');
 const languages = $$('[data-language]', install);
 const promptLabels = {
-  'zh-CN': {
-    title: installTitle.textContent, intro: installIntro.textContent,
-    installer:'下载 Windows 安装包', checksum:'SHA-256 校验文件',
-    preview: promptLabel.textContent, copy: promptCopy.textContent.trim(),
-    done: '已复制，粘贴给 AI', manual: '请手动复制下方已选中的提示词。'
-  },
   en: {
-    title: 'Install with AI',
+    title: installTitle.textContent, intro: installIntro.textContent,
     installer:'Download for Windows', checksum:'SHA-256 file',
-    intro: 'Paste the prompt into your AI assistant. It can check this PC, upgrade eligibility and the installer. You handle sign-in, approvals and restarts.',
-    preview: 'Preview', copy: 'Copy install prompt',
+    preview: promptLabel.textContent, copy: promptCopy.textContent.trim(),
     done: 'Copied. Paste into your AI assistant.', manual: 'Copy the selected prompt below manually.'
+  },
+  'zh-CN': {
+    title: '让 AI 帮你安装',
+    installer:'下载 Windows 安装包', checksum:'SHA-256 校验文件',
+    intro: '把提示词粘贴给电脑上的 AI 助手，让它核对安装环境、升级条件和文件。登录、授权和重启由你完成。',
+    preview: '提示词预览', copy: '复制 AI 安装提示词',
+    done: '已复制，粘贴给 AI', manual: '请手动复制下方已选中的提示词。'
   }
 };
 function setPromptLanguage(lang) {
@@ -256,7 +256,7 @@ function setPromptLanguage(lang) {
 }
 languages.forEach(button => button.addEventListener('click', () => setPromptLanguage(button.dataset.language)));
 async function copyPrompt(shortcut) {
-  if (shortcut) setPromptLanguage('zh-CN');
+  if (shortcut) setPromptLanguage('en');
   const labels = promptLabels[install.lang];
   const field = here('prompt-' + install.lang);
   try {
@@ -264,13 +264,13 @@ async function copyPrompt(shortcut) {
     if (shortcut) {
       shortcut.innerHTML = icon('Check') + labels.done;
       clearTimeout(shortcut.timer);
-      shortcut.timer = setTimeout(() => shortcut.innerHTML = icon('Copy') + labels.copy, 3200);
+      shortcut.timer = setTimeout(() => shortcut.innerHTML = icon('Copy') + 'Copy AI install prompt', 3200);
     } else if (!field.hidden) {
       promptStatus.textContent = labels.done;
     }
   } catch {
     if (field.hidden) return;
-    if (shortcut) shortcut.innerHTML = icon('Copy') + labels.copy;
+    if (shortcut) shortcut.innerHTML = icon('Copy') + 'Copy AI install prompt';
     promptStatus.textContent = labels.manual;
     field.focus({preventScroll:true});
     field.select();
@@ -281,11 +281,12 @@ async function copyPrompt(shortcut) {
 $$('.copy-install').forEach(button => button.addEventListener('click', () => copyPrompt(button)));
 promptCopy.addEventListener('click', () => copyPrompt());
 
-const modalTitles={verify:'校验安装包',architecture:'本机工作架构',coffee:'支持作者',help:'支持与交流',quick:'快捷跳转'};
-const shortcuts=[['产品预览','preview'],['工作流程','reel'],['按钮卡片','decisions'],['核心能力','features'],['任务队列与名额','queue-demo'],['文档检索','flash-mount'],['系统架构','architecture'],['快速上手','wizard'],['AI 安装提示词','ai-install'],['常见问题','faq'],['下载桌面版','download'],['支持与交流','support']];
+const modalTitles={verify:'Verify installer',architecture:'Local Architecture',coffee:'Support development',help:'Support & Contact',quick:'Quick jump'};
+const shortcuts=[['Interactive Preview','preview'],['Workflow','reel'],['Decision Cards','decisions'],['Core Features','features'],['Task Queue & Slots','queue-demo'],['Knowledge Search','flash-mount'],['System Architecture','architecture'],['Quick Start','wizard'],['AI Install Prompt','ai-install'],['FAQ','faq'],['Download Desktop','download'],['Support','support']];
 function quickLinks(q=''){
-  return shortcuts.filter(([label])=>label.includes(q.trim())).map(([label,id])=>
-    `<a href="#${id}">${label}${icon('ArrowRight')}</a>`).join('')||'<p>没有匹配的栏目</p>';
+  const term=q.trim().toLowerCase();
+  return shortcuts.filter(([label])=>label.toLowerCase().includes(term)).map(([label,id])=>
+    `<a href="#${id}">${label}${icon('ArrowRight')}</a>`).join('')||'<p>No matching sections</p>';
 }
 function showModal(key){
   if(popup.open||full.open)return;
@@ -293,7 +294,7 @@ function showModal(key){
   here('pop-title').textContent=modalTitles[key];
   const content=here('pop-body');
   if(key==='quick'){
-    content.innerHTML='<input id="quick" type="search" autocomplete="off" placeholder="查找页面栏目" aria-label="查找页面栏目"><div class="jump">'+quickLinks()+'</div>';
+    content.innerHTML='<input id="quick" type="search" autocomplete="off" placeholder="Jump to section" aria-label="Jump to section"><div class="jump">'+quickLinks()+'</div>';
     here('quick').oninput=e=>$('.jump').innerHTML=quickLinks(e.target.value);
     here('quick').onkeydown=e=>{
       if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('.jump a')?.click()}
@@ -326,15 +327,15 @@ popup.addEventListener('click',async e=>{
   const value=btn.previousElementSibling;
   try{
     await navigator.clipboard.writeText(value.textContent.trim());
-    btn.innerHTML=icon('Check')+'已复制';
+    btn.innerHTML=icon('Check')+'Copied';
   }catch{
     const range=document.createRange();
     range.selectNodeContents(value);
     const selection=window.getSelection();
     selection.removeAllRanges();
     selection.addRange(range);
-    btn.textContent='请手动复制';
+    btn.textContent='Copy manually';
   }
   clearTimeout(btn.timer);
-  btn.timer=setTimeout(()=>btn.innerHTML=icon('Copy')+'复制',2500);
+  btn.timer=setTimeout(()=>btn.innerHTML=icon('Copy')+'Copy',2500);
 });

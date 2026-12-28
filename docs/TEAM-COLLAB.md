@@ -1,22 +1,22 @@
-# 用飞书知识库与同事共享项目资料
+# Share Project Knowledge via Lark Wiki
 
-## 第一次接入
+## Initial Setup
 
-1. 由知识库管理员在飞书或 Lark 中选择团队 Wiki 空间，确认哪些成员可以查看或编辑。建议按项目建立目录，再按仓库区分设计、开发规范和排障记录。
-2. 每位同事在自己的电脑上完成 Hub 授权。各自使用本人的机器人和模型账号。
-3. 打开工作台中的知识库，使用同一空间链接或空间 ID 接入。同步后搜索一篇已知文档，核对标题、正文和所属项目。
-4. 优先用飞书原文核对关键决定。遇到权限变化时，先在飞书确认访问范围，再重新同步。
+1. Have your knowledge base administrator select a team Wiki space in Lark or Feishu and confirm which members can view or edit it. Organizing folders by project—then splitting design docs, engineering standards, and troubleshooting notes by repository—works best.
+2. Each teammate authorizes Hub on their own PC using their own bot and model accounts.
+3. Open **Project Knowledge Base** in the workbench and connect using the same Wiki space URL or space ID. After syncing, search for a known document to verify its title, body, and project mapping.
+4. Always cross-check critical decisions against the original Lark document. When permissions change, verify access in Lark first and then re-sync.
 
-## 分享经验
+## Sharing Notes & Lessons Learned
 
-记录问题现象、适用项目、解决方法和验证结果。分享前删去个人私聊、客户信息、登录链接和密钥。发布时检查目标空间及可见范围。同步已有团队文档和向团队发布本机经验是两个独立操作。
+Record the symptom, affected project, fix, and verification evidence. Remove private chats, customer data, sign-in links, and secrets before sharing, and double-check the target space and visibility before publishing. Syncing existing team docs and publishing a local note are separate, explicit actions.
 
-项目名称、仓库和模块可以写在标题或首段，例如「订单服务 · 导出模块 · 大批量导出超时」。这样新成员可以先检索既有结论，再决定是否重新调查。
+Include the project, repository, and module in the title or opening line—for example, `Orders Service · Export Module · Large Export Timeout`—so teammates can find established answers before investigating from scratch.
 
-## 同事找不到内容时
+## Troubleshooting Missing Content
 
-- **飞书原文也打不开。** 先请空间管理员核对成员或文档访问权限。分享链接不会改变权限。
-- **飞书能打开，Hub 查不到。** 确认登录的组织、空间和项目筛选条件，查看上次同步结果，再刷新。
-- **执行权限不同。** 团队共享资料不授予他人指挥你的机器人、确认卡片或操作你电脑的权限。
+- **Cannot open the doc in Lark either:** Ask the space admin to verify member or document permissions. Sharing a link does not grant access.
+- **Opens in Lark, but missing in Hub:** Confirm your signed-in organization, Wiki space, and active project filter, inspect the latest sync receipt, and refresh.
+- **Execution permissions stay separate:** Sharing team documentation never grants teammates access to command your bot, approve cards, or run tasks on your PC.
 
-如需旧版通气群和多维表格的说明，请参考 [1.7.0 版本的协作指南](https://github.com/phily027/lark-hub-studio/blob/v1.7.0/docs/TEAM-COLLAB.md)。
+For legacy group-feed and Base collaboration docs, see the [v1.7.0 collaboration guide](https://github.com/phily027/lark-hub-studio/blob/v1.7.0/docs/TEAM-COLLAB.md).

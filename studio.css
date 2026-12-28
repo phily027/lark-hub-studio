@@ -325,7 +325,7 @@ dialog::backdrop{background:#14151876;backdrop-filter:blur(6px)}
   .brand{font-size:19px}
   .actions{gap:15px}
   .rail-brand{margin-left:5px;font-size:16px}
-  .job{grid-template-columns:1fr 67px 46px}
+  .job{grid-template-columns:1fr 78px 46px}
   .job .engine{display:none}
   .ptitle{height:53px}
   .mock-panel{padding-inline:12px}
@@ -373,7 +373,7 @@ dialog::backdrop{background:#14151876;backdrop-filter:blur(6px)}
   #ai-install{grid-template-columns:1fr;gap:22px;margin-bottom:44px}
   .install-info p{margin:8px 0 16px}
   .install-preview textarea{height:144px}
-  .job{grid-template-columns:1fr 67px 48px}
+  .job{grid-template-columns:1fr 78px 48px}
   .job .engine{display:none}
   .journey{grid-template-columns:1fr;gap:20px}
   .flow-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -484,14 +484,14 @@ dialog::backdrop{background:#14151876;backdrop-filter:blur(6px)}
   h1{font-size:clamp(36px,10.1vw,49px);margin:20px auto 16px;line-height:1.28}
   h1 em{margin-right:0}
   .intro p{max-width:98%;line-height:1.8;font-size:15px}
-  .hero .downloads .btn{padding:0 4px;font-size:clamp(12px,3.7vw,14px);gap:6px}
-  .hero .downloads{gap:9px}
+  .hero .downloads{grid-template-columns:1fr;max-width:290px;gap:10px}
+  .hero .downloads .btn{padding:0 16px;font-size:14px;gap:8px}
   .ribbon{top:126px;height:475px;background-size:112% 100%;opacity:.78}
   .preview{margin-top:43px}
   .desk{padding:16px 13px}
   .window-id span{font-size:10px}
   .window-bar{padding-inline:12px}
-  .job{grid-template-columns:1fr 57px;min-height:52px}
+  .job{grid-template-columns:1fr 72px;min-height:52px}
   .job time{display:none}
   .desk-head h2{font-size:18px}
   .desk-head span{font-size:11px}

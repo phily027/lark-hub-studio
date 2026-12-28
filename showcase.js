@@ -3,18 +3,18 @@
   const tour=$('#tour'), film=$('#film'), launch=$('#start-tour');
   const slot=$('#card-slot'), caption=$('#caption');
   const answers = {
-    choice:[['A','CSV'],['B','Excel'],['C','两种都要']],
-    review:[['approve','同意'],['reject','拒绝'],['modify','要求修改']]
+    choice:[['A','CSV'],['B','Excel'],['C','Both']],
+    review:[['approve','Approve'],['reject','Reject'],['modify','Request changes']]
   };
-  const decisionTitle={choice:'订单列表需要哪种导出格式？',review:'确认将导出功能交给测试团队？'};
+  const decisionTitle={choice:'Which export format for the orders list?',review:'Hand off the export feature to QA?'};
   const explanation={
-    choice:'导出文件会保留当前筛选条件。请选择你希望团队使用的格式。',
-    review:'开发和独立审查已完成，12 项回归测试通过。确认后交给测试团队验收。'
+    choice:'Exports keep the active table filters. Choose the format you want the team to ship.',
+    review:'Implementation and independent review are complete, with 12 regression tests passing. Confirm to hand off to QA.'
   };
   const labelFor=([id,label])=>id.length===1?id+' · '+label:label;
   const doneColor={reject:'red',modify:'amber'};
   function choiceCard(type,answer,staticView=false){
-    const status=answer?({approve:'已批准',reject:'已拒绝',modify:'已要求修改'}[answer[0]]||'已选择 '+labelFor(answer)):'请选择一项';
+    const status=answer?({approve:'Approved',reject:'Rejected',modify:'Changes requested'}[answer[0]]||'Selected '+labelFor(answer)):'Choose an option';
     const actions=answers[type].map((item,i)=>{
       const state=item[0]==='reject'?'negative':i===0&&type==='review'?'main-action':'';
       const tag=staticView?'span':'button';
@@ -24,7 +24,7 @@
     return `<div class="decision-card ${answer?doneColor[answer[0]]||'green':''}">
       <div class="decision-title"><b>${decisionTitle[type]}</b><small>${status}</small></div>
       <div class="decision-message">${explanation[type]}</div>
-      ${answer?`<div class="card-confirm">${icon('CircleCheck')} 已记录 · 示例任务已同步</div>`:
+      ${answer?`<div class="card-confirm">${icon('CircleCheck')} Recorded · Sample task synced</div>`:
         `<div class="option-row">${actions}</div>`}
     </div>`;
   }
@@ -34,7 +34,7 @@
     which=type;picked=false;
     $$('.sample-switch button').forEach(btn=>btn.setAttribute('aria-pressed',String(type===btn.dataset.example)));
     slot.innerHTML=choiceCard(type);
-    caption.textContent='等待你选择';
+    caption.textContent='Waiting for your choice';
     $('#reset-card').disabled=true;
   }
   $$('.sample-switch button').forEach(btn=>btn.addEventListener('click',()=>renderChoice(btn.dataset.example)));
@@ -44,7 +44,7 @@
     picked=true;
     const item=answers[which][Number(btn.dataset.choice)];
     slot.innerHTML=choiceCard(which,item);
-    caption.textContent={approve:'已交给测试团队',reject:'已停止，不再执行',modify:'等待补充修改意见'}[item[0]]||'主脑已收到方案 '+item[0];
+    caption.textContent={approve:'Handed off to QA',reject:'Stopped—no further action',modify:'Waiting for revision notes'}[item[0]]||'Planner received option '+item[0];
     $('#reset-card').disabled=false;
     if(event.detail===0)$('#reset-card').focus({preventScroll:true});
   });
@@ -74,11 +74,14 @@
     $('#queue-running').textContent=running;
     $('#queue-done').textContent=completed;
     $('#queue-waiting').textContent=waiting;
-    let message=high?'模拟持续高负载，常规上限从 '+configured+' 暂降至 '+available+'。':'当前上限为 '+available+'。';
-    if(!running)message+='全部完成，点「重置」可重新体验。';
-    else if(running>available)message+=running+' 项继续执行'+(waiting?'，再完成 '+(running-available+1)+' 项才有空位。':'。');
-    else if(!waiting)message+='剩余工作包都在执行。';
-    else message+='每完成一项，下一项就能开始。';
+    let message=high?'High load simulated: regular capacity stepped down from '+configured+' to '+available+'.':'Active regular limit is '+available+'.';
+    if(!running)message+=' All jobs finished—click Reset to try again.';
+    else if(running>available){
+      const need=running-available+1;
+      message+=' '+running+' running jobs continue'+(waiting?'; finish '+need+' more to free a slot.':'.');
+    }
+    else if(!waiting)message+=' All remaining jobs are running.';
+    else message+=' Each finished job immediately starts the next queued one.';
     $('#queue-result').textContent=message;
   }
   limit.addEventListener('change',()=>{apply.disabled=Number(limit.value)===configured});
@@ -95,27 +98,27 @@
   $('.queue-example',demo).hidden=false;
 
   const story = [
-    {title:'在飞书里说清目标',body:'把期望的结果和验收条件直接告诉指挥机器人。',content:()=>`
-      <div class="clip-brief"><div class="clip-label">${brand('lark')} 飞书 · 指挥机器人</div>
-      <div class="brief-text">给订单列表加个导出按钮，<br><b>保留筛选条件和中文列名。</b></div>
-      <div class="clip-answer"><img width="23" height="23" alt="" src="assets/icon.png"> 收到，正在整理需求。<i></i></div></div>`},
-    {title:'关键选择，由你决定',body:'直接点选方案，结果写回原卡，桌面端同步更新。',content:()=>`
+    {title:'Set the goal in Lark',body:'Tell the command bot what you want shipped and how to verify it.',content:()=>`
+      <div class="clip-brief"><div class="clip-label">${brand('lark')} Lark · Command Bot</div>
+      <div class="brief-text">Add an export button to the orders list,<br><b>keeping active filters and headers.</b></div>
+      <div class="clip-answer"><img width="23" height="23" alt="" src="assets/icon.png"> Got it—scoping requirements now.<i></i></div></div>`},
+    {title:'Key decisions stay with you',body:'Pick directly on the card. The card updates in place and syncs to Studio.',content:()=>`
       <div class="clip-card">${choiceCard('choice',null,true)}</div>`,after:()=>{
         const card=$('.clip-card',film);
         if(card)card.innerHTML=choiceCard('choice',answers.choice[1],true);
       }},
-    {title:'开发与复审分开进行',body:'每个工作包都有执行记录。另一位助手独立检查改动。',content:()=>`
+    {title:'Separate build and peer review',body:'Every work package keeps an execution trail, and a second agent audits the diff.',content:()=>`
       <div class="crew">${assignees.map(([logo,name,role],i)=>`<div style="--order:${i}">${brand(logo)}<span><b>${name}</b><small>${role}</small></span>${icon(i===2?'GitPullRequest':'CircleCheck')}</div>`).join('')}</div>`},
-    {title:'回到对话里看验收结果',body:'查看改动范围和测试记录，再决定下一步。',content:()=>`
+    {title:'Review acceptance receipts in chat',body:'Check the change scope and test evidence right in Lark before moving on.',content:()=>`
       <div class="clip-result">
-        <div class="clip-label">${icon('CircleCheck')} 订单导出已完成</div>
-        <div class="receipt-list">${['Excel 已保留中文列名','筛选条件与列表一致','12 项回归测试通过','独立审查通过'].map((line,i)=>`<div style="--order:${i}">${icon('Check')}${line}</div>`).join('')}</div>
+        <div class="clip-label">${icon('CircleCheck')} Order export complete</div>
+        <div class="receipt-list">${['Excel keeps localized headers','Active filters match table rows','12 regression tests passed','Independent review approved'].map((line,i)=>`<div style="--order:${i}">${icon('Check')}${line}</div>`).join('')}</div>
       </div>`}
   ];
   const duration=5000;
   let current=0,handle=0,elapsed=0,started=0,playing=false,finished=false,answered=false;
   const pbtn=$('#pause-tour');
-  $('#sequence').innerHTML=story.map((scene,i)=>`<button type="button" data-jump="${i}" aria-label="第 ${i+1} 幕 · ${scene.title}"><span></span></button>`).join('');
+  $('#sequence').innerHTML=story.map((scene,i)=>`<button type="button" data-jump="${i}" aria-label="Scene ${i+1} · ${scene.title}"><span></span></button>`).join('');
   const cues=$$('[data-jump]');
   function drawTime(){
     const active=elapsed/duration;
@@ -128,7 +131,7 @@
   function pause(){
     cancelAnimationFrame(handle);playing=false;
     pbtn.innerHTML=icon(finished?'RotateCcw':'Play');
-    pbtn.setAttribute('aria-label',finished?'重新播放':'继续演示');
+    pbtn.setAttribute('aria-label',finished?'Replay tour':'Resume tour');
     tour.classList.remove('playing');
   }
   function changeScene(index){
@@ -149,7 +152,7 @@
     $('#scene-title').textContent=scene.title;
     $('#scene-copy').textContent=scene.body;
     $('#tour-back').disabled=!index;
-    $('#tour-next').setAttribute('aria-label',index===story.length-1?'返回第一幕':'下一幕');
+    $('#tour-next').setAttribute('aria-label',index===story.length-1?'Back to first scene':'Next scene');
     if(!playing)pause();
     drawTime();
   }
@@ -169,7 +172,7 @@
     tour.classList.add('playing');
     started=performance.now()-elapsed;
     pbtn.innerHTML=icon('Pause');
-    pbtn.setAttribute('aria-label','暂停演示');
+    pbtn.setAttribute('aria-label','Pause tour');
     handle=requestAnimationFrame(tick);
   }
   function jumpTo(i){pause();changeScene((i+story.length)%story.length)}
