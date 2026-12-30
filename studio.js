@@ -256,13 +256,13 @@ function setPromptLanguage(lang) {
 }
 languages.forEach(button => button.addEventListener('click', () => setPromptLanguage(button.dataset.language)));
 async function copyPrompt(shortcut) {
-  if (shortcut) setPromptLanguage('en');
+  // Respect the language selected in the install preview on every copy button.
   const labels = promptLabels[install.lang];
   const field = here('prompt-' + install.lang);
   try {
     await navigator.clipboard.writeText(field.value);
     if (shortcut) {
-      shortcut.innerHTML = icon('Check') + labels.done;
+      shortcut.innerHTML = icon('Check') + (install.lang === 'en' ? 'Prompt copied' : '提示词已复制');
       clearTimeout(shortcut.timer);
       shortcut.timer = setTimeout(() => shortcut.innerHTML = icon('Copy') + 'Copy AI install prompt', 3200);
     } else if (!field.hidden) {
@@ -282,7 +282,7 @@ $$('.copy-install').forEach(button => button.addEventListener('click', () => cop
 promptCopy.addEventListener('click', () => copyPrompt());
 
 const modalTitles={verify:'Verify installer',architecture:'Local Architecture',coffee:'Support development',help:'Support & Contact',quick:'Quick jump'};
-const shortcuts=[['Interactive Preview','preview'],['Workflow','reel'],['Decision Cards','decisions'],['Core Features','features'],['Task Queue & Slots','queue-demo'],['Knowledge Search','flash-mount'],['System Architecture','architecture'],['Quick Start','wizard'],['AI Install Prompt','ai-install'],['FAQ','faq'],['Download Desktop','download'],['Support','support']];
+const shortcuts=[['Interactive Preview','preview'],['Workflow','reel'],['Decision Cards','decisions'],['Core Features','features'],['Task Follow-up & Quota','follow-up'],['Task Queue & Slots','queue-demo'],['Knowledge Search','flash-mount'],['System Architecture','architecture'],['Quick Start','wizard'],['AI Install Prompt','ai-install'],['FAQ','faq'],['Download Desktop','download'],['Support','support']];
 function quickLinks(q=''){
   const term=q.trim().toLowerCase();
   return shortcuts.filter(([label])=>label.toLowerCase().includes(term)).map(([label,id])=>
@@ -339,3 +339,49 @@ popup.addEventListener('click',async e=>{
   clearTimeout(btn.timer);
   btn.timer=setTimeout(()=>btn.innerHTML=icon('Copy')+'Copy',2500);
 });
+
+// Local demonstration of three task checks. It sends no message or request.
+const examples206 = {
+  reply: {
+    title: 'Check the sign-in report',
+    action: 'Nudge planner', done: 'Reply verified',
+    before: ['Waiting for confirmation', 'The investigation is complete. Check whether the answer reached the requester.'],
+    after: ['Closed · Delivery confirmed', 'The planner found a matching reply. No second message or approval card was needed.']
+  },
+  priority: {
+    title: 'Fix an export error',
+    action: 'Set priority to P0', done: 'Priority updated',
+    before: ['P2 · Third in line', 'Two routine jobs are ahead of this fix. Move it to the front of the eligible queue.'],
+    after: ['P0 · Next eligible job', 'The fix and its eligible subtasks move ahead of regular work. Active jobs keep their slots.']
+  },
+  quota: {
+    title: 'Check the default account',
+    action: 'Refresh quota', done: 'Quota refreshed',
+    before: ['Waiting for quota · 3% left', 'The weekly allowance may have reset. Check the signed-in account for a fresh reading.'],
+    after: ['Available · 96% left', 'The provider confirmed capacity. Eligible jobs may resume on this account once a slot opens.']
+  }
+};
+let activeExample = 'reply';
+function showCheck(completed) {
+  const example = examples206[activeExample];
+  const [status, description] = completed ? example.after : example.before;
+  const screen = here('follow-case');
+  screen.classList.toggle('confirmed', completed);
+  $('h4', screen).textContent = example.title;
+  $('.follow-status', screen).textContent = status;
+  $('p', screen).textContent = description;
+  const action = here('follow-action');
+  action.textContent = completed ? example.done : example.action;
+  action.disabled = completed;
+  if (!motion.matches && screen.animate)
+    screen.animate([{opacity:.45, transform:'translateY(4px)'},{opacity:1, transform:'none'}], {duration:230, easing:'ease-out'});
+}
+const sampleButtons = $$('.follow-switch button');
+sampleButtons.forEach(button => button.addEventListener('click', () => {
+  if (button.dataset.case === activeExample) return;
+  activeExample = button.dataset.case;
+  sampleButtons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+  showCheck(false);
+}));
+here('follow-action').addEventListener('click', () => showCheck(true));
+here('follow-reset').addEventListener('click', () => showCheck(false));

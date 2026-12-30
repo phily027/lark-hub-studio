@@ -6,73 +6,77 @@
 
 **Assign tasks in Lark or Feishu—run coding, testing, and peer review locally on your PC.**
 
-[Website & Interactive Demo](https://phily027.github.io/lark-hub-studio/) · [Copy AI Install Prompt](https://phily027.github.io/lark-hub-studio/#ai-install) · [Windows 2.0.5](https://github.com/phily027/lark-hub-studio/releases/download/v2.0.5/LarkHubStudio-Setup-2.0.5.exe) · [Install Guide](docs/QUICKSTART.md)
+[Website & Interactive Demo](https://phily027.github.io/lark-hub-studio/) · [Copy AI Install Prompt](https://phily027.github.io/lark-hub-studio/#ai-install) · [Windows 2.0.6](https://github.com/phily027/lark-hub-studio/releases/download/v2.0.6/LarkHubStudio-Setup-2.0.6.exe) · [Install Guide](docs/QUICKSTART.md)
 
 </div>
 
-**Optional for release teams** · [Google Play review for Windows](docs/PLAY-REVIEW.md) includes a read-only Console check and a separate Hub integration for maintainers.
+**One full Windows installer** works on a new PC and on supported existing installations. You can go straight to 2.0.6 without installing earlier versions or a separate update package. Setup downloads runtime dependencies online. You authorize your own accounts and services.
 
-## What's New in Windows 2.0.5
+## What's New in Windows 2.0.6
 
-[Try live slot controls on the website](https://phily027.github.io/lark-hub-studio/#queue-demo) · [Task Queue guide](docs/QUICKSTART.md#adjusting-task-queue-slots)
-
-- **4 regular read/write slots by default on new installs.** Plus 1 dedicated read-only slot and 1 dedicated Lark communication slot. Adjusting the regular limit never takes away from the two reserved lanes.
-- **Adjustable concurrency in Task Queue.** Open **Regular Limit**, pick a whole number from **2 to 10**, and click **Apply**. Lowering the limit from 4 to 2 lets the 4 active jobs finish without interruption; new work waits until a slot opens.
-- **Automatic load throttling.** Under sustained CPU or memory pressure, Hub temporarily reduces regular concurrency to keep your desktop responsive, then restores slots gradually once load eases. The workbench displays both your configured limit and live capacity.
+- **Follow up with the planner.** Ask it to check an unanswered task. It can verify a delivered reply, recognize an accepted replacement for a cancelled work package, and close eligible tasks without repeating the work. [Try a sample recheck](https://phily027.github.io/lark-hub-studio/#follow-up).
+- **Set priorities from the queue.** Give urgent work P0 and inspect why a package is waiting. Running jobs can finish. The default allocation remains 4 read/write, 1 read-only and 1 Lark slot. [Try the slot controls](https://phily027.github.io/lark-hub-studio/#queue-demo).
+- **Check account availability.** Pick the default account or a signed-in alternate. Refresh quota after a reset. Each connection still needs authorization for its role.
+- **Keep decisions in Lark.** Owner decisions and exceptions use explicit confirmations. [Google Play review](docs/PLAY-REVIEW.md) is now included, off by default, and requires your team's release settings.
 
 ## Install Windows with AI
 
-**Back up first before upgrading.** Intact installations of **2.0.2, 2.0.3, or 2.0.4** created by the official installer support in-place upgrades. Wait for background jobs to finish, exit the deployment wizard and desktop app, and run the installer under the original Windows account. Your existing accounts, sign-in state, settings, and slot limit stay intact (the limit is never reset to 4); expired authorizations still require you to sign in again. Externally managed or customized backends cannot be overwritten directly. If the source is unknown, the version does not match, or verification fails, stop and read [Existing Installations and Recovery](docs/QUICKSTART.md#existing-installations-and-recovery).
+**Back up before upgrading.** Intact installations of **2.0.2, 2.0.3, 2.0.4, or 2.0.5** created by the official installer support in-place upgrades. Let background jobs finish, exit the deployment wizard and desktop app, and run the installer under the original Windows account. If setup detects active work, wait and retry. Your existing accounts, sign-in state, settings, and slot limit stay intact (the limit is never reset to 4); expired authorizations still require you to sign in again. Externally managed or customized backends cannot be overwritten directly. If the source is unknown, the version does not match, or verification fails, stop and read [Existing Installations and Recovery](docs/QUICKSTART.md#existing-installations-and-recovery).
 
 [Copy in one click on the website](https://phily027.github.io/lark-hub-studio/#ai-install) or use the copy button on the block below and paste it into your local AI assistant. Your assistant can verify prerequisites, download the installer, and check its SHA-256 hash. Handle system approvals, restarts, and account sign-ins yourself—or follow the [manual install guide](docs/QUICKSTART.md).
 
 ```text
-Help me install or upgrade to Lark Hub Studio v2.0.5 on Windows and verify it.
-If you cannot operate this PC, walk me through each step and how to check it.
+Help me install or upgrade Lark Hub Studio 2.0.6 on Windows.
+Use the same full installer for a new PC or a supported upgrade.
+No earlier version or separate add-on is required. If you cannot
+operate this PC, walk me through the steps and verify each result.
 
-1. Start with read-only checks. This requires Windows 11 x64 or Windows 10 x64
-(build 19041 or later). Check hardware virtualization, WSL 2, network access
-and free space (20 GB recommended). For a new PC, follow the setup wizard.
-For an existing installation, remind me to back up first. Upgrade only an
-intact 2.0.2, 2.0.3 or 2.0.4 installation created by the official installer.
-Use the original Windows account. Wait for background jobs to finish, then
-exit the deployment wizard and desktop app. The old wizard may stay active
-for up to 12 hours after the browser closes. Wait for it to exit, or ask me
-to save my work, confirm no jobs are running and restart Windows before retrying.
-Never force-stop jobs, uninstall, delete data or unregister a WSL distribution. Stop if the backend is externally
-managed or customized, the source is unknown, or a version or file check fails.
-Do not overwrite or migrate an unsupported installation.
+1. Check the PC without changing anything. Confirm Windows 11 x64 or
+Windows 10 x64 build 19041 or later, virtualization support, WSL 2
+status, network access and free space (20 GB recommended).
+If Hub exists, remind me to back up first. Only upgrade an intact
+official installation of 2.0.2, 2.0.3, 2.0.4 or 2.0.5 under its
+original Windows account. Stop on a custom or externally managed
+backend, unknown origin, version mismatch or failed file check.
+Wait for active tasks to finish. Exit the setup wizard and desktop
+app. Older wizards can stay active for up to 12 hours. If busy, wait
+and retry. Never force-stop tasks, remove data or unregister WSL.
 
-2. Download only these two files from the official release below.
-https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.5
-LarkHubStudio-Setup-2.0.5.exe and SHA256SUMS-Windows.txt
-Run this PowerShell command in the download folder.
-(Get-FileHash .\LarkHubStudio-Setup-2.0.5.exe -Algorithm SHA256).Hash
-Compare the full installer hash with the entry for that exact filename.
-If anything is missing, the source is uncertain or the hash differs, stop.
-Do not run the installer in those cases.
+2. Get both files from this official release only.
+https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.6
+LarkHubStudio-Setup-2.0.6.exe and SHA256SUMS-Windows.txt
+In the download folder, use PowerShell to calculate the installer hash.
+(Get-FileHash .\LarkHubStudio-Setup-2.0.6.exe -Algorithm SHA256).Hash
+Match all 64 characters to that exact filename in the checksum file.
+Stop on a missing file, uncertain source or mismatch.
 
-3. The installer is unsigned. After verification, if local policy allows it,
-launch the installer. For new installs, follow the wizard for WSL 2, Ubuntu,
-Persona and local tools. For upgrades, retain my settings, logins and limits.
-Leave admin approval, restarts, QR scans, sign-in and expired authorizations
-to me. Never bypass system protections or read, request or transmit passwords,
-verification codes, tokens, sign-in links or private settings.
+3. The installer is unsigned. Run it only if verified and permitted
+by local policy. On a new PC, follow setup for WSL 2, Ubuntu, Persona
+and the local tools. Let me handle admin prompts, restarts, QR codes,
+sign-in and expired authorizations. Never request, copy or transmit
+my passwords, login links, codes, tokens or private configuration.
+Leave external write permissions unchanged. Keep Google Play review
+off unless I explicitly request a separate configuration.
 
-4. For new installs, help me connect the command and delivery bots in Feishu
-or Lark and sign in to the planner and required workers. Have me approve access,
-enable the service and message the command bot “Summarize the project directory
-without changing files.” Check the dashboard record and reply. In Task Queue,
-check that new installations default to 4 regular read/write slots, 1 read-only
-slot and 1 Lark communication slot. For upgrades, verify my existing settings.
-Distinguish configured limits from temporary reductions under load. Do not
-change limits without my approval. Report completed and pending steps. On
-failure, give only redacted steps, the error code and a suggested next action.
+4. Confirm the desktop app shows version 2.0.6. On a new PC, help me
+authorize my Lark or Feishu command and delivery bots, planner and
+chosen workers. Let me confirm workspace access and enable service.
+Ask me to DM the command bot “Summarize the project directory without
+changing files.” Verify its reply and the workbench record. Check
+Task Queue for 4 regular, 1 read-only and 1 Lark slot on a new PC.
+On upgrade, verify that my accounts, settings and limits were kept.
+Report completed steps, anything pending and redacted errors only.
 ```
 
 ![Windows 2.0.2 multi-model account pool](assets/windows-202.png)
 
 *Windows 2.0.2 workbench screenshot captured in an isolated test environment.*
+
+## For product managers
+
+Leave the project path blank to start in a local Git workspace. No company repository is included. Map a business process or prototype a workflow with sample data. Live operational questions require a separately authorized, read-only company data source. [Try three product examples](docs/QUICKSTART.md#start-as-a-product-manager-without-a-repository).
+
+[Copy a Codex setup prompt for product managers (Chinese)](docs/PRODUCT-CODEX.zh-CN.md)
 
 ## Start from a Single Message
 
@@ -88,13 +92,13 @@ DM the command bot with `"Inspect the order export feature first and list the fi
 
 ## Windows Download
 
-[Download Windows 10 / 11 x64 Installer · 41.41 MB](https://github.com/phily027/lark-hub-studio/releases/download/v2.0.5/LarkHubStudio-Setup-2.0.5.exe) · [v2.0.5 Release Notes](https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.5)
+[Download Windows 10 / 11 x64 Installer · 41.67 MB](https://github.com/phily027/lark-hub-studio/releases/download/v2.0.6/LarkHubStudio-Setup-2.0.6.exe) · [v2.0.6 Release Notes](https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.6)
 
-The Windows installer does not include an Authenticode signature. Before running it, verify the full SHA-256 digest against [SHA256SUMS-Windows.txt](https://github.com/phily027/lark-hub-studio/releases/download/v2.0.5/SHA256SUMS-Windows.txt).
+The Windows installer does not include an Authenticode signature. Before running it, verify the full SHA-256 digest against [SHA256SUMS-Windows.txt](https://github.com/phily027/lark-hub-studio/releases/download/v2.0.6/SHA256SUMS-Windows.txt).
 
-Windows 2.0.5 SHA-256:
+Windows 2.0.6 SHA-256
 
-`5c3669a468324b6314a3c516197a2a07578dde1ed4bd4a9b342cf1d332e67c7b`
+`f01446c68de7ab79afd3458f45b41f881fde41d7a2814fac81991516f2f31f72`
 
 ## First-Time Setup on Windows
 
@@ -110,6 +114,7 @@ Your task ledger, indexes, and working directories remain on your PC. Task-relev
 
 ## Releases & Support
 
+- [Windows 2.0.6 Release Notes & Checksums](https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.6)
 - [Windows 2.0.5 Release Notes & Checksums](https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.5)
 - [Windows 2.0.4 Release Notes & Checksums](https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.4)
 - [Windows 2.0.3 Release Notes & Checksums](https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.3)

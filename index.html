@@ -13,11 +13,11 @@
   <meta property="og:url" content="https://phily027.github.io/lark-hub-studio/">
   <meta property="og:image" content="https://phily027.github.io/lark-hub-studio/assets/studio-preview.png">
   <link rel="icon" type="image/png" href="assets/icon.png">
-  <link rel="stylesheet" href="studio.css?v=2.0.5-en">
-  <link rel="stylesheet" href="showcase.css?v=2.0.5-en">
-  <noscript><style>.copy-install,#copy-prompt,.prompt-languages{display:none}</style></noscript>
-  <script defer src="studio.js?v=2.0.5-en"></script>
-  <script defer src="showcase.js?v=2.0.5-en"></script>
+  <link rel="stylesheet" href="studio.css?v=2.0.6-en">
+  <link rel="stylesheet" href="showcase.css?v=2.0.6-en">
+  <noscript><style>.copy-install,#copy-prompt,.prompt-languages,#follow-up{display:none}</style></noscript>
+  <script defer src="studio.js?v=2.0.6-en"></script>
+  <script defer src="showcase.js?v=2.0.6-en"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to main content</a>
@@ -48,11 +48,11 @@
       </div>
     </div>
     <div class="intro wrap">
-      <a class="version" href="#queue-demo"><b>Windows v2.0.5</b> Try the live worker slot controls <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ChevronRight"/></svg></a>
+      <a class="version" href="#follow-up"><b>Windows v2.0.6</b> Try a task follow-up <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ChevronRight"/></svg></a>
       <h1 id="headline">Bring an <em>AI dev team</em> into Lark</h1>
-      <p>Send a message in Lark or Feishu—local AI tools handle coding, testing, and review. <br class="desktop">Follow task progress and sign-offs right inside the thread.</p>
-      <div class="downloads" aria-label="Windows 2.0.5 download and AI setup">
-        <a class="btn orange" data-download="windows" href="https://github.com/phily027/lark-hub-studio/releases/download/v2.0.5/LarkHubStudio-Setup-2.0.5.exe"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Win"/></svg> Download for Windows</a>
+      <p>Send a task in Lark or Feishu. Your local AI tools code, test and review. <br class="desktop">Track progress and make decisions in the same conversation.</p>
+      <div class="downloads" aria-label="Windows 2.0.6 download and AI setup">
+        <a class="btn orange" data-download="windows" href="https://github.com/phily027/lark-hub-studio/releases/download/v2.0.6/LarkHubStudio-Setup-2.0.6.exe"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Win"/></svg> Download for Windows</a>
         <button id="copy-install" class="btn white copy-install" type="button" aria-live="polite" title="Copy Windows x64 AI install prompt"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Copy"/></svg>Copy AI install prompt</button>
         <noscript><a class="btn white" href="#ai-install"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Copy"/></svg>View AI install prompt</a></noscript>
       </div>
@@ -134,10 +134,39 @@
   <section class="feature-zone" id="features">
     <div class="wrap section">
       <div class="section-head">
-        <div class="overline">Windows 2.0.5 · Core Capabilities</div>
-        <h2>Keep complex orchestration local</h2>
-        <p>You set the goals and permissions; Hub records every work package from start to sign-off.</p>
+        <div class="overline">Inside the workbench</div>
+        <h2>Stay in control of the queue</h2>
+        <p>Choose what runs next and see when a task needs your decision.</p>
       </div>
+      <section id="follow-up" class="follow-demo" aria-labelledby="follow-title">
+        <div class="follow-copy">
+          <div class="overline">New in Windows 2.0.6</div>
+          <h3 id="follow-title">See what’s holding up a task.</h3>
+          <p>Ask the planner to check a reply, move urgent work ahead, or refresh an account after a quota reset.</p>
+          <div class="follow-switch" role="group" aria-label="Choose a sample task">
+            <button type="button" aria-pressed="true" data-case="reply">Follow-up</button>
+            <button type="button" aria-pressed="false" data-case="priority">Priority</button>
+            <button type="button" aria-pressed="false" data-case="quota">Quota</button>
+          </div>
+        </div>
+        <div class="follow-screen">
+          <div class="follow-top">
+            <span><img src="assets/icon.png" width="20" height="20" alt="">Task details</span>
+            <button type="button" id="follow-reset" aria-label="Reset selected example">
+              <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#RotateCcw"/></svg>Reset
+            </button>
+          </div>
+          <div id="follow-case" role="status" aria-atomic="true">
+            <h4>Check the sign-in report</h4>
+            <div class="follow-status">Waiting for confirmation</div>
+            <p>The investigation is complete. Check whether the answer reached the requester.</p>
+          </div>
+          <div class="follow-controls">
+            <button id="follow-action" type="button">Nudge planner</button>
+            <span>Local demo · No messages sent</span>
+          </div>
+        </div>
+      </section>
       <section class="queue-showcase" id="queue-demo" aria-labelledby="queue-title">
         <div class="queue-copy">
           <div class="overline">Task Queue · Interactive Demo</div>
@@ -196,7 +225,7 @@
             <div><img src="assets/codex.svg" width="33" height="33" alt=""><small>Review</small></div>
           </div>
           <h3>Multi-model collaboration by role</h3>
-          <p>The planner splits work packages while workers handle coding and testing. Hand code review to a second model—any gaps route straight back to the original task.</p>
+          <p>Choose a default account or a signed-in alternate for the role. Check available quota and route review to a second model.</p>
           <button class="text-btn" data-demo="models">View model roles <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ArrowRight"/></svg></button>
         </article>
         <article id="why">
@@ -206,7 +235,7 @@
             <div><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#RefreshCw"/></svg> Peer review <time>Active</time></div>
           </div>
           <h3>Verifiable execution trail</h3>
-          <p>Task state and execution receipts stay on your machine so you can verify coding, tests, and review step by step. Open any entry to inspect the full task and acceptance evidence.</p>
+          <p>See which work package took over a cancelled job. After the planner verifies the replacement passed review, eligible tasks can close automatically.</p>
           <button class="text-btn" data-demo="activity">View activity log <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ArrowRight"/></svg></button>
         </article>
       </div>
@@ -217,18 +246,18 @@
   <section class="wrap section start" id="wizard">
     <div class="section-head">
       <div class="overline">Windows · Install &amp; Upgrade</div>
-      <h2>From setup to your first command</h2><p>Windows 10 / 11 x64 · Hardware virtualization required · 20 GB free space recommended. Initial setup needs network access and administrator approval.</p>
+      <h2>One installer for new PCs and upgrades</h2><p>Install 2.0.6 directly. No earlier version or separate upgrade package is needed.<br>Windows 10 / 11 x64 · Hardware virtualization · 20 GB free recommended.<br>Setup needs internet access and administrator approval. You sign in to each service.</p>
     </div>
     <section id="ai-install" lang="en" aria-labelledby="install-title">
       <div class="install-info">
-        <div class="overline"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Win"/></svg> Windows x64 · v2.0.5</div>
+        <div class="overline"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Win"/></svg> Windows x64 · v2.0.6</div>
         <h3 id="install-title">Install with AI</h3>
         <p id="install-intro">Paste the prompt into your AI assistant. It can check this PC, upgrade eligibility, and the installer. You handle sign-in, approvals, and restarts.</p>
         <button class="btn ink" id="copy-prompt" type="button"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Copy"/></svg>Copy install prompt</button>
         <div id="prompt-status" role="status"></div>
         <div class="prompt-downloads">
-          <a id="prompt-installer" href="https://github.com/phily027/lark-hub-studio/releases/download/v2.0.5/LarkHubStudio-Setup-2.0.5.exe">Download for Windows</a>
-          <a id="prompt-checksum" href="https://github.com/phily027/lark-hub-studio/releases/download/v2.0.5/SHA256SUMS-Windows.txt">SHA-256 file</a>
+          <a id="prompt-installer" href="https://github.com/phily027/lark-hub-studio/releases/download/v2.0.6/LarkHubStudio-Setup-2.0.6.exe">Download for Windows</a>
+          <a id="prompt-checksum" href="https://github.com/phily027/lark-hub-studio/releases/download/v2.0.6/SHA256SUMS-Windows.txt">SHA-256 file</a>
         </div>
         <noscript>Select and copy the prompt manually from the preview. <a href="https://github.com/phily027/lark-hub-studio#install-windows-with-ai">View in README</a></noscript>
       </div>
@@ -240,83 +269,82 @@
             <button type="button" data-language="zh-CN" aria-pressed="false" lang="zh-CN">中文</button>
           </div>
         </div>
-        <textarea id="prompt-en" lang="en" aria-labelledby="prompt-label" aria-describedby="prompt-status" readonly spellcheck="false">Help me install or upgrade to Lark Hub Studio v2.0.5 on Windows and verify it.
-If you cannot operate this PC, walk me through each step and how to check it.
+        <textarea id="prompt-en" lang="en" aria-labelledby="prompt-label" aria-describedby="prompt-status" readonly spellcheck="false">Help me install or upgrade Lark Hub Studio 2.0.6 on Windows.
+Use the same full installer for a new PC or a supported upgrade.
+No earlier version or separate add-on is required. If you cannot
+operate this PC, walk me through the steps and verify each result.
 
-1. Start with read-only checks. This requires Windows 11 x64 or Windows 10 x64
-(build 19041 or later). Check hardware virtualization, WSL 2, network access
-and free space (20 GB recommended). For a new PC, follow the setup wizard.
-For an existing installation, remind me to back up first. Upgrade only an
-intact 2.0.2, 2.0.3 or 2.0.4 installation created by the official installer.
-Use the original Windows account. Wait for background jobs to finish, then
-exit the deployment wizard and desktop app. The old wizard may stay active
-for up to 12 hours after the browser closes. Wait for it to exit, or ask me
-to save my work, confirm no jobs are running and restart Windows before retrying.
-Never force-stop jobs, uninstall, delete data or unregister a WSL distribution. Stop if the backend is externally
-managed or customized, the source is unknown, or a version or file check fails.
-Do not overwrite or migrate an unsupported installation.
+1. Check the PC without changing anything. Confirm Windows 11 x64 or
+Windows 10 x64 build 19041 or later, virtualization support, WSL 2
+status, network access and free space (20 GB recommended).
+If Hub exists, remind me to back up first. Only upgrade an intact
+official installation of 2.0.2, 2.0.3, 2.0.4 or 2.0.5 under its
+original Windows account. Stop on a custom or externally managed
+backend, unknown origin, version mismatch or failed file check.
+Wait for active tasks to finish. Exit the setup wizard and desktop
+app. Older wizards can stay active for up to 12 hours. If busy, wait
+and retry. Never force-stop tasks, remove data or unregister WSL.
 
-2. Download only these two files from the official release below.
-https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.5
-LarkHubStudio-Setup-2.0.5.exe and SHA256SUMS-Windows.txt
-Run this PowerShell command in the download folder.
-(Get-FileHash .\LarkHubStudio-Setup-2.0.5.exe -Algorithm SHA256).Hash
-Compare the full installer hash with the entry for that exact filename.
-If anything is missing, the source is uncertain or the hash differs, stop.
-Do not run the installer in those cases.
+2. Get both files from this official release only.
+https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.6
+LarkHubStudio-Setup-2.0.6.exe and SHA256SUMS-Windows.txt
+In the download folder, use PowerShell to calculate the installer hash.
+(Get-FileHash .\LarkHubStudio-Setup-2.0.6.exe -Algorithm SHA256).Hash
+Match all 64 characters to that exact filename in the checksum file.
+Stop on a missing file, uncertain source or mismatch.
 
-3. The installer is unsigned. After verification, if local policy allows it,
-launch the installer. For new installs, follow the wizard for WSL 2, Ubuntu,
-Persona and local tools. For upgrades, retain my settings, logins and limits.
-Leave admin approval, restarts, QR scans, sign-in and expired authorizations
-to me. Never bypass system protections or read, request or transmit passwords,
-verification codes, tokens, sign-in links or private settings.
+3. The installer is unsigned. Run it only if verified and permitted
+by local policy. On a new PC, follow setup for WSL 2, Ubuntu, Persona
+and the local tools. Let me handle admin prompts, restarts, QR codes,
+sign-in and expired authorizations. Never request, copy or transmit
+my passwords, login links, codes, tokens or private configuration.
+Leave external write permissions unchanged. Keep Google Play review
+off unless I explicitly request a separate configuration.
 
-4. For new installs, help me connect the command and delivery bots in Feishu
-or Lark and sign in to the planner and required workers. Have me approve access,
-enable the service and message the command bot “Summarize the project directory
-without changing files.” Check the dashboard record and reply. In Task Queue,
-check that new installations default to 4 regular read/write slots, 1 read-only
-slot and 1 Lark communication slot. For upgrades, verify my existing settings.
-Distinguish configured limits from temporary reductions under load. Do not
-change limits without my approval. Report completed and pending steps. On
-failure, give only redacted steps, the error code and a suggested next action.</textarea>
-        <textarea id="prompt-zh-CN" lang="zh-CN" aria-labelledby="prompt-label" aria-describedby="prompt-status" readonly spellcheck="false" hidden>请帮我在这台电脑上安装或升级到 Lark Hub Studio v2.0.5，并验证结果。
-如果你不能操作本机，请逐步指导我，并说明怎样检查每步结果。
+4. Confirm the desktop app shows version 2.0.6. On a new PC, help me
+authorize my Lark or Feishu command and delivery bots, planner and
+chosen workers. Let me confirm workspace access and enable service.
+Ask me to DM the command bot “Summarize the project directory without
+changing files.” Verify its reply and the workbench record. Check
+Task Queue for 4 regular, 1 read-only and 1 Lark slot on a new PC.
+On upgrade, verify that my accounts, settings and limits were kept.
+Report completed steps, anything pending and redacted errors only.</textarea>
+        <textarea id="prompt-zh-CN" lang="zh-CN" aria-labelledby="prompt-label" aria-describedby="prompt-status" readonly spellcheck="false" hidden>请帮我在 Windows 上安装或升级 Lark Hub Studio 2.0.6 并验收。
+新电脑和支持升级的电脑用同一完整安装包，无需先装旧版或单独扩展。
+如果你不能操作本机，请逐步指导我检查每一步的结果。
 
-1. 先只读检查环境。需要 Windows 11 x64 或 Windows 10 x64（内部版本 19041 及以上）。
-检查硬件虚拟化、WSL 2、联网情况和可用空间（建议预留 20 GB）。
-新电脑按向导安装。已有工作区时，先提醒我备份，并核对原安装方式。
-仅在本安装器创建的 2.0.2、2.0.3 或 2.0.4 文件完整时，才从原 Windows 账号升级。
-等后台任务自然结束，退出部署向导和桌面程序。不要强停任务、卸载、删除数据或注销 WSL。
-关闭浏览器后旧向导仍可能在后台运行 12 小时。请等它退出，或提醒我保存工作，
-确认没有任务在执行后由我重启 Windows 再升级。
-遇到外部受管或自定义后台、来源不明、版本不匹配或校验失败时停止，不要覆盖或迁移。
+1. 先只读检查。需要 Windows 11 x64 或 Windows 10 x64（内部版本 19041 及以上）。
+检查硬件虚拟化、WSL 2 状态、联网和可用空间（建议预留 20 GB）。
+已有 Hub 时先提醒我备份。仅对官方安装器创建、文件完整的
+2.0.2、2.0.3、2.0.4 或 2.0.5 使用原 Windows 账号升级。
+外置托管、自定义后台、来源不明、版本不符或文件校验失败时停止。
+等在跑任务完成后退出向导和桌面程序。旧向导可能在后台保留 12 小时。
+提示忙碌时请等待后重试。不要强停任务、删除数据或注销 WSL 发行版。
 
-2. 仅从下面的官方发布页下载这两个文件。
-https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.5
-LarkHubStudio-Setup-2.0.5.exe 和 SHA256SUMS-Windows.txt
-在下载目录用 PowerShell 计算安装包 SHA-256，命令如下。
-(Get-FileHash .\LarkHubStudio-Setup-2.0.5.exe -Algorithm SHA256).Hash
-与清单中同名文件的完整哈希值比对。文件缺失、来源不明或校验不一致时停止，绝不运行。
+2. 只从以下官方发布页下载两个文件。
+https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.6
+LarkHubStudio-Setup-2.0.6.exe 和 SHA256SUMS-Windows.txt
+在下载目录用 PowerShell 计算安装包的 SHA-256。
+(Get-FileHash .\LarkHubStudio-Setup-2.0.6.exe -Algorithm SHA256).Hash
+与清单里同名文件的全部 64 位逐一比对。缺文件、来源不明或不一致时停止。
 
-3. 安装包未附代码签名。校验通过且符合本机策略时，启动安装包，按向导继续。
-新装时按提示准备 WSL 2、Ubuntu、Persona 和本机工具。升级时保留原配置、登录状态和名额。
-管理员确认、重启、扫码、登录和过期授权由我操作。不要绕过系统保护，也不要读取、
-索取或传输密码、验证码、令牌、授权链接或私密配置。
+3. 安装包未附代码签名。确认校验通过且符合本机策略后再运行。
+新电脑按向导准备 WSL 2、Ubuntu、Persona 和本机工具。
+管理员批准、重启、扫码、登录和过期授权由我操作。不要索取、复制或传输
+密码、授权链接、验证码、令牌或个人配置。保持外部写入权限不变。
+除非我明确要求另行配置，否则不要开启 Google Play 送审。
 
-4. 新装时指导我连接飞书或 Lark 的指挥与交付机器人，登录主脑和所需执行器。
-由我确认项目权限并启用服务，再私聊指挥机器人发送“请只读总结项目目录，不修改文件”。
-核对工作台记录和回复。在「任务队列」核对名额。新装默认常规读写 4、只读 1、Lark 通信 1。
-升级后核对原有设置，勿重置为新装默认值。若负载高，请区分设定上限和实际名额。
-未经我确认不要修改上限。说明已验证和待完成的步骤。出错时仅提供脱敏后的步骤、
-错误码和下一步建议。</textarea>
+4. 确认应用版本为 2.0.6。新装时指导我授权飞书或 Lark 的指挥机器人、
+交付机器人、主脑和所选执行器。由我确认工作区权限、启用服务，并私聊
+指挥机器人发送“请只读总结项目目录，不修改文件”。核对回复与工作台记录。
+新装在「任务队列」核对默认名额，常规读写 4、只读 1、Lark 通信 1。
+升级则核对原账号、配置和名额是否保留。说明已完成、待完成项和脱敏报错。</textarea>
       </div>
     </section>
     <div class="upgrade-info" id="upgrade">
       <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#RefreshCw"/></svg>
       <div><h3>Already installed?</h3>
-        <p>Intact 2.0.2, 2.0.3, and 2.0.4 installations created by the official installer support in-place upgrades. Back up first, let background jobs finish, exit the deployment wizard and desktop app, and upgrade under the original Windows account. Accounts, settings, and slot limits stay intact; expired logins still need re-authorization. <a href="#upgrade-help">Check eligibility</a></p>
+        <p>Intact 2.0.2, 2.0.3, 2.0.4, and 2.0.5 installations created by the official installer support in-place upgrades. Back up first, let background jobs finish, exit the deployment wizard and desktop app, and upgrade under the original Windows account. If setup reports busy, wait and retry. Existing accounts, settings and slot limits stay intact. Reauthorize expired logins when prompted. <a href="#upgrade-help">Check eligibility</a></p>
       </div>
     </div>
     <div class="steps">
@@ -331,10 +359,12 @@ LarkHubStudio-Setup-2.0.5.exe 和 SHA256SUMS-Windows.txt
     <div class="faq" id="faq">
       <h2>FAQ</h2>
       <div>
+        <details id="product-managers"><summary>Can I start without a code repository? <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ChevronDown"/></svg></summary><p>Yes. Leave the project path blank to create a local Git workspace. Product managers can map a business process or build a clickable prototype with sample data. Live data requires separately authorized read-only access from your company. <a href="https://github.com/phily027/lark-hub-studio/blob/main/docs/QUICKSTART.md#start-as-a-product-manager-without-a-repository">Try three product examples</a></p></details>
         <details><summary>Which accounts do I need? <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ChevronDown"/></svg></summary><p>You need a Lark or Feishu account with permission to create or authorize apps. By default, AGY handles planning, execution, and first review, while Codex handles fallback and independent review. If you enable Claude, you also need a Claude account. The planner and isolated workers sign in separately, and connection checks use a small amount of model quota.</p></details>
-        <details id="upgrade-help"><summary>Which installations can upgrade, and when should I stop? <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ChevronDown"/></svg></summary><p>Only upgrade intact 2.0.2, 2.0.3, or 2.0.4 installations created by the official installer under the original Windows account. Upgrading never resets your existing slot limit back to 4. After closing the browser, the older wizard may remain running in the background for up to 12 hours—wait for it to exit, or save your work, confirm no jobs are active, and restart Windows before retrying. Externally managed or customized backends cannot be overwritten directly. Stop and keep your original setup if the source is uncertain, the version does not match, or verification fails. <a href="https://github.com/phily027/lark-hub-studio/blob/main/docs/QUICKSTART.md#existing-installations-and-recovery">Read upgrade guide</a></p></details>
+        <details id="upgrade-help"><summary>Which installations can upgrade, and when should I stop? <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ChevronDown"/></svg></summary><p>Only upgrade intact 2.0.2, 2.0.3, 2.0.4, or 2.0.5 installations created by the official installer under the original Windows account. Upgrading never resets your existing slot limit back to 4. After closing the browser, the older wizard may remain running in the background for up to 12 hours—wait for it to exit, or save your work, confirm no jobs are active, and restart Windows before retrying. Externally managed or customized backends cannot be overwritten directly. Stop and keep your original setup if the source is uncertain, the version does not match, or verification fails. <a href="https://github.com/phily027/lark-hub-studio/blob/main/docs/QUICKSTART.md#existing-installations-and-recovery">Read upgrade guide</a></p></details>
         <details><summary>Do I need a cloud server or public IP? <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ChevronDown"/></svg></summary><p>No separate cloud server is required. Hub connects outbound from your PC to Lark and model providers, so you only need internet access. Keep your PC powered on, online, and awake if you want it to handle tasks while you are away.</p></details>
         <details><summary>Where are my code and session data stored? <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ChevronDown"/></svg></summary><p>Your working directories, task ledger, and local search indexes stay on your PC. Relevant context is sent to model providers, Lark, and connected services only as needed for each task. Choose working directories and knowledge spaces according to your project access policy.</p></details>
+        <details id="play-review"><summary>Do I need a separate Google Play download? <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ChevronDown"/></svg></summary><p>Google Play review is included in 2.0.6 and starts disabled. The older ZIP is only for 2.0.5. Teams that submit releases must configure their own authorized Console access, signing information and tools. The owner requests review in a direct message. Publishing requires a separate decision. <a href="https://github.com/phily027/lark-hub-studio/blob/main/docs/PLAY-REVIEW.md">Read the Google Play review guide</a></p></details>
         <details><summary>How do I open OpenViking? <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ChevronDown"/></svg></summary><p>If your personal Hub already has the OpenViking page installed and you have access, open Project Knowledge Base and click Browse OpenViking. You can browse folders or search by keyword to open source documents. The installer does not bundle organization connectors or accounts—if the page will not open, check your installation and access permissions first.</p></details>
         <details><summary>How do I share a knowledge base with teammates? <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ChevronDown"/></svg></summary><p>Each teammate authorizes their own Hub and connects to the same Wiki space they already have access to. Sharing a space ID never grants access automatically. <a href="https://github.com/phily027/lark-hub-studio/blob/main/docs/TEAM-COLLAB.md" target="_blank" rel="noopener">Read team collaboration guide</a></p></details>
         <details><summary>How do I verify the downloaded installer? <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ChevronDown"/></svg></summary><p>The Windows installer does not carry an Authenticode signature. Open Verify Installer in the download section, copy the SHA-256 hash for the Windows executable, and compare every character with your local PowerShell hash output. If they do not match, stop and re-download from the official release page.</p></details>
@@ -344,13 +374,13 @@ LarkHubStudio-Setup-2.0.5.exe 和 SHA256SUMS-Windows.txt
 
   <section class="wrap" id="download">
     <div class="download-box">
-      <div class="overline">Desktop App</div>
+      <div class="overline">Windows · Full installer</div>
       <h2><span>Put your AI team</span> to work on your PC</h2>
-      <div class="downloads" aria-label="Windows 2.0.5 download and AI setup">
-        <div><a class="btn orange" data-download="windows" href="https://github.com/phily027/lark-hub-studio/releases/download/v2.0.5/LarkHubStudio-Setup-2.0.5.exe"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Win"/></svg> Download for Windows</a><small>v2.0.5 · Windows x64 · 41.41 MB</small></div>
+      <div class="downloads" aria-label="Windows 2.0.6 download and AI setup">
+        <div><a class="btn orange" data-download="windows" href="https://github.com/phily027/lark-hub-studio/releases/download/v2.0.6/LarkHubStudio-Setup-2.0.6.exe"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Win"/></svg> Download for Windows</a><small>v2.0.6 · Windows x64 · 41.67 MB</small></div>
         <div><button class="btn white copy-install" type="button" aria-live="polite" title="Copy Windows x64 AI install prompt"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Copy"/></svg>Copy AI install prompt</button><noscript><a class="btn white" href="#ai-install"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Copy"/></svg>View AI install prompt</a></noscript><small>Paste into your local AI assistant</small></div>
       </div>
-      <div class="links"><button class="text-btn" data-modal="verify"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ShieldCheck"/></svg> Verify installer</button><a class="text-btn" href="#wizard">Prerequisites</a><a class="text-btn" href="https://github.com/phily027/lark-hub-studio/releases" rel="noopener" target="_blank">All releases</a><a class="text-btn" href="https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.5" target="_blank" rel="noopener">Release notes <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ArrowUpRight"/></svg></a></div>
+      <div class="links"><button class="text-btn" data-modal="verify"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ShieldCheck"/></svg> Verify installer</button><a class="text-btn" href="#wizard">Prerequisites</a><a class="text-btn" href="https://github.com/phily027/lark-hub-studio/releases" rel="noopener" target="_blank">All releases</a><a class="text-btn" href="https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.6" target="_blank" rel="noopener">Release notes <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ArrowUpRight"/></svg></a></div>
     </div>
   </section>
 </main>
@@ -358,8 +388,8 @@ LarkHubStudio-Setup-2.0.5.exe 和 SHA256SUMS-Windows.txt
 <footer class="wrap" id="support">
   <div class="footer-main">
     <div><a class="brand" href="#content"><img src="assets/icon.png" alt="" width="29" height="29">Lark Hub Studio</a><p>Your local AI engineering workbench</p></div>
-    <div><h3>Product</h3><a href="#preview">Interactive preview</a><a href="#download">Download desktop</a><a href="https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.5" target="_blank" rel="noopener">Changelog <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ArrowUpRight"/></svg></a></div>
-    <div><h3>Documentation</h3><a href="https://github.com/phily027/lark-hub-studio/blob/main/docs/QUICKSTART.md" target="_blank" rel="noopener">Quick start <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ArrowUpRight"/></svg></a><a href="https://github.com/phily027/lark-hub-studio/blob/main/docs/TEAM-COLLAB.md" target="_blank" rel="noopener">Team collaboration <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ArrowUpRight"/></svg></a><button data-modal="architecture">Architecture</button></div>
+    <div><h3>Product</h3><a href="#preview">Interactive preview</a><a href="#download">Download desktop</a><a href="https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.6" target="_blank" rel="noopener">Changelog <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ArrowUpRight"/></svg></a></div>
+    <div><h3>Documentation</h3><a href="https://github.com/phily027/lark-hub-studio/blob/main/docs/QUICKSTART.md" target="_blank" rel="noopener">Quick start <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ArrowUpRight"/></svg></a><a href="https://github.com/phily027/lark-hub-studio/blob/main/docs/TEAM-COLLAB.md" target="_blank" rel="noopener">Team collaboration <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#ArrowUpRight"/></svg></a><a href="https://github.com/phily027/lark-hub-studio/blob/main/docs/PLAY-REVIEW.md">Google Play review</a><button data-modal="architecture">Architecture</button></div>
     <div><h3>Support</h3><a href="mailto:Anemophily@foxmail.com">Anemophily@foxmail.com</a><button data-modal="help">Deployment help</button><button data-modal="coffee"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Coffee"/></svg> Buy me a coffee</button></div>
   </div>
   <div class="footer-end"><span>© 2026 phily · Lark Hub Studio</span><span>Independently built desktop tool. Trademarks belong to their respective owners.</span><button id="shortcut" class="text-btn">Quick jump <kbd>Ctrl K</kbd></button></div>
@@ -368,7 +398,7 @@ LarkHubStudio-Setup-2.0.5.exe 和 SHA256SUMS-Windows.txt
 <dialog class="tour" id="tour" aria-label="Product walkthrough">
   <div class="tour-inner">
     <div class="tour-head">
-      <img src="assets/icon.png" alt="" width="24" height="24">Lark Hub Studio<span>v2.0.5 · Interactive Tour</span>
+      <img src="assets/icon.png" alt="" width="24" height="24">Lark Hub Studio<span>v2.0.6 · Interactive Tour</span>
       <button class="icon-btn" id="tour-close" type="button" aria-label="Close tour" autofocus><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#X"/></svg></button>
     </div>
     <div class="cinema">
@@ -394,10 +424,10 @@ LarkHubStudio-Setup-2.0.5.exe 和 SHA256SUMS-Windows.txt
 <dialog class="full-preview" id="full" aria-label="Expanded product preview"></dialog>
 <template id="verify">
   <p>Open PowerShell in your download folder and run the command below. Verify the full SHA-256 hash—stop if it does not match. The Windows installer is unsigned.</p>
-  <section><h3><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Win"/></svg> Windows v2.0.5 · EXE</h3>
-    <code>(Get-FileHash .\LarkHubStudio-Setup-2.0.5.exe -Algorithm SHA256).Hash</code>
-    <div class="digest"><code>5c3669a468324b6314a3c516197a2a07578dde1ed4bd4a9b342cf1d332e67c7b</code><button data-copy><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Copy"/></svg> Copy</button></div>
-    <a class="checksum-link" href="https://github.com/phily027/lark-hub-studio/releases/download/v2.0.5/SHA256SUMS-Windows.txt">Download Windows SHA-256 checksums <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Download"/></svg></a>
+  <section><h3><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Win"/></svg> Windows v2.0.6 · EXE</h3>
+    <code>(Get-FileHash .\LarkHubStudio-Setup-2.0.6.exe -Algorithm SHA256).Hash</code>
+    <div class="digest"><code>f01446c68de7ab79afd3458f45b41f881fde41d7a2814fac81991516f2f31f72</code><button data-copy><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Copy"/></svg> Copy</button></div>
+    <a class="checksum-link" href="https://github.com/phily027/lark-hub-studio/releases/download/v2.0.6/SHA256SUMS-Windows.txt">Download Windows SHA-256 checksums <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#Download"/></svg></a>
   </section>
 </template>
 <template id="help">

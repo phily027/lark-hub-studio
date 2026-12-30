@@ -200,7 +200,7 @@
   // and use real DOM content throughout, including the full-size view.
   const preview=here('preview'),intro=$('.intro'),ribbon=$('.ribbon');
   const clamp=x=>Math.max(0,Math.min(1,x));
-  const zones=$$('.flow .section-head,.flow-list button,.chat-scene,.decision-copy,.card-spot,.feature-zone .section-head,.queue-showcase,.feature-grid article,.tech-row,.start .section-head,.steps article,.faq,.download-box');
+  const zones=$$('.flow .section-head,.flow-list button,.chat-scene,.decision-copy,.card-spot,.feature-zone .section-head,.follow-demo,.queue-showcase,.feature-grid article,.tech-row,.start .section-head,.steps article,.faq,.download-box');
   let pending=false;
   function compose(){
     pending=false;
