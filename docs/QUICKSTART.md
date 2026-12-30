@@ -1,12 +1,12 @@
-# Lark Hub Studio · Windows 2.0.6 Quick Start
+# Lark Hub Studio · Windows 2.0.7 Quick Start
 
-[Download Installer](https://github.com/phily027/lark-hub-studio/releases/download/v2.0.6/LarkHubStudio-Setup-2.0.6.exe) · [Release Notes & Checksums](https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.6) · [Copy AI Install Prompt](https://phily027.github.io/lark-hub-studio/#ai-install)
+[Download Installer](https://github.com/phily027/lark-hub-studio/releases/download/v2.0.7/LarkHubStudio-Setup-2.0.7.exe) · [Release Notes & Checksums](https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.7) · [Copy AI Install Prompt](https://phily027.github.io/lark-hub-studio/#ai-install)
 
-**One full installer for a new PC or an upgrade.** Install 2.0.6 directly. You do not need an older version, a patch installer or a separate Google Play component. Setup downloads additional dependencies online. Sign in to the services you choose.
+**One full installer for a new PC or an upgrade.** Install 2.0.7 directly. You do not need an older version, a patch installer or a separate Google Play component. Setup downloads additional dependencies online. Sign in to the services you choose.
 
-**Already running Hub?** Read [Existing Installations and Recovery](#existing-installations-and-recovery) first. Intact installations of **2.0.2, 2.0.3, 2.0.4, or 2.0.5** created by the official installer support in-place upgrades. New installations start with four regular slots. Upgrades preserve your existing settings.
+**Already running Hub?** Read [Existing Installations and Recovery](#existing-installations-and-recovery) first. Intact installations of **2.0.2, 2.0.3, 2.0.4, 2.0.5, or 2.0.6** created by the official installer support in-place upgrades. New installations start with four regular slots. Upgrades preserve your existing settings.
 
-> **Note on UI labels:** In v2.0.6, some labels inside the desktop app appear in Chinese; matching in-app labels are noted in parentheses below where helpful.
+> **Note on UI labels:** In v2.0.7, some labels inside the desktop app appear in Chinese; matching in-app labels are noted in parentheses below where helpful.
 
 ## Install with an AI Assistant
 
@@ -23,34 +23,40 @@ Always handle sign-in, QR scans, administrator approvals, and restarts yourself.
 
 ## Download and Verify
 
-Download both [LarkHubStudio-Setup-2.0.6.exe](https://github.com/phily027/lark-hub-studio/releases/download/v2.0.6/LarkHubStudio-Setup-2.0.6.exe) and [SHA256SUMS-Windows.txt](https://github.com/phily027/lark-hub-studio/releases/download/v2.0.6/SHA256SUMS-Windows.txt) from the [v2.0.6 release page](https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.6) into the same folder. The installer is ~41.67 MB and downloads additional runtime components online during setup. **The installer does not carry an Authenticode code signature.** Follow your organization's software policy and never bypass OS security controls.
+Download both [LarkHubStudio-Setup-2.0.7.exe](https://github.com/phily027/lark-hub-studio/releases/download/v2.0.7/LarkHubStudio-Setup-2.0.7.exe) and [SHA256SUMS-Windows.txt](https://github.com/phily027/lark-hub-studio/releases/download/v2.0.7/SHA256SUMS-Windows.txt) from the [v2.0.7 release page](https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.7) into the same folder. The installer is ~41.65 MB and downloads additional runtime components online during setup. **The installer does not carry an Authenticode code signature.** Follow your organization's software policy and never bypass OS security controls.
 
 Use PowerShell in the download folder to calculate the hash and display the published checksums.
 
 ```powershell
-(Get-FileHash .\LarkHubStudio-Setup-2.0.6.exe -Algorithm SHA256).Hash
+(Get-FileHash .\LarkHubStudio-Setup-2.0.7.exe -Algorithm SHA256).Hash
 Get-Content .\SHA256SUMS-Windows.txt
 ```
 
-Locate the line for `LarkHubStudio-Setup-2.0.6.exe`. **All 64 hexadecimal characters must match** (case-insensitive). If a file is missing, the source is uncertain, or the hash differs, stop and re-download from the official release page.
+Locate the line for `LarkHubStudio-Setup-2.0.7.exe`. **All 64 hexadecimal characters must match** (case-insensitive). If a file is missing, the source is uncertain, or the hash differs, stop and re-download from the official release page.
 
-Expected SHA-256 for Windows 2.0.6
+Expected SHA-256 for Windows 2.0.7
 
-`f01446c68de7ab79afd3458f45b41f881fde41d7a2814fac81991516f2f31f72`
+`4f6ad4517bf9cdfa4de21f5f73c0c1291d6174a47f96b5dfec805a84086ed9f1`
+
+## 中文快速开始
+
+1. 运行 2.0.7 完整安装包。新电脑无需旧版 Hub、代码仓库或开发工具。按 Windows 提示确认系统组件安装，需要重启时保存工作后重启。
+2. 从开始菜单正常打开 Hub，选 Lark 或飞书，点击「开始连接」。模型和项目目录可以使用默认值。
+3. 指挥和交付各用一个机器人。每个入口都可以新建或选择「使用已有机器人」。已有应用的 App ID 和 App Secret 只填在本机 Hub 里。用同一个账号完成两次扫码。
+4. 点击官方登录按钮连接 AGY、Codex 等模型。完成连接检查，确认工作范围。如执行账号还未连接，选择对应模型登录。以后直接在工作台「模型账号 → 配置账号」核验。
+5. 新装默认勾选每 30 分钟只读检查新增私聊。有新文字消息时，由你已登录的 Codex 从摘录中整理待办和风险，只显示在自己的工作台。打开「定时任务 → Lark 消息巡检」，可立即巡检、暂停、改频率或看最近 12 条记录。不会自动回复，也不会把读取失败记成无新消息。升级保留原有巡检，未设置过的用户可在此直接开启。
 
 ## First-Time Installation
 
-1. Launch **LarkHubStudio-Setup-2.0.6.exe**. The installer checks .NET Framework and WebView2. When the desktop app opens, approve Windows prompts for system features and background service setup.
-2. If WSL 2 is not yet installed, the wizard configures the required Windows features and WSL runtime. If Windows asks for a reboot, save your work, restart, and either let setup resume on sign-in or reopen Lark Hub Studio. If hardware virtualization is disabled in firmware, enable it with your device administrator.
-3. Wait while the dedicated **LarkPersona** environment, Persona, Lark extension, model CLIs, and PostgreSQL database initialize. Fresh installations isolate workers under a low-privilege account and never import identities, private knowledge bases, or tasks from another machine. If an unmanaged WSL distribution with the same name already exists, keep it intact—do not unregister or delete it.
-4. In the local setup wizard, choose Lark or Feishu, select your planner and worker engines, confirm allowed project directories, and prepare the workspace. Use the same owner account to create or authorize both the command bot and the delivery bot (organization admin approvals stay with your org admin).
-5. Sign in to the planner and any standby model providers. Complete account selection, QR scans, and authorization callbacks directly between official provider pages and the local wizard. Never forward sign-in URLs, verification codes, or local setup session links to anyone else.
-6. Verify your identity, workspace roots, and data access scope, then enable the service. **Expand the isolated worker and standby accounts section (`隔离执行器与备用账号`) to authorize and verify the workers you need.** Unauthorized jobs wait for an eligible account; existing bound sessions never switch accounts silently.
-7. Return to the unified workbench. DM the command bot in Lark with `"Summarize the project directory without changing files."` Check Inbox, Tasks, Work Packages, and the bot's reply. Bots and model providers only respond after you complete authorization yourself.
+1. Run the installer as your usual Windows user. Allow Windows component prompts. If prompted, restart Windows and reopen Hub.
+2. In Hub choose Lark or Feishu. The default models and starter workspace work without a code repository.
+3. Create a command bot and a delivery bot, or choose **Use an existing bot** (使用已有机器人) on either card. Enter the app details only in your local Hub. Scan using the same owner account. Your organization may require app approval.
+4. Sign in to your model providers on their official pages. Return to Hub to finish the checks, review the data scope and enable your workspace. If a provider asks for an execution account, connect it on the same page.
+5. Open **Routines → Lark 消息巡检**. The personal check looks for new private messages every 30 minutes by default. Only new private text excerpts are sent to the connected Codex for a short list of tasks and risks. The workbench retains up to 12 recent summaries. A missing model login or quota is reported separately. A failed Lark read does not advance the checkpoint. It never sends replies.
+6. Send the command bot a first task, such as “Summarize the project directory without changing files.” Check its reply and the workbench record.
 
-![Windows 2.0.2 first-time setup wizard](../assets/setup-202.png)
-
-*Screenshot from the 2.0.2 setup wizard; follow the live prompts shown in 2.0.6.*
+![Hub 2.0.7 on a clean profile](../assets/setup-207.png)
+![Create or connect your own bots in Hub](../assets/bots-207.png)
 
 ## Start as a product manager without a repository
 
@@ -80,7 +86,7 @@ The installer does not bundle organization connectors or accounts. If the page c
 
 ## Adjusting Task Queue Slots
 
-A fresh Windows 2.0.6 installation provides **4 regular read/write slots, 1 read-only slot, and 1 Lark communication slot** by default. [Try the interactive demo on the website](https://phily027.github.io/lark-hub-studio/#queue-demo) (changes stay on the page).
+A fresh Windows 2.0.7 installation provides **4 regular read/write slots, 1 read-only slot, and 1 Lark communication slot** by default. [Try the interactive demo on the website](https://phily027.github.io/lark-hub-studio/#queue-demo) (changes stay on the page).
 
 1. Open **Task Queue** (`任务队列`) and click **Regular Limit** (`常规上限`) on the execution slots row.
 2. Pick a whole number between **2 and 10**, then click **Apply** (`应用`). Click **Cancel** (`取消`) to keep your current value. The read-only and Lark communication lanes remain unaffected.
@@ -93,9 +99,9 @@ A fresh Windows 2.0.6 installation provides **4 regular read/write slots, 1 read
 ## Accounts and Features
 
 - **Planner & Workers:** Keep separate sign-in state. By default, AGY handles planning, implementation, and primary review while Codex handles fallback and independent review. Other supported engines can be selected during initial setup. Availability depends on your account, network, and live quota.
-- **Multi-Model Account Pool:** Generate authorization links for up to three Gemini seats in the Linux node. Windows work packages use local isolated worker identities; click **Open Auth Wizard** (`打开授权向导`) on the same page to add Windows accounts.
-- **Message Patrol & VIP Radar:** Tell the command bot which chats, mailboxes, or docs you want monitored, confirm the plan, and link the existing patrol under Routines. VIP contacts and team Wikis are chosen by you—see the [Team Collaboration Guide](TEAM-COLLAB.md).
-- **Dedicated Lark Comms Slot:** Once patrol is bound, inspect its dedicated lane and queue count in Task Queue. Patrol and assisted replies share this lane sequentially while keeping session, directory, login, and quota guards active. Your direct instructions to the planner do not consume this slot.
+- **Multi-Model Account Pool:** Generate authorization links for up to three Gemini seats in the Linux node. Windows work packages use local isolated worker identities; click **Configure Account** (`配置账号`) on the same page to add Windows accounts.
+- **Personal Lark checks** run from Routines. Use the switch to start or pause them. Click **立即巡检** for an immediate check. Only inbound private messages are included by default. You can select VIP contacts and team Wikis separately.
+- **Dedicated Lark slot** handles separately delegated communication jobs. The personal check works without asking the bot to create a task.
 - **Quota Refresh:** Passive AGY usage checks are cached per identity for one hour—refreshing the workbench does not trigger repeated CLI queries. Fresh logins, service starts, and confirmed quota exhaustion are handled separately.
 - **Receipts & Queues:** Clicking a Lark decision card updates both the original card and the workbench. The Tasks page counts delegations while the Queue page counts work packages; planner replies and work package completion are tracked independently.
 
@@ -107,19 +113,19 @@ Use **Task Queue** to change the priority of eligible work. P0 comes before P1 a
 
 ## Optional services
 
-[Google Play review](PLAY-REVIEW.md) ships in 2.0.6 and starts disabled. Skip this step for everyday work. Review teams must supply their own settings, authorized Console access and signing details. Do not install the 2.0.5 add-on on top of 2.0.6.
+[Google Play review](PLAY-REVIEW.md) ships in 2.0.7 and starts disabled. Skip this step for everyday work. Review teams must supply their own settings, authorized Console access and signing details. Do not install the 2.0.5 add-on on top of 2.0.7.
 
 ## Existing Installations and Recovery
 
-**Supported in-place upgrade targets:** Intact **2.0.2, 2.0.3, 2.0.4, or 2.0.5** installations created by the official installer. If setup reports that Hub is busy, let the active jobs finish and retry.
+**Supported in-place upgrade targets:** Intact **2.0.2, 2.0.3, 2.0.4, 2.0.5, or 2.0.6** installations created by the official installer. If setup reports that Hub is busy, let the active jobs finish and retry.
 
 1. Sign in with the original Windows account used to install Hub, verify your version and installation origin, and back up your workspace and important data.
 2. Wait for background jobs to finish naturally, exit the desktop app from the system tray, and close the deployment wizard. **After closing the browser, the older deployment wizard can remain running in the background for up to 12 hours.** If the installer warns that the wizard is still active, wait for it to exit—or save your work, confirm no jobs are running, restart Windows, and retry. Never force-kill active jobs.
-3. [Download and verify](#download-and-verify) the 2.0.6 installer, then launch it. Stop immediately if version, file integrity, or installation ownership checks fail.
+3. [Download and verify](#download-and-verify) the 2.0.7 installer, then launch it. Stop immediately if version, file integrity, or installation ownership checks fail.
 4. Reopen the workbench from your original entry point and verify accounts, projects, and queue limits. Your existing configuration, logins, and slot limits remain in place (the limit will not reset to 4). Re-authorize any expired logins on the official provider page.
 
 **Externally managed or custom backends** cannot be overwritten directly. If you cannot verify the installation origin or encounter conflicts, preserve your existing entry points, services, WSL distribution, configs, and pairing—never uninstall or delete directories to force a switch.
 
-- **Earlier Releases:** See [2.0.5](https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.5), [2.0.4](https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.4), [2.0.3](https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.3), [2.0.2](https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.2), and [2.0.1](https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.1).
+- **Earlier Releases:** See [2.0.6](https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.6), [2.0.5](https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.5), [2.0.4](https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.4), [2.0.3](https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.3), [2.0.2](https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.2), and [2.0.1](https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.1).
 - **Resuming Interrupted Setup:** Reopen the desktop app or click retry on the status page. The installer verifies completed steps and reuses your existing workspace. If a maintenance session expires, reopen it from the desktop app. Resolve duplicate instances, ownership mismatches, or low-disk warnings before retrying.
 - **Getting Help:** Note your Windows version, app version, failing step, error code, and what you already tried. Share redacted diagnostics only—never attach raw logs, login screenshots, personal paths, or config files.

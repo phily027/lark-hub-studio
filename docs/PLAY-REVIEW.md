@@ -1,6 +1,6 @@
 # Google Play review for Windows Hub
 
-**Included in [Windows 2.0.6](https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.6) and off by default.** Use the same [full installer](QUICKSTART.md) for a new PC or a supported upgrade. Skip this page if you do not manage releases. The installer includes the integration. Your team supplies its own Console access, BrowserSkill pairing, Java tools, signing information and production bundles.
+**Included in [Windows 2.0.7](https://github.com/phily027/lark-hub-studio/releases/tag/v2.0.7) and off by default.** Use the same [full installer](QUICKSTART.md) for a new PC or a supported upgrade. Skip this page if you do not manage releases. The installer includes the integration. Your team supplies its own Console access, BrowserSkill pairing, Java tools, signing information and production bundles.
 
 ## How review works
 
@@ -16,7 +16,7 @@ A verified owner sends a direct message specifying the app and version code. Hub
 
 Browser review supports existing production apps, signed Flutter AABs, the English Play Console, manual publishing and requests without custom release notes. Requests with custom notes need the API. Keep `allow_publish` disabled for review-only use.
 
-## Configure 2.0.6
+## Configure 2.0.7
 
 1. With the original Windows account, back up the existing Hub configuration. In a standard install the Hub root is `%ProgramData%\LarkClaudeHub\default`. Use `templates\play-settings.example.json` under this root as a reference. Create `runtime\play-settings.json` only if absent. Preserve any existing settings. Keep `allow_submit` and `allow_publish` false while configuring.
 2. Pair a local BrowserSkill instance with an authorized browser profile. Sign in yourself to the English Play Console under the first Google profile. Enter the numeric developer ID, absolute BrowserSkill executable and home paths, instance ID, label and exact visible account badge. Keep the paired instance online. For browser-only review leave `api` set to `null` and turn on managed publishing in Play Console.
@@ -31,7 +31,7 @@ An optional Publisher API configuration also needs Google authorization, the ser
 
 [Download the Windows component](https://github.com/phily027/lark-hub-studio/releases/download/play-review-v1.0.0/LarkHubStudio-Play-Review-Windows-1.0.0.zip) · [Release notes and checksums](https://github.com/phily027/lark-hub-studio/releases/tag/play-review-v1.0.0)
 
-The ZIP targets **2.0.5 only**. It provides a standalone read-only check and source integration for maintainers. **Skip it on 2.0.6.** The following commands apply only to the extracted 2.0.5 supplement.
+The ZIP targets **2.0.5 only**. It provides a standalone read-only check and source integration for maintainers. **Skip it on 2.0.7.** The following commands apply only to the extracted 2.0.5 supplement.
 
 ### Try a read-only check
 
