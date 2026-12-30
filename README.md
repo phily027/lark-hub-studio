@@ -10,6 +10,8 @@
 
 </div>
 
+**Optional for release teams** · [Google Play review for Windows](docs/PLAY-REVIEW.md) includes a read-only Console check and a separate Hub integration for maintainers.
+
 ## What's New in Windows 2.0.5
 
 [Try live slot controls on the website](https://phily027.github.io/lark-hub-studio/#queue-demo) · [Task Queue guide](docs/QUICKSTART.md#adjusting-task-queue-slots)
